@@ -58,7 +58,7 @@ export const SEANCES = [
   { n: 10, court: 'Causalité', date: '2026-11-12', partie: 3, titre: "Le problème fondamental de l'inférence causale", resume: 'On ne voit jamais les deux mondes à la fois. Tout part de là.', note: "L'examen 2 n'a pas lieu en classe : après la grève, il se fait à distance, du 19 au 22 novembre." },
   { n: 11, court: 'GOA', date: '2026-11-19', partie: 3, titre: 'Les graphes orientés acycliques (GOA)', resume: 'Dessiner ses hypothèses causales. Décider quoi contrôler, ou pas.', note: "L'examen 2 ouvre à 18h30 : à faire chez vous après le cours, à remettre dimanche 22 novembre à 18h30.", deck: 'slides/seance-11/' },
   { n: 12, court: 'Rencontres', date: '2026-11-26', partie: 0, titre: 'Rencontres individuelles', resume: "Pas de cours de la semaine : on revient sur l'examen 2 et on avance votre travail final, un.e à la fois." },
-  { n: 13, court: 'Biais', date: '2026-12-03', partie: 3, titre: 'Les biais', resume: 'Variable omise, sélection, mesure, simultanéité : ce qui fausse une régression.' },
+  { n: 13, court: 'Biais', date: '2026-12-03', partie: 3, titre: 'Les biais', resume: 'Variable omise, sélection, mesure, simultanéité : ce qui fausse une régression.', deck: 'slides/seance-13/' },
   { n: 14, court: 'Expériences', date: '2026-12-10', partie: 3, titre: 'Les expériences, et révision', resume: 'Le hasard comme méthode. Puis on revoit tout.', note: 'Examen 3 en classe, de 17h20 à 18h20, après le cours · travail final vendredi 18 décembre.', examen: true }
 ];
 

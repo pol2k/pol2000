@@ -190,3 +190,26 @@ test('l’article du début (faim) : trois portes arrière, ouvertes puis fermé
   assert.equal(identifiable(a, 'insecurite', 'satisfaction', []).condition2, false);
   assert.equal(identifiable(a, 'insecurite', 'satisfaction', ['age', 'enfants', 'naissance']).condition2, true);
 });
+
+// ---------- séance 13 (seance13-goa.js) : ce que les diapos affirment.
+import { GOA13 } from '../data/seance13-goa.js';
+
+test('séance 13, livres : l’éducation des parents ouvre une porte arrière, la contrôler la ferme', () => {
+  const a = GOA13.livres.aretes;
+  assert.deepEqual(portesArriere(a, 'livres', 'performance').map(cle), ['livres-educ_parents-performance']);
+  assert.equal(etatChemin(a, ['livres', 'educ_parents', 'performance'], []).ouvert, true);
+  assert.equal(etatChemin(a, ['livres', 'educ_parents', 'performance'], ['educ_parents']).ouvert, false);
+  assert.equal(identifiable(a, 'livres', 'performance', ['educ_parents']).condition2, true);
+});
+
+test('séance 13, publication : fermé dans toutes les revues soumises, ouvert parmi les articles publiés', () => {
+  const a = GOA13.publication.aretes;
+  assert.equal(etatChemin(a, ['rigueur', 'publie', 'interet'], []).ouvert, false);
+  assert.equal(etatChemin(a, ['rigueur', 'publie', 'interet'], ['publie']).ouvert, true);
+});
+
+test('séance 13, contrôle : Z ouvre une porte arrière, le contrôler la ferme', () => {
+  const a = GOA13.controle.aretes;
+  assert.equal(etatChemin(a, ['X', 'Z', 'Y'], []).ouvert, true);
+  assert.equal(etatChemin(a, ['X', 'Z', 'Y'], ['Z']).ouvert, false);
+});
