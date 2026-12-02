@@ -3,13 +3,13 @@
    * Une expérience naturelle : Bhavnani (2009), Mumbai, telle que la raconte
    * Arel-Bundock (2021, ch. 13, p. 203-205). Aux élections municipales de
    * 1997, un siège sur trois est réservé aux femmes; les quartiers qui
-   * reçoivent un siège réservé sont tirés au sort. En 2002, sans quota, les
+   * reçoivent un siège réservé sont tirés au sort. En 2002, parmi les sièges qui ne sont plus réservés, les
    * femmes sont-elles plus souvent élues dans ces sièges ?
    *
    *   0  la grille des quartiers (18 carrés, schématiques) et la loterie;
    *   1  le tirage : 6 boules sur 18 deviennent rouges, les 6 quartiers
    *      correspondants aussi (« réservé »);
-   *   2  2002, sans quota : la loterie s'efface, les quartiers réservés en
+   *   2  2002, sièges plus réservés : la loterie s'efface, les quartiers réservés en
    *      1997 gardent un contour rouge; deux barres : une femme élue dans
    *      21,6 % des sièges réservés en 1997, 3,7 % des autres;
    *   3  l'écart (17,9 points) est marqué : c'est une expérience naturelle.
@@ -31,7 +31,7 @@
   const LEG = [
     'Mumbai, 1997 : un siège sur trois est réservé aux femmes.',
     'Ce n’est pas le chercheur qui tire au sort : c’est la ville.',
-    'En 2002, sans quota : une femme gagne 21,6 % des sièges réservés en 1997, 3,7 % des autres.',
+    'En 2002, parmi les sièges qui ne sont plus réservés : une femme en gagne 21,6 % s’ils l’étaient en 1997, 3,7 % sinon.',
     'Le hasard l’a fait pour nous : c’est une expérience naturelle.'
   ];
 
@@ -59,10 +59,10 @@
 </script>
 
 <div class="visuel c13l" bind:this={hote}>
-  <svg viewBox="0 0 1400 600" role="img" aria-label="Mumbai, 1997&#8239;: un siège sur trois est réservé aux femmes, et la ville tire au sort les quartiers concernés. En 2002, sans quota, une femme gagne 21,6&#8239;% des sièges qui avaient été réservés en 1997, contre 3,7&#8239;% des autres. Le hasard a formé les deux groupes&#8239;: c’est une expérience naturelle.">
+  <svg viewBox="0 0 1400 600" role="img" aria-label="Mumbai, 1997&#8239;: un siège sur trois est réservé aux femmes, et la ville tire au sort les quartiers concernés. En 2002, parmi les sièges qui ne sont plus réservés, une femme gagne 21,6&#8239;% de ceux qui avaient été réservés en 1997, contre 3,7&#8239;% des autres. Le hasard a formé les deux groupes&#8239;: c’est une expérience naturelle.">
     <!-- l'année -->
     <text x="60" y="64" class="c13l-an">{e >= 2 ? '2002' : '1997'}</text>
-    <text x="200" y="64" class="c13l-sous-an">{e >= 2 ? 'sans quota' : 'élections municipales, Mumbai'}</text>
+    <text x="200" y="64" class="c13l-sous-an">{e >= 2 ? 'sièges qui ne sont plus réservés' : 'élections municipales, Mumbai'}</text>
 
     <!-- les quartiers -->
     {#each QUART as q, i (i)}

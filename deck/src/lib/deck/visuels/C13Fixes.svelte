@@ -53,7 +53,7 @@
     { v: -8.4, t: 'tous ensemble' },
     { v: -3.2, t: 'dans chaque parti' },
     { v: -1.6, t: '+ dans chaque élection' },
-    { v: -0.5, t: 'dans chaque parti, dans chaque circonscription' }
+    { v: -0.5, t: '+ dans chaque circonscription' }
   ];
 
   // Graphique de gauche.
