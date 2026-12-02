@@ -44,8 +44,8 @@
 | 10 | Thu 12 Nov 2026 | Le problème fondamental de l'inférence causale (1 h 35), break, then Examen 2 (17h20–18h20) |
 | 11 | Thu 19 Nov 2026 | Les graphes orientés acycliques (GOA) |
 | 12 | Thu 26 Nov 2026 | Rencontres individuelles (whole week, no lecture; examen 2 debrief and the travail final) |
-| 13 | Thu 3 Dec 2026 | Les biais |
-| 14 | Thu 10 Dec 2026 | Les expériences et révision (1 h 35), break, then Examen 3 (17h20–18h20) |
+| 13 | Thu 3 Dec 2026 | Le problème fondamental, et comment le contourner (experiments, natural experiments, discontinuity, fixed effects, difference-in-differences; biases as a recap). Changed 2 Dec 2026 (pol-dav). |
+| 14 | Thu 10 Dec 2026 | Recap only, no new material (1 h 35), break, then Examen 3 (17h20–18h20) |
 
 ### A26 evaluation dates
 

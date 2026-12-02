@@ -213,8 +213,8 @@ d'automne 2026 compte **14 séances** le jeudi, aucune ne tombant sur un jour f�
 | 10 | jeudi 12 novembre 2026 | Le problème fondamental de l'inférence causale |
 | 11 | jeudi 19 novembre 2026 | Les graphes orientés acycliques (GOA), puis **Examen 2** à distance (ouvre à 18h30, 72 heures) |
 | 12 | jeudi 26 novembre 2026 | Rencontres individuelles — aucun cours (retour sur l'examen 2, travail final) |
-| 13 | jeudi 3 décembre 2026 | Les biais |
-| 14 | jeudi 10 décembre 2026 | Les expériences et révision, puis **Examen 3** (17h20 à 18h20) |
+| 13 | jeudi 3 décembre 2026 | Le problème fondamental, et comment le contourner (expériences, expériences naturelles, discontinuité, effets fixes, doubles différences) |
+| 14 | jeudi 10 décembre 2026 | Révision de la session, puis **Examen 3** (17h20 à 18h20) |
 
 **Remises et échéances**
 
@@ -301,7 +301,7 @@ condition de le déclarer, mais pas pour vos réponses écrites.
 | **Matériel autorisé** | Papier, crayon et vos notes personnelles — l'examen est à livre ouvert. Aucun appareil électronique. |
 
 Examen d'une heure écrit en classe lors de la dernière séance. La séance commence par
-la matière sur les expériences et la révision de fin de session (15h30 à 17h05), suivie
+la révision de fin de session (15h30 à 17h05), suivie
 d'une pause de 15 minutes; l'examen occupe la dernière heure.
 
 #### Travail de mi-session (20 %)

@@ -20,7 +20,7 @@
     { type: 'mesure', nom: 'Mesure', q: 'On mesure X ou Y avec des erreurs.',
       effet: 'Une erreur dans X tire l’estimé vers zéro.', faire: 'Plusieurs questions plutôt qu’une (séance 9).' },
     { type: 'simultaneite', nom: 'Simultanéité', q: 'X agit sur Y, et Y agit sur X.',
-      effet: 'On ne sait pas quelle part va dans quel sens.', faire: 'Mesurer X avant Y. Une expérience (séance 14).' }
+      effet: 'On ne sait pas quelle part va dans quel sens.', faire: 'Mesurer X avant Y, ou tirer X au sort.' }
   ];
 
   let e = $state(0);
