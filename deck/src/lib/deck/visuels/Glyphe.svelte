@@ -1,5 +1,5 @@
 <script>
-  /** Le glyphe d'une séance (1 à 14), extrait de Seance.svelte pour la ligne du temps. Schématique. */
+  /** Le glyphe d'une séance (1 à 14; 15 : la pièce de la séance 13), extrait de Seance.svelte pour la ligne du temps. Schématique. */
   let { n } = $props();
 </script>
 
@@ -95,7 +95,7 @@
         <rect x="60" y="176" width="40" height="24" class="plein" /><rect x="300" y="176" width="40" height="24" class="plein" />
       </g>
       <text x="200" y="260" class="lib centre">ce qui penche sans qu'on le voie</text>
-    {:else}
+    {:else if n === 15}
       <circle cx="200" cy="84" r="34" class="c" /><circle cx="200" cy="84" r="22" class="c" /><text x="200" y="30" class="lib centre">à pile ou face</text>
       <path d="M 180 120 L 110 170" class="fleche" marker-end="url(#fl)" /><path d="M 220 120 L 290 170" class="fleche" marker-end="url(#fl)" />
       {#each [0, 1, 2, 3, 4, 5] as k}
@@ -103,6 +103,13 @@
         <circle cx={250 + (k % 3) * 28} cy={200 + Math.floor(k / 3) * 28} r="9" class="pale" />
       {/each}
       <text x="98" y="270" class="lib centre">traité</text><text x="278" y="270" class="lib centre">témoin</text>
+    {:else}
+      {#each [0, 1, 2] as k}
+        <rect x="110" y={70 + k * 70} width="40" height="40" class="c" />
+        <path d="M {118} {90 + k * 70} l 9 10 l 17 -22" class="l courbe" />
+        <line x1="175" y1={90 + k * 70} x2={300 - k * 30} y2={90 + k * 70} class="ligne" />
+      {/each}
+      <text x="200" y="295" class="lib centre">on revoit la session</text>
     {/if}
     <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pointe" /></marker></defs>
   </svg>

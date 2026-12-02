@@ -59,7 +59,7 @@
     ],
     relance: [
       `Le tirage d’avant : ${liste(RELANCE.tirages[0].membres)}. Écart : ${fr(RELANCE.tirages[0].estime)}. Mais la pièce aurait pu tomber autrement.`,
-      `On relance la pièce : ${liste(RELANCE.tirages[1].membres)}. Léa et Anh, déjà intéressées, tombent du même côté. Écart : ${fr(RELANCE.tirages[1].estime)}.`,
+      `On relance la pièce : ${liste(RELANCE.tirages[1].membres)}. Léa et Anh, déjà intéressé.e.s, tombent du même côté. Écart : ${fr(RELANCE.tirages[1].estime)}.`,
       `On la relance encore : ${liste(RELANCE.tirages[2].membres)}. Cette fois, l’écart est trop petit : ${fr(RELANCE.tirages[2].estime)}.`,
       `Les ${RELANCE.n} tirages possibles donnent de ${fr(RELANCE.min)} à ${fr(RELANCE.max)}. En moyenne : ${fr(RELANCE.moy)}. Le hasard se trompe parfois, mais pas toujours dans le même sens.`
     ]
