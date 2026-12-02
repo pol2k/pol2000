@@ -109,7 +109,7 @@
         <path d="M {118} {90 + k * 70} l 9 10 l 17 -22" class="l courbe" />
         <line x1="175" y1={90 + k * 70} x2={300 - k * 30} y2={90 + k * 70} class="ligne" />
       {/each}
-      <text x="200" y="295" class="lib centre">on revoit la session</text>
+      <text x="200" y="295" class="lib centre">examen 3</text>
     {/if}
     <defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pointe" /></marker></defs>
   </svg>

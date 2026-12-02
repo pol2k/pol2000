@@ -5,7 +5,8 @@
 #
 # Écrit src/lib/data/seance13c.js. Tous les chiffres calculés que les
 # diapos affichent viennent d'ici : le tableau des six personnes (fictif),
-# les 20 tirages possibles, et trois tirages qu'on montre un à un.
+# les 20 tirages possibles, trois tirages qu'on montre un à un, et les
+# schémas des biais (données inventées).
 
 options(width = 100, OutDec = ",")
 library(jsonlite)
@@ -63,11 +64,46 @@ RELANCE <- list(
   moy = moy20
 )
 
+# ---- Les biais (données inventées, pour les schémas). Scolarité (années)
+# et intérêt pour la politique (0 à 10). Arel-Bundock (2021), ch. 8 à 10.
+set.seed(13)
+n_b <- 60
+scol <- round(runif(n_b, 8, 20), 1)
+inter <- round(0.5 + 0.3 * scol + rnorm(n_b, sd = 1.2), 1)
+pente <- function(x, y) unname(coef(lm(y ~ x)))
+complet <- pente(scol, inter)
+# Sélection sur Y : les moins intéressés ne répondent pas au sondage.
+seuil <- 5
+garde <- inter >= seuil
+selec <- pente(scol[garde], inter[garde])
+# Mesure : la scolarité déclarée avec des erreurs.
+scol_obs <- round(scol + rnorm(n_b, sd = 3), 1)
+obs <- pente(scol_obs, inter)
+# Une échelle : quatre questions, chacune avec autant d'erreur que la
+# mesure ci-dessus; leur moyenne a moins d'erreur.
+items <- sapply(1:4, function(k) scol + rnorm(n_b, sd = 3))
+scol_4 <- round(rowMeans(items), 1)
+echelle <- pente(scol_4, inter)
+# Variable omise : une famille qui parle de politique (Z) pousse vers plus de
+# scolarité et vers plus d'intérêt. Vrai effet de la scolarité : 0,3.
+z <- rnorm(2000)
+xo <- 14 + 1.5 * z + rnorm(2000, sd = 2)
+yo <- 0.3 * xo + 0.8 * z + rnorm(2000)
+omise <- pente(xo, yo)
+stopifnot(selec[2] < complet[2], obs[2] < complet[2], omise[2] > 0.3, echelle[2] > obs[2])
+BIAIS <- list(
+  points = lapply(seq_len(n_b), function(i) c(scol[i], inter[i], scol_obs[i], scol_4[i])),
+  seuil = seuil,
+  complet = round(complet, 3), selection = round(selec, 3), mesure = round(obs, 3), echelle = round(echelle, 3),
+  omise = list(vrai = 0.3, trouve = round(omise[2], 3))
+)
+
 js <- function(nom, x) paste0("export const ", nom, " = ", toJSON(x, auto_unbox = TRUE, digits = NA), ";")
 writeLines(c(
   "// Généré par outils/seance13c_data.R — ne pas modifier à la main.",
   "/* Les six personnes (exemple fictif). */", js("SIX", SIX),
   "/* Les 20 façons de former deux groupes de trois. */", js("VINGT", VINGT),
-  "/* On relance la pièce : trois tirages, et l'étendue des 20. */", js("RELANCE", RELANCE)
+  "/* On relance la pièce : trois tirages, et l'étendue des 20. */", js("RELANCE", RELANCE),
+  "/* Les biais : 60 points inventés (X, intérêt, X mal mesuré, X mesuré par quatre questions) et les pentes. */", js("BIAIS", BIAIS)
 ), "src/lib/data/seance13c.js", useBytes = TRUE)
 cat("ok\n")

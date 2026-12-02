@@ -44,8 +44,8 @@
 | 10 | Thu 12 Nov 2026 | Le problème fondamental de l'inférence causale (1 h 35), break, then Examen 2 (17h20–18h20) |
 | 11 | Thu 19 Nov 2026 | Les graphes orientés acycliques (GOA) |
 | 12 | Thu 26 Nov 2026 | Rencontres individuelles (whole week, no lecture; examen 2 debrief and the travail final) |
-| 13 | Thu 3 Dec 2026 | Causalité et expériences: the fundamental problem (slowly), Gerber-Green-Larimer (2008), statistical power (Arel-Bundock et al. 2025), final-paper workshop. Changed 2 Dec 2026 (pol-dav, pol-0rs). |
-| 14 | Thu 10 Dec 2026 | Recap only, no new material (1 h 35), break, then Examen 3 (17h20–18h20) |
+| 13 | Thu 3 Dec 2026 | Les biais: omitted variable, selection (incl. publication bias), measurement, simultaneity, a « Quel biais ? » exercise, then the final-paper workshop. Experiments (fundamental problem, Gerber-Green-Larimer 2008, power) kept at the end, only if time allows. Changed 2 Dec 2026 evening at the instructor's request. |
+| 14 | Thu 10 Dec 2026 | No class: Examen 3 only, in class, 17h20–18h20 (changed 2 Dec 2026) |
 
 ### A26 evaluation dates
 

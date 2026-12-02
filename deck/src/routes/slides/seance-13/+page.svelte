@@ -1,27 +1,25 @@
 <script>
   /**
-   * POL-2000 — Séance 13 · Causalité et expériences
+   * POL-2000 — Séance 13 · Les biais
    * Jeudi 3 décembre 2026, 15h30–18h20. Le dernier cours qui enseigne du
    * nouveau : le 10 décembre, révision, puis l'examen 3.
    *
    * Doctrine : moins de texte, plus de figure; on reste en surface, et chaque
    * diapo se dit en une phrase.
    *
-   * Le fil. 1. Le problème fondamental, lentement (Arel-Bundock 2021, ch. 7) :
-   * Marie (séance 11), six personnes fictives, deux mondes puis un seul (le
-   * vocabulaire du livre posé sur le tableau); comparer deux groupes quand
-   * chacun choisit donne 5 au lieu de 2; à pile ou face, 2; on relance la
-   * pièce (les 20 tirages, 2 en moyenne); l'écart = l'effet + la différence
-   * de départ; ce que règle une régression avec contrôles et ce que règle le
-   * hasard. 2. Une vraie expérience : Gerber, Green et Larimer (2008), lue
-   * dans l'article (comme Blais et Gélineau à la séance 8), la lettre, les
-   * résultats, le tableau 3 (une régression, mais X tiré au sort). Pause.
-   * 3. La puissance statistique, lue dans Arel-Bundock et al. (2022), I4R
-   * DP 6. Le ton : beaucoup d'effets réels sont petits, chacun fait avec ses
-   * données, la discipline avance en mettant les études ensemble. 4. Le
-   * travail final : une association, pas une cause; quatre questions pour
-   * les limites; puis un atelier (nettoyer une variable à la main, en direct
-   * dans Positron).
+   * Le fil (refait le 2 décembre au soir, à la demande du professeur : toute
+   * la séance porte sur les biais). 1. Les biais (Arel-Bundock 2021, ch. 8 à
+   * 11), un gabarit (C13Biais : schéma à gauche, jauge « vrai effet / ce que
+   * trouve la régression » à droite) : les pompiers (le livre), une variable
+   * omise en science politique, le sens du biais (C13Sens, p. 154-155); la
+   * sélection, puis le biais de publication lu dans Arel-Bundock et al.
+   * (2022), figure 1; la mesure, puis une échelle plutôt qu'une question; la
+   * simultanéité, puis les deux vagues de la CES (C13Vagues); « Quel
+   * biais ? » (C13Quiz). Pause. 2. Le travail final : une association, pas
+   * une cause; quatre biais, quatre questions pour les limites; l'atelier.
+   * 3. Si le temps le permet : les expériences (le problème fondamental,
+   * Gerber, Green et Larimer, la puissance), telles que construites plus tôt
+   * le même jour.
    *
    * Les chiffres calculés viennent de src/lib/data/seance13c.js
    * (outils/seance13c_data.R). Les chiffres des articles sont cités, jamais
@@ -34,13 +32,17 @@
   import M11Liste from '$lib/deck/visuels/M11Liste.svelte';
   import M11Carrefour from '$lib/deck/visuels/M11Carrefour.svelte';
   import C13Mondes from '$lib/deck/visuels/C13Mondes.svelte';
+  import C13Biais from '$lib/deck/visuels/C13Biais.svelte';
+  import C13Sens from '$lib/deck/visuels/C13Sens.svelte';
+  import C13Vagues from '$lib/deck/visuels/C13Vagues.svelte';
+  import C13Quiz from '$lib/deck/visuels/C13Quiz.svelte';
   import C13Ecart from '$lib/deck/visuels/C13Ecart.svelte';
   import C13Controle from '$lib/deck/visuels/C13Controle.svelte';
   import C13Ggl from '$lib/deck/visuels/C13Ggl.svelte';
   import C13Article from '$lib/deck/visuels/C13Article.svelte';
   import { DEVOIRS, EVALUATIONS } from '$lib/data/cours.js';
 
-  const TOTAL = 28;
+  const TOTAL = 39;
   const dc = DEVOIRS.find((d) => d.seance === 13);
   const ex3 = EVALUATIONS.find((v) => v.id === 'examen3');
   const tf = EVALUATIONS.find((v) => v.id === 'final');
@@ -49,7 +51,7 @@
 </script>
 
 <svelte:head>
-  <title>POL-2000 · Séance 13 · Causalité et expériences</title>
+  <title>POL-2000 · Séance 13 · Les biais</title>
 </svelte:head>
 
 <Deck total={TOTAL} logo="{base}/img/ulaval-logo.png">
@@ -60,7 +62,7 @@
     <Slide fond="encre" bandeau="Laurence-Olivier M. Foisy" droite={D}>
       <div class="titre">
         <p class="surtitre e">POL-2000 · Méthodologie quantitative</p>
-        <h1 class="e">Causalité et expériences</h1>
+        <h1 class="e">Les biais</h1>
         <hr class="filet" />
         <p class="lead e">Séance 13 · jeudi 3 décembre 2026</p>
       </div>
@@ -76,12 +78,117 @@
       <Session ici={13} />
     </Slide>
 
-    <!-- ================= 1. LE PROBLÈME FONDAMENTAL ================= -->
+    <!-- ================= 1. LES BIAIS ================= -->
 
-    <Slide fond="encre" bandeau="Le problème fondamental" droite={D}>
-      <h1 class="e">1. Le problème fondamental</h1>
+    <Slide fond="encre" bandeau="Les biais" droite={D}>
+      <h1 class="e">1. Les biais</h1>
       <hr class="filet" />
-      <p class="lead e">Vu en vitesse à la séance 11. Cette fois, lentement. Arel-Bundock (2021), chapitre 7.</p>
+      <p class="lead e">Ce qui peut fausser le coefficient d’une régression. Arel-Bundock (2021), chapitres 8 à 11.</p>
+    </Slide>
+
+    <Slide bandeau="Variable omise" droite={D}>
+      <h2 class="e">Le biais par variable omise</h2>
+      <C13Biais type="pompiers" />
+    </Slide>
+
+    <Slide bandeau="Variable omise" droite={D}>
+      <h2 class="e">Une variable omise, en science politique</h2>
+      <C13Biais type="omise" />
+    </Slide>
+
+    <Slide bandeau="Variable omise" droite={D}>
+      <h2 class="e">Le sens du biais</h2>
+      <C13Sens />
+    </Slide>
+
+    <Slide bandeau="Sélection" droite={D}>
+      <h2 class="e">Le biais de sélection</h2>
+      <C13Biais type="selection" />
+    </Slide>
+
+    <Slide bandeau="Sélection · le biais de publication" droite={D}>
+      <C13Article partie="pub" />
+    </Slide>
+
+    <Slide bandeau="Mesure" droite={D}>
+      <h2 class="e">Le biais de mesure</h2>
+      <C13Biais type="mesure" />
+    </Slide>
+
+    <Slide bandeau="Mesure" droite={D}>
+      <h2 class="e">Une échelle plutôt qu’une question</h2>
+      <C13Biais type="echelle" />
+    </Slide>
+
+    <Slide bandeau="Simultanéité" droite={D}>
+      <h2 class="e">Le biais de simultanéité</h2>
+      <C13Biais type="simultaneite" />
+    </Slide>
+
+    <Slide bandeau="Simultanéité · la CES" droite={D}>
+      <h2 class="e">Mesurer X avant Y</h2>
+      <C13Vagues />
+    </Slide>
+
+    <Slide bandeau="Quel biais ?" droite={D}>
+      <h2 class="e">Quel biais ?</h2>
+      <C13Quiz />
+    </Slide>
+
+    <Slide fond="encre" bandeau="Pause" droite={D}>
+      <h1 class="e">Pause</h1>
+      <hr class="filet" />
+      <p class="lead e">Ensuite : votre travail final, puis, si le temps le permet, les expériences.</p>
+    </Slide>
+
+    <!-- ================= 2. VOTRE TRAVAIL FINAL ================= -->
+
+    <Slide fond="encre" bandeau="Travail final" droite={D}>
+      <h1 class="e">2. Votre travail final</h1>
+      <hr class="filet" />
+      <p class="lead e">Votre régression montre une association, pas une cause.</p>
+    </Slide>
+
+    <Slide bandeau="Travail final" droite={D}>
+      <h2 class="e">Une association, pas une cause</h2>
+      <div class="visuel ecrire">
+        <div class="col-t">À éviter</div><div class="col-t rouge">À écrire</div>
+        <div class="non">« La scolarité augmente l’intérêt pour la politique. »</div>
+        <div class="oui">« Les personnes plus scolarisées s’intéressent davantage à la politique, à âge et sexe égaux. »</div>
+        <div class="non">« L’effet de la scolarité est de 0,3. »</div>
+        <div class="oui">« Une année de scolarité de plus est associée à 0,3 point d’intérêt de plus. »</div>
+        <div class="non">« Nos résultats prouvent que… »</div>
+        <div class="oui">« Nos résultats sont compatibles avec l’idée que… »</div>
+      </div>
+      <p class="source e">Exemple fictif.</p>
+    </Slide>
+
+    <Slide bandeau="Travail final · des limites" droite={D}>
+      <h2 class="e">Quatre biais, quatre questions pour vos limites</h2>
+      <div class="serre"><M11Liste items={[
+        { t: 'Variable omise : quelle variable de mon GOA manque dans la CES ?', g: 'Dans quel sens fausse-t-elle mon coefficient ? Regardez les signes de ses deux flèches.' },
+        { t: 'Sélection : qui manque dans mes données ?', g: 'Un sondage en ligne, des personnes qui acceptent de répondre, des valeurs manquantes.' },
+        { t: 'Mesure : mes variables mesurent-elles bien mes concepts ?', g: 'Une seule question, ou une échelle ?' },
+        { t: 'Simultanéité : Y pourrait-il agir sur X ?', g: 'Si oui, la CES permet-elle de mesurer X avant Y ?' }
+      ]} /></div>
+    </Slide>
+
+    <Slide bandeau="Atelier" droite={D}>
+      <h2 class="e">Atelier&#8239;: nettoyer une variable, à la main</h2>
+      <M11Liste items={[
+        { t: 'Trouver la variable dans le codebook', g: 'Sa question exacte, ses codes, ses « ne sait pas ».' },
+        { t: 'La regarder', g: 'table(as_factor(df_raw$...)) : combien de réponses dans chaque catégorie ?' },
+        { t: 'La recoder', g: 'case_when(), de 0 à 1, comme à la séance 4.' },
+        { t: 'Vérifier', g: 'table(df_clean$..., useNA = "ifany") : rien ne s’est perdu en route ?' }
+      ]} />
+    </Slide>
+
+    <!-- ================= 3. SI LE TEMPS LE PERMET : LES EXPÉRIENCES ================= -->
+
+    <Slide fond="encre" bandeau="Les expériences" droite={D}>
+      <h1 class="e">3. Si le temps le permet : les expériences</h1>
+      <hr class="filet" />
+      <p class="lead e">Le hasard contre les biais. Arel-Bundock (2021), chapitres 7 et 12.</p>
     </Slide>
 
     <Slide bandeau="Rappel · séance 11" droite={D}>
@@ -134,10 +241,8 @@
       <C13Controle />
     </Slide>
 
-    <!-- ================= 2. UNE VRAIE EXPÉRIENCE ================= -->
-
     <Slide fond="encre" bandeau="Une vraie expérience" droite={D}>
-      <h1 class="e">2. Une vraie expérience</h1>
+      <h1 class="e">Une vraie expérience</h1>
       <hr class="filet" />
       <p class="lead e">Gerber, Green et Larimer (2008), American Political Science Review.</p>
     </Slide>
@@ -169,16 +274,8 @@
       ]} />
     </Slide>
 
-    <Slide fond="encre" bandeau="Pause" droite={D}>
-      <h1 class="e">Pause</h1>
-      <hr class="filet" />
-      <p class="lead e">Ensuite&#8239;: la puissance statistique, puis votre travail final.</p>
-    </Slide>
-
-    <!-- ================= 3. LA PUISSANCE ================= -->
-
     <Slide fond="encre" bandeau="La puissance" droite={D}>
-      <h1 class="e">3. La puissance statistique</h1>
+      <h1 class="e">La puissance statistique</h1>
       <hr class="filet" />
       <p class="lead e">Arel-Bundock, Briggs, Doucouliagos, Mendoza Aviña et Stanley, «&#8239;Quantitative Political Science Research is Greatly Underpowered&#8239;».</p>
     </Slide>
@@ -196,47 +293,7 @@
       ]} /></div>
     </Slide>
 
-    <!-- ================= 4. VOTRE TRAVAIL FINAL ================= -->
-
-    <Slide fond="encre" bandeau="Travail final" droite={D}>
-      <h1 class="e">4. Votre travail final</h1>
-      <hr class="filet" />
-      <p class="lead e">Votre régression montre une association, pas une cause.</p>
-    </Slide>
-
-    <Slide bandeau="Travail final" droite={D}>
-      <h2 class="e">Une association, pas une cause</h2>
-      <div class="visuel ecrire">
-        <div class="col-t">À éviter</div><div class="col-t rouge">À écrire</div>
-        <div class="non">« La scolarité augmente l’intérêt pour la politique. »</div>
-        <div class="oui">« Les personnes plus scolarisées s’intéressent davantage à la politique, à âge et sexe égaux. »</div>
-        <div class="non">« L’effet de la scolarité est de 0,3. »</div>
-        <div class="oui">« Une année de scolarité de plus est associée à 0,3 point d’intérêt de plus. »</div>
-        <div class="non">« Nos résultats prouvent que… »</div>
-        <div class="oui">« Nos résultats sont compatibles avec l’idée que… »</div>
-      </div>
-      <p class="source e">Exemple fictif.</p>
-    </Slide>
-
-    <Slide bandeau="Travail final · des limites" droite={D}>
-      <h2 class="e">Quatre questions à poser à votre GOA</h2>
-      <div class="serre"><M11Liste items={[
-        { t: 'Quelle variable de mon GOA manque dans la CES ?', g: 'Dans quel sens fausse-t-elle mon estimé ? Regardez les signes de ses deux flèches.' },
-        { t: 'Qui manque dans mes données ?', g: 'Un sondage en ligne, des personnes qui acceptent de répondre, des valeurs manquantes.' },
-        { t: 'Mes variables mesurent-elles bien mes concepts ?', g: 'Une seule question, ou une échelle ?' },
-        { t: 'Y pourrait-il agir sur X ?', g: 'Si oui, la CES permet-elle de mesurer X avant Y ?' }
-      ]} /></div>
-    </Slide>
-
-    <Slide bandeau="Atelier" droite={D}>
-      <h2 class="e">Atelier&#8239;: nettoyer une variable, à la main</h2>
-      <M11Liste items={[
-        { t: 'Trouver la variable dans le codebook', g: 'Sa question exacte, ses codes, ses « ne sait pas ».' },
-        { t: 'La regarder', g: 'table(as_factor(df_raw$...)) : combien de réponses dans chaque catégorie ?' },
-        { t: 'La recoder', g: 'case_when(), de 0 à 1, comme à la séance 4.' },
-        { t: 'Vérifier', g: 'table(df_clean$..., useNA = "ifany") : rien ne s’est perdu en route ?' }
-      ]} />
-    </Slide>
+    <!-- ================= FIN ================= -->
 
     <Slide bandeau="Avant la prochaine séance" droite={D}>
       <h2 class="e">Avant la prochaine séance</h2>

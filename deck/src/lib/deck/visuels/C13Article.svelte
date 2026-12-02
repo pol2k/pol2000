@@ -11,6 +11,8 @@
    *                    on vise un endroit, on ne surligne pas);
    *          'ggl-b'   le tableau 3 : une régression MCO, comme dans le
    *                    travail final, mais X a été tiré au sort;
+   *          'pub'     le même document, p. 7 : la figure 1, le pic juste
+   *                    au-dessus du seuil de 5 % (le biais de publication);
    *          'ab'      Arel-Bundock, Briggs, Doucouliagos, Mendoza Aviña et
    *                    Stanley (2022), I4R Discussion Paper 6, p. 3-11 : la
    *                    puissance des tests publiés en science politique.
@@ -67,14 +69,23 @@
     { passages: [{ phrase: 'Power slowly increased from 1990 until about 2015.' }] }
   ];
 
+  // Le biais de publication, dans les mêmes pages (p. 7, figure 1).
+  const PUB = [
+    { passages: [], focus: { page: 4, y: 50 } },
+    { passages: [{ phrase: 'concentrated at or just above two conventional thresholds of statistical significance: 95% and 99%.' }], focus: { page: 4, y: 40 } },
+    { passages: [{ phrase: 'It is difficult to explain such a distribution of' }, { phrase: 'in the absence of selection on statistical significance.' }] },
+    { passages: [{ phrase: 'Since reported findings are characterized by publication bias' }] }
+  ];
+
   const DOCS = {
     'ggl-a': { etats: GA, pages: PG, mots: MG, premiere: 33 },
     lettre: { etats: LE, pages: PL, mots: ML, premiere: 46 },
     'ggl-b': { etats: GB, pages: PG, mots: MG, premiere: 33 },
-    ab: { etats: AB, pages: PA, mots: MA, premiere: 3 }
+    ab: { etats: AB, pages: PA, mots: MA, premiere: 3 },
+    pub: { etats: PUB, pages: PA, mots: MA, premiere: 3 }
   };
   const d = DOCS[partie];
-  const ab = partie === 'ab';
+  const ab = partie === 'ab' || partie === 'pub';
   const nom = ab ? 'Arel-Bundock et al. (2022)' : 'Gerber, Green et Larimer (2008)';
 </script>
 
@@ -134,6 +145,24 @@
         <span class="c13a-eti">La différence avec votre travail</span>
         <p class="c13a-grand">Ici, X a été tiré au sort</p>
         <p class="c13a-gris">Les groupes étaient semblables avant la lettre. L’écart vient de la lettre. On peut parler d’un effet.</p>
+      {/if}
+    {:else if partie === 'pub'}
+      {#if e === 0}
+        <span class="c13a-eti">La figure 1 · 16 649 résultats publiés</span>
+        <p class="c13a-grand">Plus on va à droite, plus le résultat est significatif</p>
+        <p class="c13a-gris">Les pointillés rouges : les seuils de 5 % et de 1 %.</p>
+      {:else if e === 1}
+        <span class="c13a-eti">Ce qu’on voit</span>
+        <p class="c13a-grand">Un pic juste au-dessus du seuil de 5 %</p>
+        <p class="c13a-gris">Beaucoup de résultats juste au-dessus, moins juste en dessous.</p>
+      {:else if e === 2}
+        <span class="c13a-eti">Le biais de publication</span>
+        <p class="c13a-grand">Les résultats non significatifs sont moins souvent publiés</p>
+        <p class="c13a-gris">Un biais de sélection : on ne voit que ce qui a passé la porte de la revue. Arel-Bundock (2021), p. 160-161.</p>
+      {:else}
+        <span class="c13a-eti">Dans votre travail</span>
+        <p class="c13a-grand">Un résultat non significatif est un vrai résultat</p>
+        <p class="c13a-gris">Rapportez-le comme les autres.</p>
       {/if}
     {:else}
       {#if e === 0}
