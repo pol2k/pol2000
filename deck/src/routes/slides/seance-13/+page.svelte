@@ -10,7 +10,8 @@
    * Le fil (refait le 2 décembre au soir, à la demande du professeur : toute
    * la séance porte sur les biais). 1. Les biais (Arel-Bundock 2021, ch. 8 à
    * 11), un gabarit (C13Biais : schéma à gauche, jauge « vrai effet / ce que
-   * trouve la régression » à droite) : les pompiers (le livre), une variable
+   * trouve la régression » à droite), et pour chaque biais un vrai article
+   * publié dans une revue reconnue (C13Cas) : les pompiers (le livre), une variable
    * omise en science politique, le sens du biais (C13Sens, p. 154-155); la
    * sélection, puis le biais de publication lu dans Arel-Bundock et al.
    * (2022), figure 1; la mesure, puis une échelle plutôt qu'une question; la
@@ -33,6 +34,7 @@
   import M11Carrefour from '$lib/deck/visuels/M11Carrefour.svelte';
   import C13Mondes from '$lib/deck/visuels/C13Mondes.svelte';
   import C13Biais from '$lib/deck/visuels/C13Biais.svelte';
+  import C13Cas from '$lib/deck/visuels/C13Cas.svelte';
   import C13Sens from '$lib/deck/visuels/C13Sens.svelte';
   import C13Vagues from '$lib/deck/visuels/C13Vagues.svelte';
   import C13Quiz from '$lib/deck/visuels/C13Quiz.svelte';
@@ -42,7 +44,7 @@
   import C13Article from '$lib/deck/visuels/C13Article.svelte';
   import { DEVOIRS, EVALUATIONS } from '$lib/data/cours.js';
 
-  const TOTAL = 39;
+  const TOTAL = 43;
   const dc = DEVOIRS.find((d) => d.seance === 13);
   const ex3 = EVALUATIONS.find((v) => v.id === 'examen3');
   const tf = EVALUATIONS.find((v) => v.id === 'final');
@@ -101,9 +103,19 @@
       <C13Sens />
     </Slide>
 
+    <Slide bandeau="Variable omise · un vrai article" droite={D}>
+      <h2 class="e">Dans une revue reconnue</h2>
+      <C13Cas biais="omise" />
+    </Slide>
+
     <Slide bandeau="Sélection" droite={D}>
       <h2 class="e">Le biais de sélection</h2>
       <C13Biais type="selection" />
+    </Slide>
+
+    <Slide bandeau="Sélection · un vrai article" droite={D}>
+      <h2 class="e">Dans une revue reconnue</h2>
+      <C13Cas biais="selection" />
     </Slide>
 
     <Slide bandeau="Sélection · le biais de publication" droite={D}>
@@ -120,9 +132,19 @@
       <C13Biais type="echelle" />
     </Slide>
 
+    <Slide bandeau="Mesure · un vrai article" droite={D}>
+      <h2 class="e">Dans une revue reconnue</h2>
+      <C13Cas biais="mesure" />
+    </Slide>
+
     <Slide bandeau="Simultanéité" droite={D}>
       <h2 class="e">Le biais de simultanéité</h2>
       <C13Biais type="simultaneite" />
+    </Slide>
+
+    <Slide bandeau="Simultanéité · un vrai article" droite={D}>
+      <h2 class="e">Dans une revue reconnue</h2>
+      <C13Cas biais="simultaneite" />
     </Slide>
 
     <Slide bandeau="Simultanéité · la CES" droite={D}>

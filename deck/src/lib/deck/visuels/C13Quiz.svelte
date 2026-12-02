@@ -8,8 +8,8 @@
 
   const NOMS = { omise: 'Variable omise', selection: 'Sélection', mesure: 'Mesure', simultaneite: 'Simultanéité' };
   const CAS = [
-    { s: 'Les pays où l’on mange le plus de chocolat comptent plus de prix Nobel par habitant.', r: 'omise',
-      p: 'La richesse d’un pays agit sur les deux : on y mange plus de chocolat, et on y finance plus de recherche.' },
+    { s: 'Les élèves qui déjeunent tous les matins ont de meilleures notes.', r: 'omise',
+      p: 'Le milieu familial agit sur les deux : déjeuner tous les matins, et réussir à l’école.' },
     { s: 'Les personnes qui suivent beaucoup les nouvelles s’intéressent plus à la politique.', r: 'simultaneite',
       p: 'Les nouvelles nourrissent l’intérêt, et l’intérêt pousse à suivre les nouvelles.' },
     { s: 'Un parti met un sondage sur son site : « Appuyez-vous notre chef ? » Presque tout le monde répond oui.', r: 'selection',
