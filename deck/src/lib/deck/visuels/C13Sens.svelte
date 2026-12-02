@@ -25,6 +25,10 @@
     { x: 'Alcool', y: 'Santé', z: 'Exercice', z2: '', sx: '−', sy: '+', res: 'trop bas', voir: 2 }
   ];
 
+  // Les deux flèches de Z : du bas de sa boîte (y 114) au haut de X et de Y
+  // (y 270), centrées sur chaque boîte; le signe au milieu de la flèche.
+  const FL = { y1: 118, y2: 264 };
+
   let e = $state(0);
   let hote = $state(null);
   $effect(() => {
@@ -52,12 +56,11 @@
         {@render boite(o + 200, 30, ex.z, ex.z2, 'c13s-z')}
         {@render boite(o + 20, 270, ex.x)}
         {@render boite(o + 400, 270, ex.y)}
-        <line x1={o + 240} y1="118" x2={o + 150} y2="264" class="c13s-fl c13s-r" marker-end="url(#c13s-fr)" />
-        <line x1={o + 460} y1="118" x2={o + 520} y2="264" class="c13s-fl c13s-r" marker-end="url(#c13s-fr)" />
-        <circle cx={o + 170} cy="185" r="26" class="c13s-signe" />
-        <text x={o + 170} y="198" class="c13s-st">{ex.sx}</text>
-        <circle cx={o + 515} cy="185" r="26" class="c13s-signe" />
-        <text x={o + 515} y="198" class="c13s-st">{ex.sy}</text>
+        {#each [[o + 270, o + 130, ex.sx], [o + 350, o + 510, ex.sy]] as [xa, xb, sg], j (j)}
+          <line x1={xa} y1={FL.y1} x2={xb} y2={FL.y2} class="c13s-fl c13s-r" marker-end="url(#c13s-fr)" />
+          <circle cx={(xa + xb) / 2} cy={(FL.y1 + FL.y2) / 2} r="26" class="c13s-signe" />
+          <text x={(xa + xb) / 2} y={(FL.y1 + FL.y2) / 2 + 13} class="c13s-st">{sg}</text>
+        {/each}
         <line x1={o + 240} y1="312" x2={o + 396} y2="312" class="c13s-fl" marker-end="url(#c13s-f)" />
       </g>
       <g class="c13s-app" class:c13s-vu={e >= ex.voir + 1}>
