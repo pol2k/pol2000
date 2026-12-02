@@ -35,18 +35,18 @@
   const LEG = [
     '180 002 ménages du Michigan, avant une élection primaire.',
     'Le hasard décide quel ménage reçoit quelle lettre, ou aucune.',
-    'Quatre lettres, de plus en plus insistantes.',
+    'Quatre lettres, de plus en plus insistantes. Les deux dernières montrent qui a voté, et promettent une liste à jour après l’élection.',
     'Participation à l’élection : de 29,7 % à 37,8 %.',
     'Montrer le vote des voisins : + 8,1 points. Comme le hasard a formé les groupes, c’est un effet de la lettre.'
   ];
 
   // Gerber, Green et Larimer (2008), tableau 2
   const GROUPES = [
-    { nom: 'Aucune lettre', gist: [], n: '99 999', taux: 29.7, cl: 'temoin' },
-    { nom: 'Devoir civique', gist: ['Votez !'], n: '≈ 20 000', taux: 31.5, cl: '' },
-    { nom: 'Observé.e.s', gist: ['On vous observe.'], n: '≈ 20 000', taux: 32.2, cl: '' },
-    { nom: 'Votre ménage', gist: ['Qui a voté chez', 'vous ?'], n: '≈ 20 000', taux: 34.5, cl: '' },
-    { nom: 'Vos voisins', gist: ['Qui a voté chez', 'vos voisins ?'], n: '≈ 20 000', taux: 37.8, cl: 'rouge' }
+    { nom: 'Aucune lettre', gist: ['Le groupe', 'de contrôle'], n: '99 999', taux: 29.7, cl: 'temoin' },
+    { nom: 'Le devoir', gist: ['« Votez, c’est', 'votre devoir. »'], n: '≈ 20 000', taux: 31.5, cl: '' },
+    { nom: 'On vous étudie', gist: ['Des chercheurs', 'vérifieront si', 'vous votez.'], n: '≈ 20 000', taux: 32.2, cl: '' },
+    { nom: 'Votre ménage', gist: ['La liste de qui', 'a voté chez vous'], n: '≈ 20 000', taux: 34.5, cl: '' },
+    { nom: 'Vos voisins', gist: ['La liste de qui', 'a voté sur', 'votre rue'], n: '≈ 20 000', taux: 37.8, cl: 'rouge' }
   ];
   const CX = [215, 455, 695, 935, 1175]; // centre de chaque colonne
   const BASE = 500; // ligne du 0 %
@@ -78,7 +78,7 @@
 </script>
 
 <div class="visuel c13g" bind:this={hote}>
-  <svg viewBox="0 0 1400 580" role="img" aria-label="Une expérience au Michigan avant la primaire d’août 2006. Le hasard répartit 180 002 ménages : 99 999 ne reçoivent aucune lettre, environ 20 000 reçoivent chacune de quatre lettres de plus en plus insistantes. Participation : aucune lettre 29,7&#8239;%, devoir civique 31,5&#8239;%, observé.e.s 32,2&#8239;%, votre ménage 34,5&#8239;%, vos voisins 37,8&#8239;%. Montrer le vote des voisins ajoute 8,1 points.">
+  <svg viewBox="0 0 1400 580" role="img" aria-label="Une expérience au Michigan avant la primaire d’août 2006. Le hasard répartit 180 002 ménages : 99 999 ne reçoivent aucune lettre, environ 20 000 reçoivent chacune de quatre lettres de plus en plus insistantes. Participation : aucune lettre 29,7&#8239;%, devoir civique 31,5&#8239;%, on vous étudie 32,2&#8239;%, votre ménage 34,5&#8239;%, vos voisins 37,8&#8239;%. Montrer le vote des voisins ajoute 8,1 points.">
     <!-- en-tête -->
     <text x="700" y="60" class="c13g-tete" class:c13g-fondu={e >= 2}>Michigan, primaire d’août 2006</text>
 
@@ -108,16 +108,16 @@
     <!-- les lettres -->
     <g class="c13g-lettres" class:c13g-vu={e >= 2}>
       {#each GROUPES as g, k (g.nom)}
-        <rect x={CX[k] - LC / 2} y="60" width={LC} height="124" class="c13g-carte c13g-{g.cl}" />
+        <rect x={CX[k] - LC / 2} y="36" width={LC} height="146" class="c13g-carte c13g-{g.cl}" />
         {#if k > 0}
-          <g transform="translate({CX[k]} 60)" class="c13g-env c13g-{g.cl}">
+          <g transform="translate({CX[k]} 36)" class="c13g-env c13g-{g.cl}">
             <rect x="-24" y="-16" width="48" height="32" />
             <path d="M -24 -16 L 0 4 L 24 -16" />
           </g>
         {/if}
-        <text x={CX[k]} y={k > 0 ? 110 : 130} class="c13g-nom c13g-{g.cl}">{g.nom}</text>
+        <text x={CX[k]} y="84" class="c13g-nom c13g-{g.cl}">{g.nom}</text>
         {#each g.gist as l, j (j)}
-          <text x={CX[k]} y={142 + j * 26} class="c13g-gist">{l}</text>
+          <text x={CX[k]} y={114 + j * 23} class="c13g-gist">{l}</text>
         {/each}
       {/each}
     </g>
