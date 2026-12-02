@@ -114,3 +114,32 @@ and the book page.
 Visual design of the new figures, following deck conventions (Plex Mono,
 paper/ink, red accent, 2 px rules, click states via `brancherTemps`,
 deterministic drawings).
+
+## Revision, same day (pol-0rs)
+
+The instructor could not teach the first version: even part 1 was not clear
+to them, and the quasi-experimental methods are not among the course's
+objectives (syllabus, third part: fundamental problem, controls, DAGs,
+biases). New plan, 29 slides:
+
+1. The fundamental problem, slowly: Marie, the six-person table (both
+   worlds, one world, choosing gives 5, a coin gives 2, the 20 draws), then
+   "controlling vs randomizing" (what regression with controls can and cannot
+   equalize), then the whole idea in six sentences.
+2. One real experiment: Gerber, Green and Larimer (2008), APSR, Michigan
+   August 2006 primary, 180 002 households; turnout 29.7 % (no letter) to
+   37.8 % (neighbours letter), +8.1 points. The instructor's own survey
+   experiment was dropped: it tests a measurement method, not a political
+   cause.
+3. Statistical power: 40 simulated small studies (9 % power each; 3 of 40
+   significant, exaggerated to 1.5 vs a true 0.4; pooled, 0.37), then
+   Arel-Bundock, Briggs, Doucouliagos, Mendoza Aviña and Stanley (JOP 2025;
+   I4R DP 6, 2022): 16 649 tests, median power about 10 %, 1 in 10 tests at
+   80 %, methodologists guessed 43 %. Tone set by the instructor: everyone
+   does what they can with their data, and the discipline progresses on
+   average.
+4. The final paper: an association, not a cause; four questions for the
+   limits; workshop cleaning a variable by hand (done live in Positron).
+
+Discontinuity, fixed effects, difference-in-differences, the ladder and the
+bias recap were removed.

@@ -58,7 +58,7 @@ export const SEANCES = [
   { n: 10, court: 'Causalité', date: '2026-11-12', partie: 3, titre: "Le problème fondamental de l'inférence causale", resume: 'On ne voit jamais les deux mondes à la fois. Tout part de là.', note: "L'examen 2 n'a pas lieu en classe : après la grève, il se fait à distance, du 19 au 22 novembre." },
   { n: 11, court: 'GOA', date: '2026-11-19', partie: 3, titre: 'Les graphes orientés acycliques (GOA)', resume: 'Dessiner ses hypothèses causales. Décider quoi contrôler, ou pas.', note: "L'examen 2 ouvre à 18h30 : à faire chez vous après le cours, à remettre dimanche 22 novembre à 18h30.", deck: 'slides/seance-11/' },
   { n: 12, court: 'Rencontres', date: '2026-11-26', partie: 0, titre: 'Rencontres individuelles', resume: "Pas de cours de la semaine : on revient sur l'examen 2 et on avance votre travail final, un.e à la fois." },
-  { n: 13, court: 'Contourner', date: '2026-12-03', partie: 3, titre: 'Le problème fondamental, et comment le contourner', resume: "L'expérience aléatoire, puis quatre façons de s'en approcher quand on ne peut pas tirer au sort.", deck: 'slides/seance-13/' },
+  { n: 13, court: 'Causalité', date: '2026-12-03', partie: 3, titre: 'Causalité et expériences', resume: "Le problème fondamental, une vraie expérience, la puissance statistique. Puis un atelier pour le travail final.", deck: 'slides/seance-13/' },
   { n: 14, court: 'Révision', date: '2026-12-10', partie: 3, titre: 'Révision, puis examen 3', resume: 'On revoit la session. Rien de nouveau.', note: 'Examen 3 en classe, de 17h20 à 18h20, après le cours · travail final vendredi 18 décembre.', examen: true }
 ];
 

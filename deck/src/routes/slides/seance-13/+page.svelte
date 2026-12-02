@@ -1,52 +1,43 @@
 <script>
   /**
-   * POL-2000 — Séance 13 · Le problème fondamental, et comment le contourner
+   * POL-2000 — Séance 13 · Causalité et expériences
    * Jeudi 3 décembre 2026, 15h30–18h20. Le dernier cours qui enseigne du
    * nouveau : le 10 décembre, révision, puis l'examen 3.
    *
-   * Doctrine : moins de texte, plus de figure. Une idée par diapo; on reste
-   * en surface (l'idée, un dessin, un exemple du livre, ce qu'il faut croire).
+   * Doctrine : moins de texte, plus de figure; on reste en surface, et chaque
+   * diapo se dit en une phrase.
    *
-   * Le fil. 1. Le problème fondamental (Arel-Bundock 2021, ch. 7) : Marie
-   * (séance 11), puis six personnes fictives dont on voit d'abord les deux
-   * mondes, puis un seul; comparer deux groupes quand chacun choisit donne 5
-   * au lieu de 2. 2. L'expérience aléatoire (ch. 12) : la pièce, les 20
-   * tirages possibles, la même chose dans R, 1 000 tirages, Bertrand et
-   * Mullainathan (déjà vus à la séance 5). Pause. 3. Quand on ne peut pas
-   * tirer au sort (ch. 13 et 15) : expérience naturelle (Bhavnani 2009),
-   * discontinuité (Fisman, Schulz et Vig 2014, illustration fictive), effets
-   * fixes (Sevi, Arel-Bundock et Blais 2019), doubles différences (la CES
-   * 2025 de la séance 8). Puis le tableau récapitulatif, l'échelle de
-   * crédibilité, les quatre biais déjà vus, et le travail final.
-   * Les variables instrumentales sont volontairement laissées de côté.
+   * Le fil. 1. Le problème fondamental, lentement (Arel-Bundock 2021, ch. 7) :
+   * Marie (séance 11), six personnes fictives, deux mondes puis un seul;
+   * comparer deux groupes quand chacun choisit donne 5 au lieu de 2; à pile
+   * ou face, 2; les 20 tirages possibles; ce que règle une régression avec
+   * contrôles et ce que règle le hasard; le tout en six phrases.
+   * 2. Une vraie expérience : Gerber, Green et Larimer (2008), APSR.
+   * Pause. 3. La puissance statistique : 40 petites études simulées, puis
+   * Arel-Bundock et al. (2025), Journal of Politics. Le ton : chacun fait ce
+   * qu'il peut avec ses données, et la discipline avance en mettant les
+   * études ensemble. 4. Le travail final : une association, pas une cause;
+   * quatre questions pour les limites; puis un atelier (nettoyer une variable
+   * à la main, en direct dans Positron).
    *
    * Les chiffres calculés viennent de src/lib/data/seance13c.js
-   * (outils/seance13c_data.R). Les chiffres des études publiées sont cités
-   * avec leur page, jamais présentés comme une sortie de R.
+   * (outils/seance13c_data.R). Les chiffres des articles sont cités, jamais
+   * présentés comme une sortie de R.
    */
   import { base } from '$app/paths';
   import Deck from '$lib/deck/Deck.svelte';
   import Slide from '$lib/deck/Slide.svelte';
   import Session from '$lib/deck/visuels/Session.svelte';
-  import Console from '$lib/deck/visuels/Console.svelte';
   import M11Liste from '$lib/deck/visuels/M11Liste.svelte';
   import M11Carrefour from '$lib/deck/visuels/M11Carrefour.svelte';
-  import M13Quatre from '$lib/deck/visuels/M13Quatre.svelte';
   import C13Mondes from '$lib/deck/visuels/C13Mondes.svelte';
   import C13Vingt from '$lib/deck/visuels/C13Vingt.svelte';
-  import C13Mille from '$lib/deck/visuels/C13Mille.svelte';
-  import C13Cv from '$lib/deck/visuels/C13Cv.svelte';
-  import C13Loterie from '$lib/deck/visuels/C13Loterie.svelte';
-  import C13Seuil from '$lib/deck/visuels/C13Seuil.svelte';
-  import C13Fixes from '$lib/deck/visuels/C13Fixes.svelte';
-  import C13DoubleDiff from '$lib/deck/visuels/C13DoubleDiff.svelte';
-  import C13Recap from '$lib/deck/visuels/C13Recap.svelte';
-  import C13Echelle from '$lib/deck/visuels/C13Echelle.svelte';
-  import { R13 } from '$lib/data/seance13c.js';
+  import C13Controle from '$lib/deck/visuels/C13Controle.svelte';
+  import C13Ggl from '$lib/deck/visuels/C13Ggl.svelte';
+  import C13Puissance from '$lib/deck/visuels/C13Puissance.svelte';
   import { DEVOIRS, EVALUATIONS } from '$lib/data/cours.js';
 
-  const TOTAL = 32;
-  const avec = (cle, notes = []) => R13[cle].map((l, i) => ({ ...l, note: notes[i] || '' }));
+  const TOTAL = 29;
   const dc = DEVOIRS.find((d) => d.seance === 13);
   const ex3 = EVALUATIONS.find((v) => v.id === 'examen3');
   const tf = EVALUATIONS.find((v) => v.id === 'final');
@@ -55,7 +46,7 @@
 </script>
 
 <svelte:head>
-  <title>POL-2000 · Séance 13 · Le problème fondamental, et comment le contourner</title>
+  <title>POL-2000 · Séance 13 · Causalité et expériences</title>
 </svelte:head>
 
 <Deck total={TOTAL} logo="{base}/img/ulaval-logo.png">
@@ -66,7 +57,7 @@
     <Slide fond="encre" bandeau="Laurence-Olivier M. Foisy" droite={D}>
       <div class="titre">
         <p class="surtitre e">POL-2000 · Méthodologie quantitative</p>
-        <h1 class="e">Le problème fondamental, et comment le contourner</h1>
+        <h1 class="e">Causalité et expériences</h1>
         <hr class="filet" />
         <p class="lead e">Séance 13 · jeudi 3 décembre 2026</p>
       </div>
@@ -86,8 +77,9 @@
       <h2 class="e">Aujourd’hui</h2>
       <M11Liste tout items={[
         { t: 'Le problème fondamental de l’inférence causale', g: 'Arel-Bundock (2021), chapitre 7.' },
-        { t: 'L’expérience aléatoire', g: 'Chapitre 12.' },
-        { t: 'Quand on ne peut pas tirer au sort', g: 'Chapitres 13 et 15.' }
+        { t: 'Une vraie expérience', g: 'Gerber, Green et Larimer (2008).' },
+        { t: 'La puissance statistique', g: 'Arel-Bundock et al. (2025).' },
+        { t: 'Votre travail final, puis un atelier', g: 'Nettoyer une variable, à la main.' }
       ]} />
     </Slide>
 
@@ -96,7 +88,7 @@
     <Slide fond="encre" bandeau="Le problème fondamental" droite={D}>
       <h1 class="e">1. Le problème fondamental</h1>
       <hr class="filet" />
-      <p class="lead e">Arel-Bundock (2021), chapitre 7.</p>
+      <p class="lead e">Vu en vitesse à la séance 11. Cette fois, lentement. Arel-Bundock (2021), chapitre 7.</p>
     </Slide>
 
     <Slide bandeau="Rappel · séance 11" droite={D}>
@@ -139,128 +131,125 @@
       <C13Mondes mode="choix" />
     </Slide>
 
-    <!-- ================= 2. L'EXPÉRIENCE ALÉATOIRE ================= -->
-
-    <Slide fond="encre" bandeau="L’expérience aléatoire" droite={D}>
-      <h1 class="e">2. L’expérience aléatoire</h1>
-      <hr class="filet" />
-      <p class="lead e">Arel-Bundock (2021), chapitre 12.</p>
-    </Slide>
-
-    <Slide bandeau="L’expérience aléatoire" droite={D}>
+    <Slide bandeau="Le hasard" droite={D}>
       <h2 class="e">À pile ou face</h2>
       <C13Mondes mode="piece" />
     </Slide>
 
-    <Slide bandeau="L’expérience aléatoire" droite={D}>
+    <Slide bandeau="Le hasard" droite={D}>
       <h2 class="e">Toutes les façons de tirer à pile ou face</h2>
       <C13Vingt />
     </Slide>
 
-    <Slide bandeau="Dans R" droite={D}>
-      <h2 class="e">Dans R&#8239;: les deux mondes</h2>
-      <div class="console-seule"><Console lignes={avec('deux_mondes', [
-        'Dans une simulation, on fabrique les deux mondes nous-mêmes.',
-        'L’effet de l’université : 2 points, pour tout le monde.'
-      ])} /></div>
+    <Slide bandeau="Contrôler ou tirer au sort" droite={D}>
+      <h2 class="e">Contrôler ou tirer au sort</h2>
+      <C13Controle />
     </Slide>
 
-    <Slide bandeau="Dans R" droite={D}>
-      <h2 class="e">Dans R&#8239;: chacun choisit</h2>
-      <div class="console-seule"><Console lignes={avec('choix', [
-        'Les personnes déjà intéressées vont à l’université.',
-        'Plus de 5 : bien loin du vrai effet.'
-      ])} /></div>
+    <Slide bandeau="Le problème fondamental" droite={D}>
+      <h2 class="e">Le problème fondamental, en six phrases</h2>
+      <div class="serre6"><M11Liste items={[
+        { t: 'Un effet causal, c’est la différence entre deux mondes, pour une même personne.' },
+        { t: 'On ne voit jamais qu’un seul des deux mondes.' },
+        { t: 'Alors on compare des groupes.' },
+        { t: 'Ça marche si les groupes auraient été pareils sans le traitement.' },
+        { t: 'Quand chacun choisit, ils ne le sont pas : l’écart mêle l’effet et l’avance de départ.' },
+        { t: 'Le hasard rend les groupes pareils, en moyenne : l’écart devient l’effet.' }
+      ]} /></div>
     </Slide>
 
-    <Slide bandeau="Dans R" droite={D}>
-      <h2 class="e">Dans R&#8239;: à pile ou face</h2>
-      <div class="console-seule"><Console lignes={avec('hasard', [
-        'Cette fois, une pièce décide pour chaque personne.',
-        'Presque 2.'
-      ])} /></div>
-    </Slide>
+    <!-- ================= 2. UNE VRAIE EXPÉRIENCE ================= -->
 
-    <Slide bandeau="L’expérience aléatoire" droite={D}>
-      <h2 class="e">Plus de monde, moins d’écart</h2>
-      <C13Mille />
+    <Slide fond="encre" bandeau="Une vraie expérience" droite={D}>
+      <h1 class="e">2. Une vraie expérience</h1>
+      <hr class="filet" />
+      <p class="lead e">Gerber, Green et Larimer (2008), American Political Science Review.</p>
     </Slide>
 
     <Slide bandeau="Une vraie expérience" droite={D}>
-      <h2 class="e">Des CV identiques, sauf le nom</h2>
-      <C13Cv />
+      <h2 class="e">La pression sociale fait-elle voter&#8239;?</h2>
+      <C13Ggl />
     </Slide>
 
-    <Slide bandeau="L’expérience aléatoire" droite={D}>
+    <Slide bandeau="Une vraie expérience" droite={D}>
       <h2 class="e">Pourquoi ne pas tout tirer au sort&#8239;?</h2>
       <M11Liste items={[
         { t: 'Certaines causes ne se tirent pas au sort', g: 'Le sexe, l’âge, le pays de naissance.' },
         { t: 'D’autres ne doivent pas l’être', g: 'On n’impose pas une guerre ni un décrochage scolaire.' },
         { t: 'Le passé ne se refait pas', g: 'On ne recommencera pas l’élection de 2025.' },
-        { t: 'Une expérience n’est pas toujours la vraie vie', g: 'Ce qui marche dans un sondage marche-t-il ailleurs ?' }
+        { t: 'Une expérience n’est pas toujours la vraie vie', g: 'Ce qui marche au Michigan en 2006 marche-t-il au Québec aujourd’hui ?' }
       ]} />
     </Slide>
 
     <Slide fond="encre" bandeau="Pause" droite={D}>
       <h1 class="e">Pause</h1>
       <hr class="filet" />
-      <p class="lead e">Ensuite&#8239;: quand on ne peut pas tirer au sort.</p>
+      <p class="lead e">Ensuite&#8239;: la puissance statistique, puis votre travail final.</p>
     </Slide>
 
-    <!-- ================= 3. QUAND ON NE PEUT PAS TIRER AU SORT ================= -->
+    <!-- ================= 3. LA PUISSANCE ================= -->
 
-    <Slide fond="encre" bandeau="Sans tirage au sort" droite={D}>
-      <h1 class="e">3. Quand on ne peut pas tirer au sort</h1>
+    <Slide fond="encre" bandeau="La puissance" droite={D}>
+      <h1 class="e">3. La puissance statistique</h1>
       <hr class="filet" />
-      <p class="lead e">Trouver des groupes qui se ressemblent quand même. Arel-Bundock (2021), chapitres 13 et 15.</p>
+      <p class="lead e">Arel-Bundock, Briggs, Doucouliagos, Mendoza Aviña et Stanley (2025), Journal of Politics.</p>
     </Slide>
 
-    <Slide bandeau="Sans tirage au sort" droite={D}>
-      <h2 class="e">Quatre façons de s’approcher d’une expérience</h2>
-      <M11Liste items={[
-        { t: 'L’expérience naturelle', g: 'Le hasard l’a fait pour nous.' },
-        { t: 'La discontinuité', g: 'Juste au-dessus d’un seuil, contre juste en dessous.' },
-        { t: 'Les effets fixes', g: 'Comparer chacun avec lui-même.' },
-        { t: 'Les doubles différences', g: 'Avant, après, avec un groupe de comparaison.' }
-      ]} />
+    <Slide bandeau="La puissance" droite={D}>
+      <h2 class="e">La puissance statistique</h2>
+      <div class="definition e">
+        <p class="grosse">La chance qu’une étude détecte un effet qui existe vraiment.</p>
+        <p class="lead">Petit effet, petit échantillon&#8239;: petite puissance.</p>
+      </div>
     </Slide>
 
-    <Slide bandeau="Expérience naturelle" droite={D}>
-      <h2 class="e">Une expérience naturelle&#8239;: des sièges tirés au sort</h2>
-      <C13Loterie />
+    <Slide bandeau="La puissance" droite={D}>
+      <h2 class="e">Quarante petites études sur le même effet</h2>
+      <C13Puissance />
     </Slide>
 
-    <Slide bandeau="Discontinuité" droite={D}>
-      <h2 class="e">La discontinuité&#8239;: gagner de justesse</h2>
-      <C13Seuil />
+    <Slide bandeau="La puissance" droite={D}>
+      <h2 class="e">En science politique, la plupart des études sont peu puissantes</h2>
+      <div class="visuel chiffres">
+        <div class="tuile"><span class="poids">16&#8239;649</span><span>tests statistiques, tirés d’environ 2&#8239;000 articles</span></div>
+        <div class="tuile rouge-b"><span class="poids">10&#8239;%</span><span>la puissance d’un test typique (la médiane)</span></div>
+        <div class="tuile rouge-b"><span class="poids">1 sur 10</span><span>les tests qui atteignent 80&#8239;% de puissance</span></div>
+        <div class="tuile"><span class="poids">43&#8239;%</span><span>la part des tests à 80&#8239;% de puissance, selon les spécialistes de méthodologie</span></div>
+      </div>
+      <p class="source e">Arel-Bundock et al. (2025), Journal of Politics · version de travail : I4R Discussion Paper no 6 (2022), p. 3.</p>
     </Slide>
 
-    <Slide bandeau="Effets fixes" droite={D}>
-      <h2 class="e">Les effets fixes&#8239;: comparer chacun avec lui-même</h2>
-      <C13Fixes />
+    <Slide bandeau="La puissance" droite={D}>
+      <h2 class="e">Ce que ça veut dire</h2>
+      <div class="serre"><M11Liste items={[
+        { t: 'Une étude seule peut rater un vrai effet', g: 'Ce n’est pas de la paresse : les données coûtent cher, et chaque équipe fait avec ce qu’elle a.' },
+        { t: 'Une étude seule qui trouve un effet l’exagère souvent', g: 'Dans leurs données, les effets publiés sont près de deux fois trop grands (médiane : 1,9).' },
+        { t: 'Mises ensemble, les études s’approchent du vrai effet', g: 'C’est comme ça qu’ils ont mesuré la puissance : avec 351 méta-analyses.' },
+        { t: 'Et votre travail final ?', g: 'Avec des milliers de répondants de la CES, votre puissance est bonne. Votre limite est ailleurs : la causalité.' }
+      ]} /></div>
     </Slide>
 
-    <Slide bandeau="Doubles différences" droite={D}>
-      <h2 class="e">Les doubles différences&#8239;: gagner rend-il plus satisfait&#8239;?</h2>
-      <C13DoubleDiff />
+    <!-- ================= 4. VOTRE TRAVAIL FINAL ================= -->
+
+    <Slide fond="encre" bandeau="Travail final" droite={D}>
+      <h1 class="e">4. Votre travail final</h1>
+      <hr class="filet" />
+      <p class="lead e">Votre régression montre une association, pas une cause.</p>
     </Slide>
 
-    <Slide bandeau="Bilan" droite={D}>
-      <h2 class="e">Cinq méthodes, une même idée</h2>
-      <C13Recap />
+    <Slide bandeau="Travail final" droite={D}>
+      <h2 class="e">Une association, pas une cause</h2>
+      <div class="visuel ecrire">
+        <div class="col-t">À éviter</div><div class="col-t rouge">À écrire</div>
+        <div class="non">« La scolarité augmente l’intérêt pour la politique. »</div>
+        <div class="oui">« Les personnes plus scolarisées s’intéressent davantage à la politique, à âge et sexe égaux. »</div>
+        <div class="non">« L’effet de la scolarité est de 0,3. »</div>
+        <div class="oui">« Une année de scolarité de plus est associée à 0,3 point d’intérêt de plus. »</div>
+        <div class="non">« Nos résultats prouvent que… »</div>
+        <div class="oui">« Nos résultats sont compatibles avec l’idée que… »</div>
+      </div>
+      <p class="source e">Exemple fictif.</p>
     </Slide>
-
-    <Slide bandeau="Bilan" droite={D}>
-      <h2 class="e">Toutes les preuves ne se valent pas</h2>
-      <C13Echelle ici />
-    </Slide>
-
-    <Slide bandeau="Bilan · les biais" droite={D}>
-      <h2 class="e">Les quatre biais, vus pendant la session</h2>
-      <M13Quatre bilan />
-    </Slide>
-
-    <!-- ================= CLÔTURE ================= -->
 
     <Slide bandeau="Travail final · des limites" droite={D}>
       <h2 class="e">Quatre questions à poser à votre GOA</h2>
@@ -270,6 +259,16 @@
         { t: 'Mes variables mesurent-elles bien mes concepts ?', g: 'Une seule question, ou une échelle ?' },
         { t: 'Y pourrait-il agir sur X ?', g: 'Si oui, la CES permet-elle de mesurer X avant Y ?' }
       ]} /></div>
+    </Slide>
+
+    <Slide bandeau="Atelier" droite={D}>
+      <h2 class="e">Atelier&#8239;: nettoyer une variable, à la main</h2>
+      <M11Liste items={[
+        { t: 'Trouver la variable dans le codebook', g: 'Sa question exacte, ses codes, ses « ne sait pas ».' },
+        { t: 'La regarder', g: 'table(as_factor(df_raw$...)) : combien de réponses dans chaque catégorie ?' },
+        { t: 'La recoder', g: 'case_when(), de 0 à 1, comme à la séance 4.' },
+        { t: 'Vérifier', g: 'table(df_clean$..., useNA = "ifany") : rien ne s’est perdu en route ?' }
+      ]} />
     </Slide>
 
     <Slide bandeau="Avant la prochaine séance" droite={D}>
@@ -293,7 +292,7 @@
         </a>
         <div class="tuile">
           <strong>Pour aller plus loin</strong>
-          <span>Arel-Bundock (2021), chapitres 7, 12, 13 et 15.</span>
+          <span>Arel-Bundock (2021), chapitres 7 et 12.</span>
         </div>
       </div>
     </Slide>
@@ -325,7 +324,15 @@
 .merci h1 { font-size: 3.4em; }
 
 .source { margin-top: 0.8em; font-size: 0.8em; color: var(--dk-gris); }
-.console-seule { width: 100%; max-width: 52em; margin: 0.6em auto 0; }
+.serre6 { font-size: 0.74em; width: 100%; }
+.definition { margin: 2.2em auto 0; max-width: 46em; display: flex; flex-direction: column; gap: 1em; }
+.definition .grosse { font-size: 1.9em; font-weight: 700; line-height: 1.25; margin: 0; }
+.chiffres { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2em; margin: 1.2em auto 0; }
+.ecrire { width: 100%; max-width: 60em; margin: 0.8em auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em 1.4em; font-size: 0.9em; }
+.ecrire .col-t { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8em; color: var(--dk-gris); border-bottom: 2px solid var(--dk-encre); padding-bottom: 0.3em; }
+.ecrire .col-t.rouge { color: var(--dk-accent); border-color: var(--dk-accent); }
+.ecrire .non { color: var(--dk-gris); text-decoration: line-through; text-decoration-thickness: 2px; padding: 0.4em 0; }
+.ecrire .oui { font-weight: 600; padding: 0.4em 0; }
 .serre { font-size: 0.82em; width: 100%; }
 
 .avant { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2em; margin: 1.2em auto 0; }

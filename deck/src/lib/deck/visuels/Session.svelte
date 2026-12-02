@@ -27,7 +27,7 @@
     { n: 10, g: 12, d: 'jeudi 12 novembre', c: '12 nov', p: 3, t: "Le problème fondamental de l'inférence causale", q: 'On ne voit jamais les deux mondes à la fois. Tout part de là.', note: 'Examen 2 en classe, de 17h20 à 18h20, après le cours. Grève annoncée : s’il y a piquetage, le cours et l’examen pourraient être reportés. Surveillez votre courriel.' },
     { n: 11, d: 'jeudi 19 novembre', c: '19 nov', p: 3, t: 'Les graphes orientés acycliques (GOA)', q: 'Dessiner ses hypothèses causales. Décider quoi contrôler, ou pas.' },
     { n: 12, g: 6, d: 'jeudi 26 novembre', c: '26 nov', p: 0, t: 'Rencontres individuelles', q: "Pas de cours : on revient sur l'examen 2 et on avance votre travail final, un.e à la fois." },
-    { n: 13, g: 14, d: 'jeudi 3 décembre', c: '3 déc', p: 3, t: 'Le problème fondamental, et comment le contourner', q: "L'expérience aléatoire, puis quatre façons de s'en approcher quand on ne peut pas tirer au sort." },
+    { n: 13, g: 14, d: 'jeudi 3 décembre', c: '3 déc', p: 3, t: 'Causalité et expériences', q: "Le problème fondamental, une vraie expérience, la puissance statistique. Puis un atelier pour le travail final." },
     { n: 14, d: 'jeudi 10 décembre', c: '10 déc', p: 3, t: 'Révision, puis examen 3', q: 'On revoit la session. Rien de nouveau.', note: 'Examen 3 en classe, de 17h20 à 18h20 · travail final vendredi 18 décembre.' }
   ];
   const PARTIES = ['', 'Concepts de base', 'Régression', 'Inférence causale'];
