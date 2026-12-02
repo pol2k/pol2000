@@ -213,7 +213,7 @@ d'automne 2026 compte **14 séances** le jeudi, aucune ne tombant sur un jour f�
 | 10 | jeudi 12 novembre 2026 | Le problème fondamental de l'inférence causale |
 | 11 | jeudi 19 novembre 2026 | Les graphes orientés acycliques (GOA), puis **Examen 2** à distance (ouvre à 18h30, 72 heures) |
 | 12 | jeudi 26 novembre 2026 | Rencontres individuelles — aucun cours (retour sur l'examen 2, travail final) |
-| 13 | jeudi 3 décembre 2026 | Causalité et expériences : le problème fondamental, une vraie expérience, la puissance statistique ; atelier pour le travail final |
+| 13 | jeudi 3 décembre 2026 | Causalité et expériences : le problème fondamental, une vraie expérience, la puissance statistique, puis un atelier pour le travail final |
 | 14 | jeudi 10 décembre 2026 | Révision de la session, puis **Examen 3** (17h20 à 18h20) |
 
 **Remises et échéances**

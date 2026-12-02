@@ -20,17 +20,23 @@
    *   0  une pièce par personne;  1  Jade, Félix et Samuel à
    *   l'université;  2  un seul monde par personne;  3  moyennes, écart 2;
    *   4  la pièce ne regarde pas qui était déjà intéressé.
+   * mode = 'relance' : et si la pièce était tombée autrement ?
+   *   0  le tirage de 'piece' (écart 2);  1  un autre tirage (3,33);
+   *   2  un autre (0,67);  3  les 20 tirages : de −1 à 5, 2 en moyenne.
+   *
+   * Le vocabulaire du livre est posé sur le tableau ('dieu') : résultats
+   * potentiels, effet individuel, effet moyen.
    */
   import { brancherTemps } from '../temps.js';
-  import { SIX } from '$lib/data/seance13c.js';
+  import { SIX, RELANCE } from '$lib/data/seance13c.js';
 
   let { mode = 'dieu' } = $props();
 
   const LEGENDES = {
     dieu: [
-      'Six personnes. Pour chacune, son intérêt pour la politique dans les deux mondes.',
-      'L’effet de l’université pour chaque personne : la différence entre ses deux mondes.',
-      `L’effet varie d’une personne à l’autre. En moyenne : ${SIX.vrai} points.`
+      'Six personnes. Pour chacune, deux résultats potentiels : son intérêt sans et avec l’université.',
+      'L’effet individuel : la différence entre les deux mondes d’une même personne.',
+      `L’effet varie d’une personne à l’autre. L’effet moyen : ${SIX.vrai} points.`
     ],
     cache: [
       'Les mêmes six personnes. Mais chacune ne prend qu’une route.',
@@ -50,6 +56,12 @@
       'On n’observe toujours qu’un seul monde par personne.',
       `Écart : ${fr(SIX.est_piece)}. Le vrai effet : ${SIX.vrai}.`,
       'La pièce ne sait pas qui était déjà intéressé. Ici, elle tombe juste. Parfois, elle se trompe un peu.'
+    ],
+    relance: [
+      `Le tirage d’avant : ${liste(RELANCE.tirages[0].membres)}. Écart : ${fr(RELANCE.tirages[0].estime)}. Mais la pièce aurait pu tomber autrement.`,
+      `On relance la pièce : ${liste(RELANCE.tirages[1].membres)}. Léa et Anh, déjà intéressées, tombent du même côté. Écart : ${fr(RELANCE.tirages[1].estime)}.`,
+      `On la relance encore : ${liste(RELANCE.tirages[2].membres)}. Cette fois, l’écart est trop petit : ${fr(RELANCE.tirages[2].estime)}.`,
+      `Les ${RELANCE.n} tirages possibles donnent de ${fr(RELANCE.min)} à ${fr(RELANCE.max)}. En moyenne : ${fr(RELANCE.moy)}. Le hasard se trompe parfois, mais pas toujours dans le même sens.`
     ]
   };
   const LEG = LEGENDES[mode];
@@ -64,17 +76,21 @@
 
   function fr(x) {
     const r = Math.round(x * 100) / 100;
-    return String(r).replace('.', ',');
+    return String(r).replace('.', ',').replace('-', '−');
+  }
+  function liste(m) {
+    return m.slice(0, -1).join(', ') + ' et ' + m[m.length - 1];
   }
   const signe = (x) => (x > 0 ? '+' + fr(x) : fr(x));
 
   // Qui va à l'université, selon le mode.
-  const groupe = mode === 'piece' ? SIX.piece : SIX.choix;
-  const P = SIX.noms.map((nom, i) => ({
+  const k = $derived(Math.min(e, RELANCE.tirages.length - 1));
+  const groupe = $derived(mode === 'relance' ? RELANCE.tirages[k].membres : mode === 'piece' ? SIX.piece : SIX.choix);
+  const P = $derived(SIX.noms.map((nom, i) => ({
     nom, sans: SIX.sans[i], avec: SIX.avec[i], effet: SIX.effet[i],
     univ: groupe.includes(nom),
     deja: SIX.choix.includes(nom) // les trois plus intéressés au départ
-  }));
+  })));
 
   // Ce qu'on voit de chaque case : 'vu', 'cache' (brouillard « ? »), 'gris'
   // (révélé après coup), 'vide'.
@@ -94,12 +110,16 @@
       if (observe) return 'vu';
       return e >= 3 && p.univ ? 'gris' : 'cache';
     }
+    if (mode === 'relance') {
+      if (col === 'effet') return 'vide';
+      return observe ? 'vu' : 'cache';
+    }
     // piece
     if (col === 'effet') return 'vide';
     if (e < 2) return 'cache';
     return observe ? 'vu' : 'cache';
   }
-  const groupeVu = $derived(mode === 'choix' || (mode === 'cache' && e >= 1) || (mode === 'piece' && e >= 1));
+  const groupeVu = $derived(mode === 'choix' || mode === 'relance' || (mode === 'cache' && e >= 1) || (mode === 'piece' && e >= 1));
   const montrerEffet = mode === 'dieu' || mode === 'cache';
 
   const X = { nom: 40, sans: 290, avec: 545, effet: 790 };
@@ -113,7 +133,11 @@
     <text x={X.sans + W / 2} y="58" class="c13m-tete">sans université</text>
     <text x={X.avec + W / 2} y="58" class="c13m-tete c13m-r">avec université</text>
     {#if montrerEffet}
-      <text x={X.effet + 80} y="58" class="c13m-tete" class:c13m-cachee={etat(P[0], 'effet') === 'vide'}>effet</text>
+      <text x={X.effet + 80} y="58" class="c13m-tete c13m-tete2" class:c13m-cachee={etat(P[0], 'effet') === 'vide'}>effet individuel</text>
+    {/if}
+    {#if mode === 'dieu'}
+      <path d="M {X.sans} 36 V 26 H {X.avec + W} V 36" class="c13m-acc" />
+      <text x={(X.sans + X.avec + W) / 2} y="16" class="c13m-voc">résultats potentiels</text>
     {/if}
 
     {#each P as p, i (p.nom)}
@@ -125,9 +149,16 @@
           <g class="c13m-tourne"><circle r="16" />
           <text y="7">{e >= 1 ? (p.univ ? 'U' : '–') : '?'}</text></g>
         </g>
+      {:else if mode === 'relance'}
+        {#key k}
+          <g transform="translate({X.nom + 18} {y(i) + H / 2})" class="c13m-piece c13m-tombee" class:c13m-pile={p.univ}>
+            <g class="c13m-tourne"><circle r="16" />
+            <text y="7">{p.univ ? 'U' : '–'}</text></g>
+          </g>
+        {/key}
       {/if}
-      <text x={X.nom + (mode === 'piece' ? 48 : 0)} y={y(i) + 40} class="c13m-nom" class:c13m-rn={enU}>{p.nom}</text>
-      {#if (mode === 'choix' && e >= 3) || (mode === 'piece' && e >= 4)}
+      <text x={X.nom + (mode === 'piece' || mode === 'relance' ? 48 : 0)} y={y(i) + 40} class="c13m-nom" class:c13m-rn={enU}>{p.nom}</text>
+      {#if (mode === 'choix' && e >= 3) || (mode === 'piece' && e >= 4) || mode === 'relance'}
         {#if p.deja}<text x={X.sans - 18} y={y(i) + 40} class="c13m-deja">●</text>{/if}
       {/if}
 
@@ -170,6 +201,20 @@
         <text x="1195" y="304" class="c13m-def">de l’inférence</text>
         <text x="1195" y="340" class="c13m-def">causale</text>
       </g>
+    {:else if mode === 'relance'}
+      <text x="800" y="118" class="c13m-sous c13m-g"><tspan class="c13m-rouge">●</tspan> déjà intéressé.e au départ</text>
+      {#each RELANCE.tirages as t, j}
+        <g class="c13m-panneau" class:c13m-vu={e >= j}>
+          <text x="800" y={178 + j * 58} class="c13m-tir" class:c13m-tirr={j === k && e < 3}>{j + 1}. {t.membres.join(', ')}</text>
+          <text x="1390" y={178 + j * 58} class="c13m-tir c13m-fin" class:c13m-tirr={j === k && e < 3}>écart : {fr(t.estime)}</text>
+        </g>
+      {/each}
+      <g class="c13m-panneau" class:c13m-vu={e >= 3}>
+        <line x1="800" x2="1390" y1="370" y2="370" class="c13m-filet" />
+        <text x="800" y="420" class="c13m-sous c13m-g">les {RELANCE.n} tirages possibles : de {fr(RELANCE.min)} à {fr(RELANCE.max)}</text>
+        <text x="800" y="484" class="c13m-ecart">en moyenne : {fr(RELANCE.moy)}</text>
+        <text x="800" y="540" class="c13m-sous c13m-g">quand chacun choisit : {SIX.est_choix}, chaque fois</text>
+      </g>
     {:else}
       {@const est = mode === 'piece' ? SIX.est_piece : SIX.est_choix}
       {@const mU = mode === 'piece' ? SIX.moy_piece_avec : SIX.moy_choix_avec}
@@ -211,7 +256,14 @@
 
   .c13m-tete { font-size: 24px; font-weight: 700; text-anchor: middle; fill: var(--dk-encre); transition: opacity 0.4s; }
   .c13m-r { fill: var(--dk-accent); }
+  .c13m-tete2 { font-size: 20px; }
   .c13m-cachee { opacity: 0; }
+  .c13m-voc { font-size: 20px; font-weight: 600; text-anchor: middle; fill: var(--dk-gris); }
+  .c13m-acc { fill: none; stroke: var(--dk-gris-2); stroke-width: 2; }
+  .c13m-tir { font-size: 24px; font-weight: 600; fill: var(--dk-gris); transition: fill 0.4s; }
+  .c13m-tir.c13m-tirr { fill: var(--dk-accent); font-weight: 700; }
+  .c13m-fin { text-anchor: end; }
+  .c13m-filet { stroke: var(--dk-filet); stroke-width: 2; }
 
   .c13m-rangee { fill: transparent; transition: fill 0.5s; }
   .c13m-rangee.c13m-u { fill: var(--dk-fond-2); }

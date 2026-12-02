@@ -8,17 +8,20 @@
    * diapo se dit en une phrase.
    *
    * Le fil. 1. Le problème fondamental, lentement (Arel-Bundock 2021, ch. 7) :
-   * Marie (séance 11), six personnes fictives, deux mondes puis un seul;
-   * comparer deux groupes quand chacun choisit donne 5 au lieu de 2; à pile
-   * ou face, 2; les 20 tirages possibles; ce que règle une régression avec
-   * contrôles et ce que règle le hasard; le tout en six phrases.
-   * 2. Une vraie expérience : Gerber, Green et Larimer (2008), APSR.
-   * Pause. 3. La puissance statistique : 40 petites études simulées, puis
-   * Arel-Bundock et al. (2025), Journal of Politics. Le ton : chacun fait ce
-   * qu'il peut avec ses données, et la discipline avance en mettant les
-   * études ensemble. 4. Le travail final : une association, pas une cause;
-   * quatre questions pour les limites; puis un atelier (nettoyer une variable
-   * à la main, en direct dans Positron).
+   * Marie (séance 11), six personnes fictives, deux mondes puis un seul (le
+   * vocabulaire du livre posé sur le tableau); comparer deux groupes quand
+   * chacun choisit donne 5 au lieu de 2; à pile ou face, 2; on relance la
+   * pièce (les 20 tirages, 2 en moyenne); l'écart = l'effet + la différence
+   * de départ; ce que règle une régression avec contrôles et ce que règle le
+   * hasard. 2. Une vraie expérience : Gerber, Green et Larimer (2008), lue
+   * dans l'article (comme Blais et Gélineau à la séance 8), la lettre, les
+   * résultats, le tableau 3 (une régression, mais X tiré au sort). Pause.
+   * 3. La puissance statistique, lue dans Arel-Bundock et al. (2022), I4R
+   * DP 6. Le ton : beaucoup d'effets réels sont petits, chacun fait avec ses
+   * données, la discipline avance en mettant les études ensemble. 4. Le
+   * travail final : une association, pas une cause; quatre questions pour
+   * les limites; puis un atelier (nettoyer une variable à la main, en direct
+   * dans Positron).
    *
    * Les chiffres calculés viennent de src/lib/data/seance13c.js
    * (outils/seance13c_data.R). Les chiffres des articles sont cités, jamais
@@ -31,13 +34,13 @@
   import M11Liste from '$lib/deck/visuels/M11Liste.svelte';
   import M11Carrefour from '$lib/deck/visuels/M11Carrefour.svelte';
   import C13Mondes from '$lib/deck/visuels/C13Mondes.svelte';
-  import C13Vingt from '$lib/deck/visuels/C13Vingt.svelte';
+  import C13Ecart from '$lib/deck/visuels/C13Ecart.svelte';
   import C13Controle from '$lib/deck/visuels/C13Controle.svelte';
   import C13Ggl from '$lib/deck/visuels/C13Ggl.svelte';
-  import C13Puissance from '$lib/deck/visuels/C13Puissance.svelte';
+  import C13Article from '$lib/deck/visuels/C13Article.svelte';
   import { DEVOIRS, EVALUATIONS } from '$lib/data/cours.js';
 
-  const TOTAL = 29;
+  const TOTAL = 28;
   const dc = DEVOIRS.find((d) => d.seance === 13);
   const ex3 = EVALUATIONS.find((v) => v.id === 'examen3');
   const tf = EVALUATIONS.find((v) => v.id === 'final');
@@ -73,16 +76,6 @@
       <Session ici={13} />
     </Slide>
 
-    <Slide bandeau="Aujourd’hui" droite={D}>
-      <h2 class="e">Aujourd’hui</h2>
-      <M11Liste tout items={[
-        { t: 'Le problème fondamental de l’inférence causale', g: 'Arel-Bundock (2021), chapitre 7.' },
-        { t: 'Une vraie expérience', g: 'Gerber, Green et Larimer (2008).' },
-        { t: 'La puissance statistique', g: 'Arel-Bundock et al. (2025).' },
-        { t: 'Votre travail final, puis un atelier', g: 'Nettoyer une variable, à la main.' }
-      ]} />
-    </Slide>
-
     <!-- ================= 1. LE PROBLÈME FONDAMENTAL ================= -->
 
     <Slide fond="encre" bandeau="Le problème fondamental" droite={D}>
@@ -111,19 +104,9 @@
       <M11Liste items={[
         { t: 'L’effet de la crise de 2009 sur l’Aube dorée, en Grèce', g: 'On ne verra jamais la Grèce sans la crise.' },
         { t: 'L’effet du doctorat sur le revenu de Vincent Arel-Bundock', g: 'On ne verra jamais le Vincent qui a arrêté ses études plus tôt.' },
-        { t: 'L’effet d’une thérapie sur une patiente', g: 'On ne verra jamais la même patiente, au même moment, sans la thérapie.' }
+        { t: 'L’effet d’une thérapie cognitivo-comportementale sur une personne', g: 'On ne verra jamais la même personne, au même moment, sans la thérapie.' }
       ]} />
       <p class="source e">Exemples d’Arel-Bundock (2021), p. 139-140.</p>
-    </Slide>
-
-    <Slide bandeau="Le vocabulaire" droite={D}>
-      <h2 class="e">Les mots du livre</h2>
-      <div class="serre"><M11Liste items={[
-        { t: 'Les résultats potentiels', g: 'Ce qui arriverait dans chaque monde : sans l’université, avec l’université.' },
-        { t: 'L’effet de traitement individuel', g: 'La différence entre les deux mondes d’une personne. Impossible à observer.' },
-        { t: 'L’effet de traitement moyen', g: 'La même différence, en moyenne, dans un groupe. On peut l’estimer.' },
-        { t: 'Le groupe de traitement et le groupe de contrôle', g: 'Celles et ceux qui reçoivent le traitement, et les autres.' }
-      ]} /></div>
     </Slide>
 
     <Slide bandeau="Comparer deux groupes" droite={D}>
@@ -137,25 +120,18 @@
     </Slide>
 
     <Slide bandeau="Le hasard" droite={D}>
-      <h2 class="e">Toutes les façons de tirer à pile ou face</h2>
-      <C13Vingt />
-    </Slide>
-
-    <Slide bandeau="Contrôler ou tirer au sort" droite={D}>
-      <h2 class="e">Contrôler ou tirer au sort</h2>
-      <C13Controle />
+      <h2 class="e">Et si la pièce était tombée autrement&#8239;?</h2>
+      <C13Mondes mode="relance" />
     </Slide>
 
     <Slide bandeau="Le problème fondamental" droite={D}>
-      <h2 class="e">Le problème fondamental, en six phrases</h2>
-      <div class="serre6"><M11Liste items={[
-        { t: 'Un effet causal, c’est la différence entre deux mondes, pour une même personne.' },
-        { t: 'On ne voit jamais qu’un seul des deux mondes.' },
-        { t: 'Alors on compare des groupes.' },
-        { t: 'Ça marche si les groupes auraient été pareils sans le traitement.' },
-        { t: 'Quand chacun choisit, ils ne le sont pas : l’écart mêle l’effet et l’avance de départ.' },
-        { t: 'Le hasard rend les groupes pareils, en moyenne : l’écart devient l’effet.' }
-      ]} /></div>
+      <h2 class="e">Ce que contient l’écart entre deux groupes</h2>
+      <C13Ecart />
+    </Slide>
+
+    <Slide bandeau="Contrôler ou tirer au sort" droite={D}>
+      <h2 class="e">Une régression rend égal ce qu’on a mesuré. Le hasard rend tout égal.</h2>
+      <C13Controle />
     </Slide>
 
     <!-- ================= 2. UNE VRAIE EXPÉRIENCE ================= -->
@@ -166,17 +142,29 @@
       <p class="lead e">Gerber, Green et Larimer (2008), American Political Science Review.</p>
     </Slide>
 
-    <Slide bandeau="Une vraie expérience" droite={D}>
+    <Slide bandeau="Une vraie expérience · l’article" droite={D}>
+      <C13Article partie="ggl-a" />
+    </Slide>
+
+    <Slide bandeau="Une vraie expérience · la lettre" droite={D}>
+      <C13Article partie="lettre" />
+    </Slide>
+
+    <Slide bandeau="Une vraie expérience · les résultats" droite={D}>
       <h2 class="e">La pression sociale fait-elle voter&#8239;?</h2>
       <C13Ggl />
     </Slide>
 
+    <Slide bandeau="Une vraie expérience · le tableau 3" droite={D}>
+      <C13Article partie="ggl-b" />
+    </Slide>
+
     <Slide bandeau="Une vraie expérience" droite={D}>
-      <h2 class="e">Pourquoi ne pas tout tirer au sort&#8239;?</h2>
+      <h2 class="e">Pourquoi ne pas tout décider à pile ou face&#8239;?</h2>
       <M11Liste items={[
-        { t: 'Certaines causes ne se tirent pas au sort', g: 'Le sexe, l’âge, le pays de naissance.' },
-        { t: 'D’autres ne doivent pas l’être', g: 'On n’impose pas une guerre ni un décrochage scolaire.' },
-        { t: 'Le passé ne se refait pas', g: 'On ne recommencera pas l’élection de 2025.' },
+        { t: 'On ne peut pas donner un sexe, un âge ou un pays de naissance à pile ou face', g: 'On peut comparer des hommes et des femmes. On ne peut pas décider au hasard qui sera une femme.' },
+        { t: 'Certaines choses ne doivent pas être imposées au hasard', g: 'Une guerre, une crise économique, un décrochage scolaire.' },
+        { t: 'Le passé ne se refait pas', g: 'On ne relancera pas l’élection de 2025.' },
         { t: 'Une expérience n’est pas toujours la vraie vie', g: 'Ce qui marche au Michigan en 2006 marche-t-il au Québec aujourd’hui ?' }
       ]} />
     </Slide>
@@ -192,40 +180,19 @@
     <Slide fond="encre" bandeau="La puissance" droite={D}>
       <h1 class="e">3. La puissance statistique</h1>
       <hr class="filet" />
-      <p class="lead e">Arel-Bundock, Briggs, Doucouliagos, Mendoza Aviña et Stanley (2025), Journal of Politics.</p>
+      <p class="lead e">Arel-Bundock, Briggs, Doucouliagos, Mendoza Aviña et Stanley, «&#8239;Quantitative Political Science Research is Greatly Underpowered&#8239;».</p>
     </Slide>
 
-    <Slide bandeau="La puissance" droite={D}>
-      <h2 class="e">La puissance statistique</h2>
-      <div class="definition e">
-        <p class="grosse">La chance qu’une étude détecte un effet qui existe vraiment.</p>
-        <p class="lead">Petit effet, petit échantillon&#8239;: petite puissance.</p>
-      </div>
-    </Slide>
-
-    <Slide bandeau="La puissance" droite={D}>
-      <h2 class="e">Quarante petites études sur le même effet</h2>
-      <C13Puissance />
-    </Slide>
-
-    <Slide bandeau="La puissance" droite={D}>
-      <h2 class="e">En science politique, la plupart des études sont peu puissantes</h2>
-      <div class="visuel chiffres">
-        <div class="tuile"><span class="poids">16&#8239;649</span><span>tests statistiques, tirés d’environ 2&#8239;000 articles</span></div>
-        <div class="tuile rouge-b"><span class="poids">10&#8239;%</span><span>la puissance d’un test typique (la médiane)</span></div>
-        <div class="tuile rouge-b"><span class="poids">1 sur 10</span><span>les tests qui atteignent 80&#8239;% de puissance</span></div>
-        <div class="tuile"><span class="poids">43&#8239;%</span><span>la part des tests à 80&#8239;% de puissance, selon les spécialistes de méthodologie</span></div>
-      </div>
-      <p class="source e">Arel-Bundock et al. (2025), Journal of Politics · version de travail : I4R Discussion Paper no 6 (2022), p. 3.</p>
+    <Slide bandeau="La puissance · l’article" droite={D}>
+      <C13Article partie="ab" />
     </Slide>
 
     <Slide bandeau="La puissance" droite={D}>
       <h2 class="e">Ce que ça veut dire</h2>
       <div class="serre"><M11Liste items={[
-        { t: 'Une étude seule peut rater un vrai effet', g: 'Ce n’est pas de la paresse : les données coûtent cher, et chaque équipe fait avec ce qu’elle a.' },
-        { t: 'Une étude seule qui trouve un effet l’exagère souvent', g: 'Dans leurs données, les effets publiés sont près de deux fois trop grands (médiane : 1,9).' },
-        { t: 'Mises ensemble, les études s’approchent du vrai effet', g: 'C’est comme ça qu’ils ont mesuré la puissance : avec 351 méta-analyses.' },
-        { t: 'Et votre travail final ?', g: 'Avec des milliers de répondants de la CES, votre puissance est bonne. Votre limite est ailleurs : la causalité.' }
+        { t: 'Une étude seule peut rater un effet qui existe', g: 'Beaucoup d’effets réels sont petits, et les données coûtent cher. Chaque équipe fait avec ce qu’elle a.' },
+        { t: 'Mises ensemble, les études s’approchent du vrai effet', g: 'C’est ce que fait une méta-analyse. C’est aussi comme ça que cet article a pu mesurer la puissance.' },
+        { t: 'Et votre travail final ?', g: 'Des milliers de répondants de la CES : votre puissance est bonne. Votre limite est ailleurs : la causalité.' }
       ]} /></div>
     </Slide>
 

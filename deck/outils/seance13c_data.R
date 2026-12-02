@@ -1,12 +1,11 @@
-# Séance 13 : le problème fondamental de l'inférence causale, l'expérience
-# aléatoire et la puissance statistique. Arel-Bundock (2021), chapitre 7;
-# Arel-Bundock et al. (2025), Journal of Politics.
+# Séance 13 : le problème fondamental de l'inférence causale et l'expérience
+# aléatoire. Arel-Bundock (2021), chapitre 7.
 #
 #   Rscript outils/seance13c_data.R      (depuis deck/)
 #
 # Écrit src/lib/data/seance13c.js. Tous les chiffres calculés que les
 # diapos affichent viennent d'ici : le tableau des six personnes (fictif),
-# les 20 tirages possibles, et 40 petites études simulées (la puissance).
+# les 20 tirages possibles, et trois tirages qu'on montre un à un.
 
 options(width = 100, OutDec = ",")
 library(jsonlite)
@@ -50,37 +49,18 @@ SIX <- list(
   moy20 = moy20
 )
 
-# ---- La puissance : 40 équipes étudient le même vrai effet, petit (0,4
-# point sur 10, écart type 2), avec 20 personnes par groupe chacune.
-set.seed(2026)
-vrai_p <- 0.4; n_p <- 20; k <- 40
-etudes <- lapply(seq_len(k), function(i) {
-  sans <- rnorm(n_p, mean = 5, sd = 2)
-  avec <- rnorm(n_p, mean = 5 + vrai_p, sd = 2)
-  t <- t.test(avec, sans)
-  list(est = round(unname(diff(rev(t$estimate))), 3),
-       bas = round(t$conf.int[1], 3), haut = round(t$conf.int[2], 3),
-       sig = t$p.value < 0.05)
-})
-# Toutes les études mises ensemble : 800 personnes par groupe.
-set.seed(2026)
-tous_sans <- c(); tous_avec <- c()
-for (i in seq_len(k)) {
-  tous_sans <- c(tous_sans, rnorm(n_p, mean = 5, sd = 2))
-  tous_avec <- c(tous_avec, rnorm(n_p, mean = 5 + vrai_p, sd = 2))
-}
-tt <- t.test(tous_avec, tous_sans)
-sig <- sapply(etudes, `[[`, "sig")
-est <- sapply(etudes, `[[`, "est")
-PUISSANCE <- list(
-  vrai = vrai_p, n = n_p, k = k,
-  puissance = round(power.t.test(n = n_p, delta = vrai_p, sd = 2)$power, 3),
-  etudes = etudes,
-  n_sig = sum(sig),
-  moy_sig = round(mean(est[sig & est > 0]), 3),
-  n_sig_neg = sum(sig & est < 0),
-  ensemble = list(est = round(unname(diff(rev(tt$estimate))), 3),
-                  bas = round(tt$conf.int[1], 3), haut = round(tt$conf.int[2], 3))
+# ---- On relance la pièce : trois tirages parmi les 20 (le premier est
+# celui de la diapo « À pile ou face »).
+tirages <- list(piece, c("Jade", "Léa", "Anh"), c("Félix", "Karim", "Samuel"))
+RELANCE <- list(
+  tirages = lapply(tirages, function(g) {
+    t <- noms %in% g
+    list(membres = g, estime = round(mean(avec[t]) - mean(sans[!t]), 2),
+         moy_avec = round(mean(avec[t]), 2), moy_sans = round(mean(sans[!t]), 2))
+  }),
+  n = length(VINGT),
+  min = min(sapply(VINGT, `[[`, "estime")), max = max(sapply(VINGT, `[[`, "estime")),
+  moy = moy20
 )
 
 js <- function(nom, x) paste0("export const ", nom, " = ", toJSON(x, auto_unbox = TRUE, digits = NA), ";")
@@ -88,6 +68,6 @@ writeLines(c(
   "// Généré par outils/seance13c_data.R — ne pas modifier à la main.",
   "/* Les six personnes (exemple fictif). */", js("SIX", SIX),
   "/* Les 20 façons de former deux groupes de trois. */", js("VINGT", VINGT),
-  "/* La puissance : 40 petites études simulées, puis toutes ensemble. */", js("PUISSANCE", PUISSANCE)
+  "/* On relance la pièce : trois tirages, et l'étendue des 20. */", js("RELANCE", RELANCE)
 ), "src/lib/data/seance13c.js", useBytes = TRUE)
 cat("ok\n")

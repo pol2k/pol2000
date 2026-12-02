@@ -96,7 +96,7 @@
       </g>
       <text x="200" y="260" class="lib centre">ce qui penche sans qu'on le voie</text>
     {:else}
-      <circle cx="200" cy="80" r="36" class="c" /><text x="200" y="90" class="lettre">P/F</text>
+      <circle cx="200" cy="84" r="34" class="c" /><circle cx="200" cy="84" r="22" class="c" /><text x="200" y="30" class="lib centre">à pile ou face</text>
       <path d="M 180 120 L 110 170" class="fleche" marker-end="url(#fl)" /><path d="M 220 120 L 290 170" class="fleche" marker-end="url(#fl)" />
       {#each [0, 1, 2, 3, 4, 5] as k}
         <circle cx={70 + (k % 3) * 28} cy={200 + Math.floor(k / 3) * 28} r="9" class="pt" />
