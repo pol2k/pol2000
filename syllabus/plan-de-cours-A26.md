@@ -213,7 +213,7 @@ d'automne 2026 compte **14 séances** le jeudi, aucune ne tombant sur un jour f�
 | 11 | jeudi 19 novembre 2026 | Les graphes orientés acycliques (GOA), puis **Examen 2** à distance (ouvre à 18h30, 72 heures) |
 | 12 | jeudi 26 novembre 2026 | Rencontres individuelles — aucun cours (retour sur l'examen 2, travail final) |
 | 13 | jeudi 3 décembre 2026 | Les biais : variable omise, sélection, mesure, simultanéité, puis un atelier pour le travail final. Si le temps le permet : les expériences |
-| 14 | jeudi 10 décembre 2026 | **Examen 3** en classe (17h20 à 18h20). Pas de cours. |
+| 14 | jeudi 10 décembre 2026 | **Examen 3** en classe (15h30 à 16h30). Pas de cours. |
 
 **Remises et échéances**
 
@@ -242,7 +242,7 @@ d'automne 2026 compte **14 séances** le jeudi, aucune ne tombant sur un jour f�
 | **Examens** | | | | **45 %** |
 | | Examen 1 — Analyser des données avec R | du 24 sept. au 4 oct. 2026, 23h59 | Individuel | 15 % |
 | | Examen 2 — Les statistiques descriptives | du 19 nov., 18h30, au 22 nov. 2026, 18h30 | Individuel, à distance | 15 % |
-| | Examen 3 — Régressions linéaires simple et multiple | jeudi 10 déc. 2026, 17h20–18h20 | Individuel | 15 % |
+| | Examen 3 — Régressions linéaires simple et multiple | jeudi 10 déc. 2026, 15h30–16h30 | Individuel | 15 % |
 | **Travaux** | | | | **45 %** |
 | | Travail de mi-session | mer. 28 oct. 2026, 23h59 | Individuel | 20 % |
 | | Travail final | ven. 18 déc. 2026, 23h59 | Individuel | 25 % |
@@ -294,12 +294,12 @@ condition de le déclarer, mais pas pour vos réponses écrites.
 
 | | |
 |---|---|
-| **Date** | Jeudi 10 décembre 2026, de 17h20 à 18h20 |
+| **Date** | Jeudi 10 décembre 2026, de 15h30 à 16h30 |
 | **Mode de travail** | Individuel |
 | **Lieu** | **En classe, au local du cours** |
 | **Matériel autorisé** | Papier, crayon et vos notes personnelles — l'examen est à livre ouvert. Aucun appareil électronique. |
 
-Examen d'une heure écrit en classe lors de la dernière séance, de 17h20 à 18h20. Il n'y
+Examen d'une heure écrit en classe lors de la dernière séance, de 15h30 à 16h30. Il n'y
 a pas de cours ce jour-là.
 
 #### Travail de mi-session (20 %)

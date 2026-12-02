@@ -59,7 +59,7 @@ export const SEANCES = [
   { n: 11, court: 'GOA', date: '2026-11-19', partie: 3, titre: 'Les graphes orientés acycliques (GOA)', resume: 'Dessiner ses hypothèses causales. Décider quoi contrôler, ou pas.', note: "L'examen 2 ouvre à 18h30 : à faire chez vous après le cours, à remettre dimanche 22 novembre à 18h30.", deck: 'slides/seance-11/' },
   { n: 12, court: 'Rencontres', date: '2026-11-26', partie: 0, titre: 'Rencontres individuelles', resume: "Pas de cours de la semaine : on revient sur l'examen 2 et on avance votre travail final, un.e à la fois." },
   { n: 13, court: 'Biais', date: '2026-12-03', partie: 3, titre: 'Les biais', resume: "Variable omise, sélection, mesure, simultanéité : ce qui fausse une régression. Puis un atelier pour le travail final.", deck: 'slides/seance-13/' },
-  { n: 14, court: 'Examen 3', date: '2026-12-10', partie: 3, titre: 'Examen 3', resume: "Pas de cours. Seulement l’examen 3, en classe.", note: 'Examen 3 en classe, de 17h20 à 18h20 · travail final vendredi 18 décembre.', examen: true }
+  { n: 14, court: 'Examen 3', date: '2026-12-10', partie: 3, titre: 'Examen 3', resume: "Pas de cours. Seulement l’examen 3, en classe.", note: 'Examen 3 en classe, de 15h30 à 16h30 · travail final vendredi 18 décembre.', examen: true }
 ];
 
 export const PARTIES = [
@@ -85,7 +85,7 @@ export const EVALUATIONS = [
   { id: 'examen2', nom: 'Examen 2 · Les statistiques descriptives', court: 'Examen 2', groupe: 'ex', poids: 15, ouvre: '2026-11-19', date: '2026-11-22', heure: '18h30', mode: 'À distance, sur ordinateur · 72 heures, du jeudi 18h30 au dimanche 18h30 · boîte de dépôt',
     fichier: 'https://github.com/pol2k/pol2000/releases/download/examen-2-a26/examen_2.zip', bouton: "Télécharger l'examen (.zip)",
     note: "Décompressez le fichier avant de l'ouvrir. Sur Windows : clic droit, puis « Extraire tout »." },
-  { id: 'examen3', nom: 'Examen 3 · Régressions linéaires simple et multiple', court: 'Examen 3', groupe: 'ex', poids: 15, date: '2026-12-10', heure: '17h20 à 18h20', mode: 'En classe, après le cours · sur papier, à livre ouvert · aucun appareil' },
+  { id: 'examen3', nom: 'Examen 3 · Régressions linéaires simple et multiple', court: 'Examen 3', groupe: 'ex', poids: 15, date: '2026-12-10', heure: '15h30 à 16h30', mode: 'En classe, sans cours ce jour-là · sur papier, à livre ouvert · aucun appareil' },
   { id: 'final', nom: 'Travail final', court: 'Final', groupe: 'tr', poids: 25, date: '2026-12-18', heure: '23h59', mode: 'Individuel · PDF et dossier pol2000 en .zip, boîte de dépôt · Positron obligatoire',
     fichier: 'travaux/POL-2000_A26_travail_final.pdf', bouton: 'Télécharger les consignes (PDF)' },
   { id: 'datacamp2', nom: 'Datacamp · 1re et 2e parties', court: 'DC 2', groupe: 'dc', poids: 5, date: '2026-12-18', heure: '23h59', mode: 'Tous les devoirs de la session' }

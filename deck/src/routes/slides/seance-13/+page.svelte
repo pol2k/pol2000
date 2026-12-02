@@ -338,7 +338,7 @@
         </a>
         <div class="tuile">
           <strong>Pour aller plus loin</strong>
-          <span>Arel-Bundock (2021), chapitres 7 et 12.</span>
+          <span>Arel-Bundock (2021), chapitres 8 à 11.</span>
         </div>
       </div>
     </Slide>

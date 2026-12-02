@@ -28,7 +28,7 @@
     { n: 11, d: 'jeudi 19 novembre', c: '19 nov', p: 3, t: 'Les graphes orientés acycliques (GOA)', q: 'Dessiner ses hypothèses causales. Décider quoi contrôler, ou pas.' },
     { n: 12, g: 6, d: 'jeudi 26 novembre', c: '26 nov', p: 0, t: 'Rencontres individuelles', q: "Pas de cours : on revient sur l'examen 2 et on avance votre travail final, un.e à la fois." },
     { n: 13, d: 'jeudi 3 décembre', c: '3 déc', p: 3, t: 'Les biais', q: "Variable omise, sélection, mesure, simultanéité : ce qui fausse une régression. Puis un atelier pour le travail final." },
-    { n: 14, d: 'jeudi 10 décembre', c: '10 déc', p: 3, t: 'Examen 3', q: "Pas de cours. Seulement l’examen 3, en classe.", note: 'Examen 3 en classe, de 17h20 à 18h20 · travail final vendredi 18 décembre.' }
+    { n: 14, d: 'jeudi 10 décembre', c: '10 déc', p: 3, t: 'Examen 3', q: "Pas de cours. Seulement l’examen 3, en classe.", note: 'Examen 3 en classe, de 15h30 à 16h30 · travail final vendredi 18 décembre.' }
   ];
   const PARTIES = ['', 'Concepts de base', 'Régression', 'Inférence causale'];
   let e = $state(0);

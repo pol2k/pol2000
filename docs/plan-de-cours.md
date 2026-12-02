@@ -45,7 +45,7 @@
 | 11 | Thu 19 Nov 2026 | Les graphes orientés acycliques (GOA) |
 | 12 | Thu 26 Nov 2026 | Rencontres individuelles (whole week, no lecture; examen 2 debrief and the travail final) |
 | 13 | Thu 3 Dec 2026 | Les biais: omitted variable, selection (incl. publication bias), measurement, simultaneity, a « Quel biais ? » exercise, then the final-paper workshop. Experiments (fundamental problem, Gerber-Green-Larimer 2008, power) kept at the end, only if time allows. Changed 2 Dec 2026 evening at the instructor's request. |
-| 14 | Thu 10 Dec 2026 | No class: Examen 3 only, in class, 17h20–18h20 (changed 2 Dec 2026) |
+| 14 | Thu 10 Dec 2026 | No class: Examen 3 only, in class, 15h30–16h30 (moved from 17h20 on 2 Dec 2026, instructor's decision) |
 
 ### A26 evaluation dates
 
@@ -55,7 +55,7 @@
 | Examen 2 — Stats descriptives (in class) | Thu 12 Nov 2026, 17h20–18h20 | 15 % |
 | Travail de mi-session | Wed 28 Oct 2026, 23h59 | 20 % |
 | Datacamp (1re partie) | Sun 25 Oct 2026, 23h59 | 5 % |
-| Examen 3 — Régressions (in class) | Thu 10 Dec 2026, 17h20–18h20 | 15 % |
+| Examen 3 — Régressions (in class) | Thu 10 Dec 2026, 15h30–16h30 | 15 % |
 | Travail final | Fri 18 Dec 2026, 23h59 | 25 % |
 | Datacamp (1re + 2e partie) | Fri 18 Dec 2026, 23h59 | 5 % |
 
@@ -79,7 +79,7 @@ paper in class.
 Decided 3 Sept 2026 (calendar v3): **two** individual-meeting weeks, whole
 weeks with no lecture (8 Oct for the travail de mi-session, 26 Nov for the
 examen 2 debrief and the travail final). In-class exam weeks run **content
-first (15h30–17h05), a 15-minute break, then the 1-hour exam (17h20–18h20)**,
+first (15h30–17h05), a 15-minute break, then the 1-hour exam (17h20–18h20)** (Examen 3 was later changed to no lecture and the exam at 15h30–16h30, on 2 Dec 2026),
 so nobody leaves at the break and no lecture is taught to a room that just
 wrote an exam. Examen 2 therefore moves to 12 Nov, after the PFIC lecture
 (the most conceptual session, fine at 1 h 35); régression simple/multiple sit
