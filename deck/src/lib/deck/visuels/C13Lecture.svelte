@@ -5,6 +5,10 @@
    * question, les données, le résultat et la conclusion surlignés là où ils
    * sont imprimés, puis « Qu'est-ce qui cloche ? », puis la réponse.
    *
+   *   'gabarit-a' Medeiros (2021, RCSP, CC BY), le gabarit du travail final :
+   *               introduction, question, littérature, hypothèse, données;
+   *   'gabarit-b' le même article : ses résultats (figures 1 et 2);
+   *   'gabarit-c' sa discussion, sa conclusion et ses limites;
    *   'lipset'    Lipset (1959, APSR) : la richesse favorise la démocratie;
    *   'ajry'      Acemoglu, Johnson, Robinson et Yared (2008, AER) : le
    *               biais par variable omise, souligné 49 ans plus tard;
@@ -27,6 +31,7 @@
   import { PAGES as PA, MOTS as MA } from '$lib/data/seance13_ars.js';
   import { PAGES as PJ, MOTS as MJ } from '$lib/data/seance13_ajry.js';
   import { PAGES as PL, MOTS as ML } from '$lib/data/seance13_lipset.js';
+  import { PAGES as PMD, MOTS as MMD } from '$lib/data/seance13_medeiros.js';
   import { PAGES as PG, MOTS as MG } from '$lib/data/seance13_geddes.js';
   import { PAGES as PC, MOTS as MC } from '$lib/data/seance13_converse.js';
   import { PAGES as PR, MOTS as MR } from '$lib/data/seance13_rr.js';
@@ -35,6 +40,44 @@
 
   // q : le temps « Qu'est-ce qui cloche ? »; r : le temps de la réponse.
   const D = {
+    'gabarit-a': {
+      pages: PMD, mots: MMD, numeros: ['p. 918', 'p. 919', 'p. 920', 'p. 921', 'p. 922', 'p. 923', 'p. 924', 'p. 925', 'p. 926', 'p. 927', 'p. 928', 'p. 929'], nom: 'Medeiros (2021)',
+      src: (n) => `Medeiros (2021), Revue canadienne de science politique, 54(4), ${n} · accès libre (CC BY)`,
+      etats: [
+        { vue: 'page', passages: [{ phrase: 'Demand without Supply: Populist Attitudes', ton: 'encre' }] },
+        { passages: [{ phrase: 'There has seemingly been a surge in populism throughout the world.' }] },
+        { passages: [{ phrase: 'did Canadians hold populist attitudes and did these impact their vote choice when there was little or no fuel for populism?' }] },
+        { passages: [{ phrase: 'The scholarship thus contains an important gap regarding populist attitudes and their impact on politics.' }] },
+        { passages: [{ phrase: 'A (Non-Thin) Populist Ideology', ton: 'encre' }, { phrase: 'The results of these studies show that populist attitudes lead to, unsurprisingly, a significant and positive impact on voting for populist parties.' }], focus: 1 },
+        { passages: [{ phrase: 'Canada: A History of Populism, and an Election without It' }] },
+        { passages: [{ phrase: 'it is nevertheless credible to expect that populist attitudes would have a positive relationship with voting for parties that have a history of populist rhetoric' }] },
+        { passages: [{ phrase: 'survey data from the 2015 Canadian Election Study (CES) were utilized' }] },
+        { passages: [{ phrase: 'The analyses adjust for standard demographic variables: gender, age, mother' }] },
+        { passages: [{ phrase: 'The analyses adjust for standard demographic variables: gender, age, mother', ton: 'encre' }] }
+      ],
+      q: -1, r: -1
+    },
+    'gabarit-b': {
+      pages: PMD, mots: MMD, numeros: ['p. 918', 'p. 919', 'p. 920', 'p. 921', 'p. 922', 'p. 923', 'p. 924', 'p. 925', 'p. 926', 'p. 927', 'p. 928', 'p. 929'], nom: 'Medeiros (2021)',
+      src: (n) => `Medeiros (2021), Revue canadienne de science politique, 54(4), ${n} · accès libre (CC BY)`,
+      etats: [
+        { passages: [{ phrase: 'Figure 1. Distribution of Populist and Nativist Attitudes' }], focus: { page: 7, y: 25 } },
+        { passages: [{ phrase: 'Specifically, it significantly, and strongly, hampered voting for the LPC.' }] },
+        { passages: [{ phrase: 'Figure 2. Determinants of Vote Choice' }], focus: { page: 9, y: 25 } }
+      ],
+      q: -1, r: -1
+    },
+    'gabarit-c': {
+      pages: PMD, mots: MMD, numeros: ['p. 918', 'p. 919', 'p. 920', 'p. 921', 'p. 922', 'p. 923', 'p. 924', 'p. 925', 'p. 926', 'p. 927', 'p. 928', 'p. 929'], nom: 'Medeiros (2021)',
+      src: (n) => `Medeiros (2021), Revue canadienne de science politique, 54(4), ${n} · accès libre (CC BY)`,
+      etats: [
+        { passages: [{ phrase: 'for robustness purposes, a populist attitudes scale with the five items' }] },
+        { passages: [{ phrase: 'The present article diverges from this conception of populism.' }] },
+        { passages: [{ phrase: 'lead to two important findings.' }] },
+        { passages: [{ phrase: 'While the scope of this research is limited to the context of the 2015 Canadian federal election' }] }
+      ],
+      q: -1, r: -1
+    },
     lipset: {
       pages: PL, mots: ML, numeros: ['p. 69', 'p. 74', 'p. 75', 'p. 76'], nom: 'Lipset (1959)',
       src: (n) => `Lipset (1959), American Political Science Review, 53(1), ${n}`,
@@ -182,6 +225,76 @@
         <span class="c13l-eti c13l-r">Le biais, souligné par Panizza et Presbitero (2014) et d’autres</span>
         <p class="c13l-grand c13l-r">Un biais de simultanéité</p>
         <p class="c13l-gris">La dette est mesurée en pourcentage du PIB : si l’économie ralentit, ce pourcentage monte, même sans emprunter davantage. La croissance agit donc sur la dette. Une fois ce problème traité, ils ne trouvent pas d’effet causal de la dette sur la croissance (Journal of Macroeconomics).</p>
+      {/if}
+    {:else if partie === 'gabarit-a'}
+      {#if e === 0}
+        <span class="c13l-eti">Un vrai article, section par section</span>
+        <p class="c13l-ref" lang="en">Medeiros, M. (2021). Demand without supply: Populist attitudes without salient supply-side factors of populism. <em>Revue canadienne de science politique</em>, <em>54</em>(4), 918–938.</p>
+        <p class="c13l-gris">Avec la CES 2015. On suit son plan, puis on fait notre version avec la CES 2025.</p>
+      {:else if e === 1}
+        <span class="c13l-eti">1 · Introduction</span>
+        <p class="c13l-grand">Le contexte, et pourquoi la question compte</p>
+        <p class="c13l-gris">Lui : la vague populiste mondiale, et un Canada qu’on dit à l’abri. Nous : l’élection de 2025, Carney contre Poilievre.</p>
+      {:else if e === 2}
+        <span class="c13l-eti">2 · La question de recherche</span>
+        <p class="c13l-grand">Une phrase, un X, un Y</p>
+        <p class="c13l-gris">Nous : les gens qui pensent que les politiciens ne se soucient pas des gens aiment-ils davantage le Parti conservateur ?</p>
+      {:else if e === 3}
+        <span class="c13l-eti">2 · Pourquoi la poser</span>
+        <p class="c13l-grand">Une lacune dans ce qu’on sait</p>
+        <p class="c13l-gris">Lui : personne n’a étudié le populisme là où aucun parti ne l’alimente. Nous : on ne sait pas si son résultat de 2015 tient en 2025.</p>
+      {:else if e === 4}
+        <span class="c13l-eti">3 · La revue de littérature</span>
+        <p class="c13l-grand">Ce qu’on sait déjà, et ce qu’on ne sait pas</p>
+        <p class="c13l-gris">Lui : les études européennes sur le vote populiste. Vous : au moins 8 sources scientifiques.</p>
+      {:else if e === 5}
+        <span class="c13l-eti">Le cas</span>
+        <p class="c13l-grand">Le Canada, et une élection de 2015 sans parti populiste</p>
+        <p class="c13l-gris">Pas obligatoire, mais utile : pourquoi ce cas est intéressant.</p>
+      {:else if e === 6}
+        <span class="c13l-eti">4 · L’hypothèse</span>
+        <p class="c13l-grand">Tirée de la littérature, avec son hypothèse nulle</p>
+        <p class="c13l-gris">Lui : un lien positif avec le vote conservateur et néodémocrate. Nous : H1, plus on est d’accord, plus on aime le Parti conservateur. H0 : aucune relation.</p>
+      {:else if e === 7}
+        <span class="c13l-eti">5 · Données et méthodes</span>
+        <p class="c13l-grand">La source, Y, X, la méthode</p>
+        <p class="c13l-gris">Lui : la CES 2015, le vote, une échelle de 3 questions. Nous : la CES 2025, le sentiment envers le Parti conservateur (0 à 100), une seule question, deux régressions linéaires.</p>
+      {:else if e === 8}
+        <span class="c13l-eti">5 · Les contrôles</span>
+        <p class="c13l-grand">Ce qui pourrait agir à la fois sur X et sur Y : le GOA</p>
+        <p class="c13l-gris">Lui : sexe, âge, langue, pays de naissance, scolarité, région, identification partisane. Nous : âge, femme, diplôme universitaire, Québec.</p>
+      {:else}
+        <span class="c13l-eti">Et maintenant</span>
+        <p class="c13l-grand c13l-r">Notre GOA, puis on code</p>
+      {/if}
+    {:else if partie === 'gabarit-b'}
+      {#if e === 0}
+        <span class="c13l-eti">6 · Résultats : d’abord décrire</span>
+        <p class="c13l-grand">Sa figure 1 : la distribution des attitudes populistes</p>
+        <p class="c13l-gris">Nous : l’histogramme de Y et le diagramme de X.</p>
+      {:else if e === 1}
+        <span class="c13l-eti">6 · Résultats : le résultat principal, en mots</span>
+        <p class="c13l-grand">Le populisme nuisait nettement au vote libéral</p>
+      {:else}
+        <span class="c13l-eti">6 · Résultats : la régression</span>
+        <p class="c13l-grand">Sa figure 2. Nous : un tableau de régression</p>
+      {/if}
+    {:else if partie === 'gabarit-c'}
+      {#if e === 0}
+        <span class="c13l-eti">7 · Discussion</span>
+        <p class="c13l-grand">Le résultat tient-il si on fait autrement ?</p>
+        <p class="c13l-gris">Lui : il refait l’analyse avec 5 questions, puis sans le Québec. Nous : on compare notre résultat au sien.</p>
+      {:else if e === 1}
+        <span class="c13l-eti">9 · Conclusion</span>
+        <p class="c13l-grand">Rappeler la question, l’argument et la réponse</p>
+      {:else if e === 2}
+        <span class="c13l-eti">9 · Conclusion</span>
+        <p class="c13l-grand">Les résultats, en quelques lignes</p>
+        <p class="c13l-gris">Nous : en 2025, le lien avec le Parti conservateur est fort ; en 2015, il était faible.</p>
+      {:else}
+        <span class="c13l-eti">8 · Limites : chez lui, dans la conclusion</span>
+        <p class="c13l-grand">Ce que l’étude ne permet pas de dire, et comment faire mieux</p>
+        <p class="c13l-gris">Lui : une seule élection ; il propose une étude dans le temps. Vous : une section à part. Nous : les quatre biais du jour.</p>
       {/if}
     {:else if partie === 'lipset'}
       {#if e === 0}

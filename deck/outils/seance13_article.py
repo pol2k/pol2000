@@ -59,6 +59,12 @@ DOCS = {
                    titre='Lipset (1959), American Political Science Review 53(1), p. 69, 74-76'),
     'ajry': dict(liste=[1, 2, 3, 4], box=(20, 20, 470, 692), r=220, prefix='s13-ajr-p', js='seance13_ajry.js',
                  titre='Acemoglu, Johnson, Robinson et Yared (2008), AER 98(3), p. 808-811'),
+    # Medeiros (2021), CJPS 54(4), 918-938, open access (CC BY), from the
+    # UvA repository: https://dare.uva.nl/id/39dc73b7-1195-4217-82fc-f16de575fa4d
+    # PDF pages 2-13 = p. 918-929 (the repository cover page is skipped;
+    # the doi footer and the edge watermark are cropped).
+    'medeiros': dict(liste=list(range(2, 14)), box=(30, 28, 412, 618), r=220, prefix='s13-med-p', js='seance13_medeiros.js',
+                     titre='Medeiros (2021), Revue canadienne de science politique 54(4), p. 918-929'),
     'rr': dict(liste=[2, 3, 8, 9], box=(56, 50, 556, 760), r=200, prefix='s13-rr-p', js='seance13_rr.js',
                titre='Reinhart et Rogoff (2010), NBER Working Paper 15639'),
 }
