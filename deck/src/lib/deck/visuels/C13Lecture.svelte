@@ -88,8 +88,9 @@
         { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN', ton: 'encre' }] },
         { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN', ton: 'encre' }] }
       ],
-      q: 5, r: 6,
-      une: { img: 's13-lipset-site.png', l: 1143, h: 310, cadre: { x: 91.8, y: 24.5, l: 6.8, h: 19.4 }, src: 'Cambridge Core, la page de l’article, consultée le 3 décembre 2026' }
+      q: 4, r: 5,
+      une: { img: 's13-lipset-site.png', l: 1143, h: 310, cadre: { x: 91.8, y: 24.5, l: 6.8, h: 19.4 }, src: 'Cambridge Core, la page de l’article, consultée le 3 décembre 2026',
+        eti: 'Sur le site de la revue', grand: 'Cité 3 814 fois', gris: 'Un des articles les plus cités de l’American Political Science Review.' }
     },
     ajry: {
       pages: PJ, mots: MJ, numeros: ['p. 808', 'p. 809', 'p. 810', 'p. 811'], nom: 'Acemoglu et al. (2008)',
@@ -106,6 +107,7 @@
       pages: PP, mots: MP, numeros: ['p. 343', 'p. 344', 'p. 348'], nom: 'Pape (2003)',
       src: (n) => `Pape (2003), American Political Science Review, 97(3), ${n}`,
       etats: [
+        { vue: 'site', passages: [] },
         { vue: 'page', passages: [{ phrase: 'The Strategic Logic of Suicide Terrorism', ton: 'encre' }] },
         { passages: [{ phrase: 'suicide terrorism follows a strategic logic, one specifically designed to coerce modern liberal democracies to make significant territorial concessions.' }] },
         { passages: [{ phrase: 'this study collects the universe of suicide terrorist attacks worldwide from 1980 to 2001, 188 in all.' }] },
@@ -113,7 +115,9 @@
         { passages: [{ phrase: 'every suicide terrorist campaign since 1980 has been targeted against a state that had a democratic form of government.', ton: 'encre' }] },
         { passages: [{ phrase: 'every suicide terrorist campaign since 1980 has been targeted against a state that had a democratic form of government.', ton: 'encre' }] }
       ],
-      q: 4, r: 5
+      q: 4, r: 5,
+      une: { img: 's13-pape-site.png', l: 1381, h: 270, cadre: { x: 75.8, y: 27, l: 6, h: 25 }, src: 'Cambridge Core, la page de l’article, consultée le 3 décembre 2026',
+        eti: 'Sur le site de la revue', grand: 'Cité 636 fois', gris: '' }
     },
     ars: {
       pages: PA, mots: MA, numeros: ['p. 215', 'p. 216', 'p. 222'], nom: 'Ansolabehere, Rodden et Snyder (2008)',
@@ -157,6 +161,7 @@
       pages: PC, mots: MC, numeros: ['p. 1', 'p. 44', 'p. 45', 'p. 49', 'p. 51'], nom: 'Converse (1964)',
       src: (n) => `Converse (1964), réimprimé dans Critical Review, 18(1-3), 2006, ${n}`,
       etats: [
+        { vue: 'site', passages: [] },
         { vue: 'page', passages: [{ phrase: 'THE NATURE OF BELIEF SYSTEMS', ton: 'encre' }] },
         { passages: [{ phrase: 'A longitudinal study of the American electorate over a four-year period has permitted us to ask the same questions of the same people a number of times, usually separated by close to two-year intervals.' }] },
         { passages: [{ phrase: 'only about thirteen people out of twenty manage to locate themselves even on the same side of the controversy in successive interrogations, when ten out of twenty could have done so by chance alone.' }] },
@@ -164,12 +169,15 @@
         { passages: [{ phrase: 'large portions of an electorate do not have meaningful beliefs', ton: 'encre' }] },
         { passages: [{ phrase: 'item reliability is adequate' }] }
       ],
-      q: 4, r: 5
+      q: 4, r: 5,
+      une: { img: 's13-converse-site.png', l: 1575, h: 410, cadre: { x: 0, y: 53, l: 7.8, h: 20.5 }, src: 'Taylor & Francis, la page de la réimpression de 2006, consultée le 3 décembre 2026',
+        eti: 'Sur le site de la revue', grand: 'Cité 665 fois', gris: 'Seulement la réimpression de 2006. Le texte de 1964 est cité bien plus souvent.' }
     },
     rr: {
       pages: PR, mots: MR, numeros: ['p. 1', 'p. 2', 'p. 7', 'p. 8'], nom: 'Reinhart et Rogoff (2010)',
       src: (n) => `Reinhart et Rogoff (2010), NBER Working Paper 15639, ${n} · la note publiée dans l’American Economic Review, 100(2), 573-578`,
       etats: [
+        { vue: 'site', passages: [] },
         { vue: 'page', passages: [{ phrase: 'Growth in a Time of Debt', ton: 'encre' }] },
         { passages: [{ phrase: 'We study economic growth and inflation at different levels of government and external debt.' }] },
         { passages: [{ phrase: 'Our analysis is based on new data on forty-four countries spanning about two hundred years.' }] },
@@ -177,7 +185,9 @@
         { passages: [], focus: { page: 3, y: 30 } },
         { passages: [], focus: { page: 3, y: 30 } }
       ],
-      q: 4, r: 5
+      q: 4, r: 5,
+      une: { img: 's13-rr-site.png', l: 1143, h: 286, cadre: { x: 29.8, y: 86.5, l: 9.5, h: 12 }, src: 'Google Scholar, consulté le 3 décembre 2026',
+        eti: 'Sur Google Scholar', grand: 'Cité 6 626 fois', gris: '' }
     }
   };
   const d = D[partie];
@@ -186,8 +196,15 @@
 {#snippet source(n)}{d.src(n)}{/snippet}
 
 <M8Article etats={d.etats} pages={d.pages} mots={d.mots} numeros={d.numeros} premiere={1} nom={d.nom} {source} rail={d.rail ?? true} une={d.une ?? null}>
-  {#snippet note(e)}
-    {#if e === d.q}
+  {#snippet note(e0)}
+    <!-- Le temps 0 des études qui ont une capture du site (d.une) : la carte
+         des citations. Les autres temps gardent leur numéro sans elle (e). -->
+    {@const e = d.une ? e0 - 1 : e0}
+    {#if d.une && e0 === 0}
+      <span class="c13l-eti">{d.une.eti}</span>
+      <p class="c13l-grand">{d.une.grand}</p>
+      {#if d.une.gris}<p class="c13l-gris">{d.une.gris}</p>{/if}
+    {:else if e === d.q}
       <span class="c13l-eti">À vous</span>
       <p class="c13l-q">Quel est le problème dans la méthode ?</p>
     {:else if e === d.r}
@@ -276,16 +293,12 @@
       {/if}
     {:else if partie === 'lipset'}
       {#if e === 0}
-        <span class="c13l-eti">Sur le site de la revue</span>
-        <p class="c13l-grand">Cité 3 814 fois</p>
-        <p class="c13l-gris">Un des articles les plus cités de l’American Political Science Review.</p>
-      {:else if e === 1}
         <span class="c13l-eti c13l-r">Étude 1 de 4 · trouvez le biais</span>
         <p class="c13l-ref" lang="en">Lipset, S. M. (1959). Some social requisites of democracy: Economic development and political legitimacy. <em>American Political Science Review</em>, <em>53</em>(1), 69–105.</p>
-      {:else if e === 2}
+      {:else if e === 1}
         <span class="c13l-eti">La thèse</span>
         <p class="c13l-grand">Plus un pays est riche, plus il a de chances de rester démocratique</p>
-      {:else if e === 3}
+      {:else if e === 2}
         <span class="c13l-eti c13l-r">La méthode</span>
         <p class="c13l-grand">Comparer des pays entre eux, à une même époque</p>
         <p class="c13l-gris">La richesse moyenne des pays plus démocratiques et celle des pays moins démocratiques, en Europe, dans le monde anglophone et en Amérique latine.</p>
