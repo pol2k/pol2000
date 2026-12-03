@@ -58,23 +58,17 @@
       ]
     },
     selection: {
-      jauge: 2, vrai: BIAIS.complet[1], trouve: BIAIS.selection[1], page: '156-166',
+      jauge: 1, vrai: BIAIS.complet[1], trouve: BIAIS.selection[1], page: '156-166',
       leg: [
         'Toute la population : plus de scolarité, plus d’intérêt pour la politique.',
-        'Les moins intéressés ne répondent pas au sondage. Il ne reste que ceux du haut.',
-        'Avec ceux qui restent, la droite change : le coefficient est faussé. Choisir ses cas selon Y biaise le résultat.',
-        'Le même mot a un deuxième sens : qui choisit de recevoir le traitement. Les plus intéressés choisissent l’université, par exemple.',
-        'Dans votre travail : dites qui manque dans vos données, et à qui vos résultats s’appliquent.'
+        'Les moins intéressés ne répondent pas au sondage. Il ne reste que ceux du haut.'
       ]
     },
     mesure: {
-      jauge: 2, vrai: BIAIS.complet[1], trouve: BIAIS.mesure[1], page: '169-176',
+      jauge: 1, vrai: BIAIS.complet[1], trouve: BIAIS.mesure[1], page: '169-176',
       leg: [
         'Les connaissances politiques, si on pouvait les mesurer parfaitement.',
-        'Mesurées avec une seule question de quiz, chaque réponse contient une part de chance. Chaque point glisse un peu à gauche ou à droite.',
-        'La droite s’aplatit : le coefficient est tiré vers zéro. Le livre l’appelle le biais d’atténuation.',
-        'Une erreur dans Y, elle, ne déplace pas le coefficient. Elle le rend seulement moins précis.',
-        'Dans votre travail : mesurez un concept avec plusieurs questions plutôt qu’une, comme à la séance 9.'
+        'Mesurées avec une seule question de quiz, chaque réponse contient une part de chance. Chaque point glisse un peu à gauche ou à droite.'
       ]
     },
     echelle: {
@@ -90,8 +84,7 @@
       leg: [
         'On veut l’effet de suivre les nouvelles sur l’intérêt pour la politique.',
         'Mais l’intérêt pour la politique pousse aussi à suivre les nouvelles.',
-        'Le coefficient mélange les deux sens. On ne sait pas quelle part va dans quel sens.',
-        'Dans votre travail : prenez X dans la première vague du CES, pendant la campagne, et Y dans la deuxième, après l’élection. Ou tirez X au sort : c’est une expérience.'
+        'Le coefficient mélange les deux sens. On ne sait pas quelle part va dans quel sens.'
       ]
     }
   };

@@ -58,7 +58,7 @@
       </g>
     {/each}
   </svg>
-  <p class="c13s-legende">Même signe : trop haut. Signes contraires : trop bas. Une règle approximative, pas une loi.</p>
+  <p class="c13s-legende">Même signe : trop haut. Signes contraires : trop bas.</p>
   <p class="c13s-cap">Les deux exemples d’Arel-Bundock (2021), p. 154-155</p>
 </div>
 

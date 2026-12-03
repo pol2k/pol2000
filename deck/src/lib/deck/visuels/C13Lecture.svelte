@@ -27,6 +27,7 @@
    * outils/seance13_article.py.
    */
   import M8Article from './M8Article.svelte';
+  import C13MiniGoa from './C13MiniGoa.svelte';
   import { PAGES as PP, MOTS as MP } from '$lib/data/seance13_pape.js';
   import { PAGES as PA, MOTS as MA } from '$lib/data/seance13_ars.js';
   import { PAGES as PJ, MOTS as MJ } from '$lib/data/seance13_ajry.js';
@@ -48,7 +49,7 @@
         { passages: [{ phrase: 'There has seemingly been a surge in populism throughout the world.' }] },
         { passages: [{ phrase: 'did Canadians hold populist attitudes and did these impact their vote choice when there was little or no fuel for populism?' }] },
         { passages: [{ phrase: 'A (Non-Thin) Populist Ideology', ton: 'encre' }, { phrase: 'The results of these studies show that populist attitudes lead to, unsurprisingly, a significant and positive impact on voting for populist parties.' }], focus: 1 },
-        { passages: [{ phrase: 'it is nevertheless credible to expect that populist attitudes would have a positive relationship with voting for parties that have a history of populist rhetoric' }] },
+        { passages: [{ phrase: 'While the lack of research into the impact of populist attitudes on vote choice in Canadian federal elections makes it difficult to propose formal hypotheses, it is nevertheless credible to expect that populist attitudes would have a positive relationship with voting for parties that have a history of populist rhetoric: specifically, the CPC and the NDP. Furthermore, since populist attitudes have also been found to negatively correlate with voting for non-populist parties (Akkerman et al., 2014)' }] },
         { passages: [{ phrase: 'survey data from the 2015 Canadian Election Study (CES) were utilized' }] },
         { passages: [{ phrase: 'The analyses adjust for standard demographic variables: gender, age, mother' }] },
         { passages: [{ phrase: 'The analyses adjust for standard demographic variables: gender, age, mother', ton: 'encre' }] }
@@ -158,18 +159,20 @@
       q: -1, r: -1
     },
     converse: {
-      pages: PC, mots: MC, numeros: ['p. 1', 'p. 44', 'p. 45', 'p. 49', 'p. 51'], nom: 'Converse (1964)',
+      pages: PC, mots: MC, numeros: ['p. 1', 'p. 2', 'p. 44', 'p. 45', 'p. 49', 'p. 51'], nom: 'Converse (1964)',
       src: (n) => `Converse (1964), réimprimé dans Critical Review, 18(1-3), 2006, ${n}`,
       etats: [
         { vue: 'site', passages: [] },
         { vue: 'page', passages: [{ phrase: 'THE NATURE OF BELIEF SYSTEMS', ton: 'encre' }] },
+        { passages: [{ phrase: 'Our focus in this article is differences in the nature of belief systems held on the one hand by political actors and, on the other, by the masses' }], calque: true },
         { passages: [{ phrase: 'A longitudinal study of the American electorate over a four-year period has permitted us to ask the same questions of the same people a number of times, usually separated by close to two-year intervals.' }] },
         { passages: [{ phrase: 'only about thirteen people out of twenty manage to locate themselves even on the same side of the controversy in successive interrogations, when ten out of twenty could have done so by chance alone.' }] },
         { passages: [{ phrase: 'large portions of an electorate do not have meaningful beliefs' }] },
         { passages: [{ phrase: 'large portions of an electorate do not have meaningful beliefs', ton: 'encre' }] },
         { passages: [{ phrase: 'item reliability is adequate' }] }
       ],
-      q: 4, r: 5,
+      q: 5, r: 6,
+      goa: { x: 'Élite ou électeur ordinaire', y: 'Opinions stables et cohérentes' },
       une: { img: 's13-converse-site.png', l: 1575, h: 410, cadre: { x: 0, y: 53, l: 7.8, h: 20.5 }, src: 'Taylor & Francis, la page de la réimpression de 2006, consultée le 3 décembre 2026',
         eti: 'Sur le site de la revue', grand: 'Cité 665 fois', gris: 'Seulement la réimpression de 2006. Le texte de 1964 est cité bien plus souvent.' }
     },
@@ -179,13 +182,14 @@
       etats: [
         { vue: 'site', passages: [] },
         { vue: 'page', passages: [{ phrase: 'Growth in a Time of Debt', ton: 'encre' }] },
-        { passages: [{ phrase: 'We study economic growth and inflation at different levels of government and external debt.' }] },
+        { passages: [{ phrase: 'We study economic growth and inflation at different levels of government and external debt.' }], calque: true },
         { passages: [{ phrase: 'Our analysis is based on new data on forty-four countries spanning about two hundred years.' }] },
         { passages: [{ phrase: 'over 90 percent of GDP are roughly one percent lower than otherwise' }] },
         { passages: [], focus: { page: 3, y: 30 } },
         { passages: [], focus: { page: 3, y: 30 } }
       ],
       q: 4, r: 5,
+      goa: { x: 'Dette publique', y: 'Croissance économique' },
       une: { img: 's13-rr-site.png', l: 1143, h: 286, cadre: { x: 29.8, y: 86.5, l: 9.5, h: 12 }, src: 'Google Scholar, consulté le 3 décembre 2026',
         eti: 'Sur Google Scholar', grand: 'Cité 6 626 fois', gris: '' }
     }
@@ -194,8 +198,9 @@
 </script>
 
 {#snippet source(n)}{d.src(n)}{/snippet}
+{#snippet calque()}<div class="c13l-goa"><C13MiniGoa x={d.goa.x} y={d.goa.y} /></div>{/snippet}
 
-<M8Article etats={d.etats} pages={d.pages} mots={d.mots} numeros={d.numeros} premiere={1} nom={d.nom} {source} rail={d.rail ?? true} une={d.une ?? null}>
+<M8Article etats={d.etats} pages={d.pages} mots={d.mots} numeros={d.numeros} premiere={1} nom={d.nom} {source} rail={d.rail ?? true} une={d.une ?? null} calque={d.goa ? calque : null}>
   {#snippet note(e0)}
     <!-- Le temps 0 des études qui ont une capture du site (d.une) : la carte
          des citations. Les autres temps gardent leur numéro sans elle (e). -->
@@ -249,7 +254,6 @@
       {:else if e === 4}
         <span class="c13l-eti">4 · L’hypothèse</span>
         <p class="c13l-grand">Tirée de la littérature, avec son hypothèse nulle</p>
-        <p class="c13l-gris">Lui : un lien positif avec le vote conservateur et néodémocrate. Nous : H1, plus on est d’accord, plus on aime le Parti conservateur. H0 : aucune relation.</p>
       {:else if e === 5}
         <span class="c13l-eti">5 · Données et méthodes</span>
         <p class="c13l-grand">La source, Y, X, la méthode</p>
@@ -257,7 +261,6 @@
       {:else if e === 6}
         <span class="c13l-eti">5 · Les contrôles</span>
         <p class="c13l-grand">Ce qui pourrait agir à la fois sur X et sur Y : le GOA</p>
-        <p class="c13l-gris">Lui : sexe, âge, langue, pays de naissance, scolarité, région, identification partisane. Nous : âge, femme, diplôme universitaire, Québec.</p>
       {:else}
         <span class="c13l-eti">Et maintenant</span>
         <p class="c13l-grand c13l-r">Notre GOA, puis on code</p>
@@ -278,18 +281,15 @@
       {#if e === 0}
         <span class="c13l-eti">7 · Discussion</span>
         <p class="c13l-grand">Le résultat tient-il si on fait autrement ?</p>
-        <p class="c13l-gris">Lui : il refait l’analyse avec 5 questions, puis sans le Québec. Nous : on compare notre résultat au sien.</p>
       {:else if e === 1}
         <span class="c13l-eti">9 · Conclusion</span>
         <p class="c13l-grand">Rappeler la question, l’argument et la réponse</p>
       {:else if e === 2}
         <span class="c13l-eti">9 · Conclusion</span>
         <p class="c13l-grand">Les résultats, en quelques lignes</p>
-        <p class="c13l-gris">Nous : en 2025, le lien avec le Parti conservateur est fort ; en 2015, il était faible.</p>
       {:else}
         <span class="c13l-eti">8 · Limites : chez lui, dans la conclusion</span>
         <p class="c13l-grand">Ce que l’étude ne permet pas de dire, et comment faire mieux</p>
-        <p class="c13l-gris">Lui : une seule élection ; il propose une étude dans le temps. Vous : une section à part. Nous : les quatre biais du jour.</p>
       {/if}
     {:else if partie === 'lipset'}
       {#if e === 0}
@@ -405,10 +405,13 @@
         <p class="c13l-ref" lang="en">Converse, P. E. (1964). The nature of belief systems in mass publics. In D. E. Apter (Ed.), <em>Ideology and discontent</em>. Free Press.</p>
         <p class="c13l-gris">Un des textes les plus cités de la science politique.</p>
       {:else if e === 1}
+        <span class="c13l-eti">La question</span>
+        <p class="c13l-grand">Les électeurs ordinaires ont-ils des opinions politiques aussi stables et cohérentes que les élites ?</p>
+      {:else if e === 2}
         <span class="c13l-eti c13l-r">La méthode</span>
         <p class="c13l-grand">Poser les mêmes questions aux mêmes personnes, à deux ans d’intervalle</p>
         <p class="c13l-gris">1956, 1958, 1960. Une seule question par enjeu.</p>
-      {:else if e === 2}
+      {:else if e === 3}
         <span class="c13l-eti">Le résultat</span>
         <p class="c13l-grand">13 personnes sur 20 restent du même côté. Le hasard en donnerait 10.</p>
       {:else}
@@ -429,8 +432,8 @@
         <p class="c13l-gris">44 pays, environ deux siècles. Quatre catégories : moins de 30 %, 30 à 60 %, 60 à 90 %, plus de 90 % du PIB.</p>
       {:else}
         <span class="c13l-eti">Le résultat</span>
-        <p class="c13l-grand">Au-delà de 90 %, la croissance médiane est plus faible d’environ un point</p>
-        <p class="c13l-gris">Lu comme : la dette ralentit la croissance. Le résultat a été cité dans les débats sur l’austérité.</p>
+        <p class="c13l-grand">Oui, une dette publique élevée ralentit la croissance</p>
+        <p class="c13l-gris">Au-delà de 90 % du PIB, la croissance médiane est plus faible d’environ un point. Le résultat a été cité dans les débats sur l’austérité.</p>
       {/if}
     {/if}
   {/snippet}
@@ -443,4 +446,5 @@
   .c13l-gris { margin: 0; font-size: 0.9em; color: var(--dk-gris); line-height: 1.4; }
   .c13l-q { margin: 0; font-size: 1.8em; font-weight: 700; line-height: 1.2; color: var(--dk-accent); }
   .c13l-r { color: var(--dk-accent); }
+  .c13l-goa { width: 82%; }
 </style>

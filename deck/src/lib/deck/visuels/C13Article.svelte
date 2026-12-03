@@ -70,18 +70,26 @@
   ];
 
   // Le biais de publication, dans les mêmes pages (p. 7, figure 1).
-  const PUB = [
-    { passages: [], focus: { page: 4, y: 50 } },
-    { passages: [{ phrase: 'concentrated at or just above two conventional thresholds of statistical significance: 95% and 99%.' }], focus: { page: 4, y: 40 } },
-    { passages: [{ phrase: 'Since reported findings are characterized by publication bias' }] }
+  // La figure 1 sans les pointillés rouges des seuils (ils cachaient les
+  // pics, demande du professeur) : s13-ab-p5-net.png, et deux flèches vers
+  // les pics, en pixels de l'image de la page (1367 × 2111).
+  const FL = [
+    { page: 4, de: [640, 800], a: [462, 874], t: 'seuil de 5 %' },
+    { page: 4, de: [690, 900], a: [517, 948], t: 'seuil de 1 %' }
   ];
+  const PUB = [
+    { passages: [], focus: { page: 4, y: 55 } },
+    { passages: [], focus: { page: 4, y: 55 }, fleches: FL },
+    { passages: [{ phrase: 'Since reported findings are characterized by publication bias' }], fleches: FL }
+  ];
+  const PAPUB = PA.map((p, i) => (i === 4 ? { ...p, img: 's13-ab-p5-net.png' } : p));
 
   const DOCS = {
     'ggl-a': { etats: GA, pages: PG, mots: MG, premiere: 33 },
     lettre: { etats: LE, pages: PL, mots: ML, premiere: 46 },
     'ggl-b': { etats: GB, pages: PG, mots: MG, premiere: 33 },
     ab: { etats: AB, pages: PA, mots: MA, premiere: 3 },
-    pub: { etats: PUB, pages: PA, mots: MA, premiere: 3 }
+    pub: { etats: PUB, pages: PAPUB, mots: MA, premiere: 3 }
   };
   const d = DOCS[partie];
   const ab = partie === 'ab' || partie === 'pub';
@@ -89,7 +97,7 @@
 </script>
 
 {#snippet source(p)}
-  {#if ab}Arel-Bundock, Briggs, Doucouliagos, Mendoza Aviña et Stanley (2022), I4R Discussion Paper no 6, p. {p}{:else}Gerber, Green et Larimer (2008), <em lang="en">American Political Science Review</em>, 102(1), p. {p}{/if}
+  {#if ab}Arel-Bundock, Briggs, Doucouliagos, Mendoza Aviña et Stanley (2022), I4R Discussion Paper no 6, p. {p}{#if partie === 'pub' && p === 7}{' · lignes des seuils retirées, flèches ajoutées'}{/if}{:else}Gerber, Green et Larimer (2008), <em lang="en">American Political Science Review</em>, 102(1), p. {p}{/if}
 {/snippet}
 
 <M8Article etats={d.etats} pages={d.pages} mots={d.mots} premiere={d.premiere} {nom} {source} rail={partie !== 'lettre'}>
@@ -149,15 +157,14 @@
       {#if e === 0}
         <span class="c13a-eti">La figure 1 · 16 649 résultats publiés</span>
         <p class="c13a-grand">Plus on va à droite, plus le résultat est significatif</p>
-        <p class="c13a-gris">Les pointillés rouges : les seuils de 5 % et de 1 %.</p>
       {:else if e === 1}
         <span class="c13a-eti">Ce qu’on voit</span>
-        <p class="c13a-grand">Un pic juste au-dessus du seuil de 5 %</p>
-        <p class="c13a-gris">Beaucoup de résultats juste au-dessus, moins juste en dessous.</p>
+        <p class="c13a-grand">Un pic juste au-dessus des seuils de 5 % et de 1 %</p>
+        <p class="c13a-gris">Sans sélection, la courbe descendrait en douceur.</p>
       {:else}
         <span class="c13a-eti">Le biais de publication</span>
         <p class="c13a-grand">Les résultats non significatifs sont moins souvent publiés</p>
-        <p class="c13a-gris">Un biais de sélection : on ne voit que ce qui a passé la porte de la revue. Dans votre travail, un résultat non significatif se rapporte comme les autres. Arel-Bundock (2021), p. 160-161.</p>
+        <p class="c13a-gris">Un biais de sélection : les revues retiennent surtout les résultats significatifs. Dans votre travail, rapportez aussi les résultats non significatifs. Arel-Bundock (2021), p. 160-161.</p>
       {/if}
     {:else}
       {#if e === 0}

@@ -39,7 +39,7 @@ DOCS = {
                    titre='Geddes (1990), version de travail, UC Berkeley'),
     # Converse: the 2006 reprint in Critical Review 18(1-3), 1-74 (PDF page =
     # printed page + 1): the first page, then p. 44, 45, 49, 51.
-    'converse': dict(liste=[2, 45, 46, 50, 52], box=(0, 0, 345, 575), r=260, prefix='s13-con-p', js='seance13_converse.js',
+    'converse': dict(liste=[2, 3, 45, 46, 50, 52], box=(0, 0, 345, 575), r=260, prefix='s13-con-p', js='seance13_converse.js',
                      titre='Converse (1964), réimpression dans Critical Review 18(1-3), 2006'),
     # Pape (2003), APSR 97(3), 343-361 (library PDF; the Cambridge edge
     # watermark is cropped out): p. 343 (abstract), 344 (findings), 348

@@ -39,10 +39,8 @@
   import C13Biais from '$lib/deck/visuels/C13Biais.svelte';
   import C13Hasards from '$lib/deck/visuels/C13Hasards.svelte';
   import Goa from '$lib/deck/visuels/Goa.svelte';
-  import C13Atelier from '$lib/deck/visuels/C13Atelier.svelte';
   import C13Lecture from '$lib/deck/visuels/C13Lecture.svelte';
   import C13Selection from '$lib/deck/visuels/C13Selection.svelte';
-  import C13Publication from '$lib/deck/visuels/C13Publication.svelte';
   import C13Eviter from '$lib/deck/visuels/C13Eviter.svelte';
   import C13Sens from '$lib/deck/visuels/C13Sens.svelte';
   import C13Vagues from '$lib/deck/visuels/C13Vagues.svelte';
@@ -76,7 +74,7 @@
       ['pid', 'populiste'], ['pid', 'conservateur']
     ]
   };
-  const TOTAL = 38;
+  const TOTAL = 36;
   const dc = DEVOIRS.find((d) => d.seance === 13);
   const ex3 = EVALUATIONS.find((v) => v.id === 'examen3');
   const tf = EVALUATIONS.find((v) => v.id === 'final');
@@ -162,7 +160,7 @@
     </Slide>
 
     <Slide bandeau="Sélection · le biais de publication" droite={D}>
-      <C13Publication />
+      <C13Article partie="pub" />
     </Slide>
 
     <Slide bandeau="Sélection · l’éviter" droite={D}>
@@ -243,9 +241,9 @@
     <Slide bandeau="Travail final · le GOA" droite={D}>
       <h2 class="e">5 · Notre GOA</h2>
       <Goa graphe={GOA_ATELIER} taille={0.9} haut="50vh" temps={[
-        { voir: ['populiste', 'conservateur'], aretes: [0], verdict: false, note: 'X et Y' },
-        { verdict: false, note: 'Ce qui pourrait agir à la fois sur X et sur Y' },
-        { controles: ['age', 'femme', 'universitaire', 'quebec'], accent: ['pid'], verdict: false, note: 'Encadré : contrôlé. En rouge : dans le CES, pas dans notre modèle.' }
+        { voir: ['populiste', 'conservateur'], aretes: [0], verdict: false },
+        { verdict: false },
+        { controles: ['age', 'femme', 'universitaire', 'quebec'], accent: ['pid'], verdict: false }
       ]} />
     </Slide>
 
@@ -263,15 +261,7 @@
       <C13Lecture partie="gabarit-b" />
     </Slide>
 
-    <Slide bandeau="Travail final · nos résultats" droite={D}>
-      <h2 class="e">6 · Résultats : décrire Y et X</h2>
-      <C13Atelier vue="graphiques" />
-    </Slide>
 
-    <Slide bandeau="Travail final · nos résultats" droite={D}>
-      <h2 class="e">6 · Résultats : le tableau de régression</h2>
-      <C13Atelier vue="tableau" />
-    </Slide>
 
     <Slide bandeau="Travail final · le gabarit" droite={D}>
       <C13Lecture partie="gabarit-c" />
