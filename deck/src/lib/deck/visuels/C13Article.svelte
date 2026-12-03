@@ -73,7 +73,6 @@
   const PUB = [
     { passages: [], focus: { page: 4, y: 50 } },
     { passages: [{ phrase: 'concentrated at or just above two conventional thresholds of statistical significance: 95% and 99%.' }], focus: { page: 4, y: 40 } },
-    { passages: [{ phrase: 'It is difficult to explain such a distribution of' }, { phrase: 'in the absence of selection on statistical significance.' }] },
     { passages: [{ phrase: 'Since reported findings are characterized by publication bias' }] }
   ];
 
@@ -155,14 +154,10 @@
         <span class="c13a-eti">Ce qu’on voit</span>
         <p class="c13a-grand">Un pic juste au-dessus du seuil de 5 %</p>
         <p class="c13a-gris">Beaucoup de résultats juste au-dessus, moins juste en dessous.</p>
-      {:else if e === 2}
+      {:else}
         <span class="c13a-eti">Le biais de publication</span>
         <p class="c13a-grand">Les résultats non significatifs sont moins souvent publiés</p>
-        <p class="c13a-gris">Un biais de sélection : on ne voit que ce qui a passé la porte de la revue. Arel-Bundock (2021), p. 160-161.</p>
-      {:else}
-        <span class="c13a-eti">Dans votre travail</span>
-        <p class="c13a-grand">Un résultat non significatif est un vrai résultat</p>
-        <p class="c13a-gris">Rapportez-le comme les autres.</p>
+        <p class="c13a-gris">Un biais de sélection : on ne voit que ce qui a passé la porte de la revue. Dans votre travail, un résultat non significatif se rapporte comme les autres. Arel-Bundock (2021), p. 160-161.</p>
       {/if}
     {:else}
       {#if e === 0}

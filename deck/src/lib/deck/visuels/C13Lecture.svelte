@@ -1,9 +1,9 @@
 <script>
   /**
    * Les quatre études de la partie « biais », lues dans le texte comme Blais
-   * et Gélineau à la séance 8 (M8Article) : la première page, puis la
-   * question, les données, le résultat et la conclusion surlignés là où ils
-   * sont imprimés, puis « Qu'est-ce qui cloche ? », puis la réponse.
+   * et Gélineau à la séance 8 (M8Article) : la première page, puis la thèse,
+   * la méthode et le résultat (l'argument d'ensemble, pas les détails), puis
+   * « Qu'est-ce qui cloche dans la méthode ? » et les quatre biais, puis la réponse.
    *
    *   'gabarit-a' Medeiros (2021, RCSP, CC BY), le gabarit du travail final :
    *               introduction, question, littérature, hypothèse, données;
@@ -47,9 +47,7 @@
         { vue: 'page', passages: [{ phrase: 'Demand without Supply: Populist Attitudes', ton: 'encre' }] },
         { passages: [{ phrase: 'There has seemingly been a surge in populism throughout the world.' }] },
         { passages: [{ phrase: 'did Canadians hold populist attitudes and did these impact their vote choice when there was little or no fuel for populism?' }] },
-        { passages: [{ phrase: 'The scholarship thus contains an important gap regarding populist attitudes and their impact on politics.' }] },
         { passages: [{ phrase: 'A (Non-Thin) Populist Ideology', ton: 'encre' }, { phrase: 'The results of these studies show that populist attitudes lead to, unsurprisingly, a significant and positive impact on voting for populist parties.' }], focus: 1 },
-        { passages: [{ phrase: 'Canada: A History of Populism, and an Election without It' }] },
         { passages: [{ phrase: 'it is nevertheless credible to expect that populist attitudes would have a positive relationship with voting for parties that have a history of populist rhetoric' }] },
         { passages: [{ phrase: 'survey data from the 2015 Canadian Election Study (CES) were utilized' }] },
         { passages: [{ phrase: 'The analyses adjust for standard demographic variables: gender, age, mother' }] },
@@ -83,15 +81,13 @@
       src: (n) => `Lipset (1959), American Political Science Review, 53(1), ${n}`,
       etats: [
         { vue: 'page', passages: [{ phrase: 'SOME SOCIAL REQUISITES OF DEMOCRACY', ton: 'encre' }] },
-        { passages: [{ phrase: 'TABLE I. CLASSIFICATION OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN' }] },
         { passages: [{ phrase: 'the more well-to-do a nation, the greater the chances that it will sustain democracy.' }] },
         { passages: [{ phrase: 'averages (means) have been computed for the countries which have been classified as more or less democratic' }] },
-        { passages: [{ phrase: 'In the more democratic European countries, there are 17 persons per motor vehicle compared to 143 for the less' }] },
         { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN' }] },
         { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN', ton: 'encre' }] },
         { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN', ton: 'encre' }] }
       ],
-      q: 6, r: 7
+      q: 4, r: 5
     },
     ajry: {
       pages: PJ, mots: MJ, numeros: ['p. 808', 'p. 809', 'p. 810', 'p. 811'], nom: 'Acemoglu et al. (2008)',
@@ -99,9 +95,7 @@
       etats: [
         { vue: 'page', passages: [{ phrase: 'Income and Democracy', ton: 'encre' }] },
         { passages: [{ phrase: 'Existing studies establish a strong cross-country correlation between income and democracy but do not control for factors that simultaneously affect both variables.' }] },
-        { passages: [], focus: { page: 1, y: 22 } },
         { passages: [{ phrase: 'Second, and more important, there is the potential for omitted variable bias.' }, { phrase: 'Some other factor may determine both the nature of the political regime and the potential for economic growth.', ton: 'encre' }] },
-        { passages: [{ phrase: 'historical factors influencing both political and economic development.' }] },
         { passages: [{ phrase: 'to ask whether Colombia is more likely to become (relatively) democratic as it becomes (relatively) richer.' }] },
         { passages: [{ phrase: 'once fixed effects are introduced, the positive relationship between income per capita and various measures of democracy disappears.' }] },
         { passages: [], focus: { page: 3, y: 24 } }
@@ -113,27 +107,22 @@
       src: (n) => `Pape (2003), American Political Science Review, 97(3), ${n}`,
       etats: [
         { vue: 'page', passages: [{ phrase: 'The Strategic Logic of Suicide Terrorism', ton: 'encre' }] },
-        { passages: [{ phrase: 'this study collects the universe of suicide terrorist attacks worldwide from 1980 to 2001, 188 in all.' }] },
         { passages: [{ phrase: 'suicide terrorism follows a strategic logic, one specifically designed to coerce modern liberal democracies to make significant territorial concessions.' }] },
-        { passages: [{ phrase: 'the withdrawal of the target state’s military forces from what the terrorists see as national homeland.' }] },
+        { passages: [{ phrase: 'this study collects the universe of suicide terrorist attacks worldwide from 1980 to 2001, 188 in all.' }] },
         { passages: [{ phrase: 'every suicide terrorist campaign since 1980 has been targeted against a state that had a democratic form of government.' }] },
-        { passages: [{ phrase: 'TABLE 1.' }] },
-        { passages: [{ phrase: 'TABLE 1.', ton: 'encre' }] },
-        { passages: [{ phrase: 'TABLE 1.' }] }
+        { passages: [{ phrase: 'every suicide terrorist campaign since 1980 has been targeted against a state that had a democratic form of government.', ton: 'encre' }] },
+        { passages: [{ phrase: 'every suicide terrorist campaign since 1980 has been targeted against a state that had a democratic form of government.', ton: 'encre' }] }
       ],
-      q: 6, r: 7
+      q: 4, r: 5
     },
     ars: {
       pages: PA, mots: MA, numeros: ['p. 215', 'p. 216', 'p. 222'], nom: 'Ansolabehere, Rodden et Snyder (2008)',
       src: (n) => `Ansolabehere, Rodden et Snyder (2008), American Political Science Review, 102(2), ${n}`,
       etats: [
         { vue: 'page', passages: [{ phrase: 'The Strength of Issues', ton: 'encre' }] },
-        { passages: [{ phrase: 'the vast majority of voters have incoherent and unstable preferences about political issues' }] },
         { passages: [{ phrase: 'manifestations of measurement error associated with individual survey items.' }] },
         { passages: [{ phrase: 'averaging a large number of survey items on the same broadly' }] },
         { passages: [{ phrase: 'This stability increases steadily as the number of survey items increases and can approach that of party' }] },
-        { passages: [{ phrase: 'issue preferences have much greater explanatory power in models of presidential vote choice' }] },
-        { passages: [{ phrase: 'The correlations observed by Converse are easily reconciled with a model in which there is a high degree of measurement error and a high degree of stability in preferences' }] },
         { passages: [], focus: { page: 2, y: 20 } }
       ],
       q: -1, r: -1
@@ -171,12 +160,11 @@
         { vue: 'page', passages: [{ phrase: 'THE NATURE OF BELIEF SYSTEMS', ton: 'encre' }] },
         { passages: [{ phrase: 'A longitudinal study of the American electorate over a four-year period has permitted us to ask the same questions of the same people a number of times, usually separated by close to two-year intervals.' }] },
         { passages: [{ phrase: 'only about thirteen people out of twenty manage to locate themselves even on the same side of the controversy in successive interrogations, when ten out of twenty could have done so by chance alone.' }] },
-        { passages: [{ phrase: 'some people who are responding to the items as though flipping a coin' }] },
         { passages: [{ phrase: 'large portions of an electorate do not have meaningful beliefs' }] },
         { passages: [{ phrase: 'large portions of an electorate do not have meaningful beliefs', ton: 'encre' }] },
         { passages: [{ phrase: 'item reliability is adequate' }] }
       ],
-      q: 5, r: 6
+      q: 4, r: 5
     },
     rr: {
       pages: PR, mots: MR, numeros: ['p. 1', 'p. 2', 'p. 7', 'p. 8'], nom: 'Reinhart et Rogoff (2010)',
@@ -186,12 +174,10 @@
         { passages: [{ phrase: 'We study economic growth and inflation at different levels of government and external debt.' }] },
         { passages: [{ phrase: 'Our analysis is based on new data on forty-four countries spanning about two hundred years.' }] },
         { passages: [{ phrase: 'over 90 percent of GDP are roughly one percent lower than otherwise' }] },
-        { passages: [{ phrase: 'The annual observations are grouped into four categories, according to the ratio' }] },
-        { passages: [], focus: { page: 3, y: 30 } },
         { passages: [], focus: { page: 3, y: 30 } },
         { passages: [], focus: { page: 3, y: 30 } }
       ],
-      q: 6, r: 7
+      q: 4, r: 5
     }
   };
   const d = D[partie];
@@ -203,7 +189,8 @@
   {#snippet note(e)}
     {#if e === d.q}
       <span class="c13l-eti">À vous</span>
-      <p class="c13l-q">Qu’est-ce qui cloche ?</p>
+      <p class="c13l-q">Qu’est-ce qui cloche dans la méthode ?</p>
+      <div class="c13l-choix"><span>Variable omise</span><span>Sélection</span><span>Mesure</span><span>Simultanéité</span></div>
     {:else if e === d.r}
       {#if partie === 'lipset'}
         <span class="c13l-eti c13l-r">Le biais, souligné par Acemoglu, Johnson, Robinson et Yared (2008)</span>
@@ -240,26 +227,18 @@
         <p class="c13l-grand">Une phrase, un X, un Y</p>
         <p class="c13l-gris">Nous : les gens qui pensent que les politiciens ne se soucient pas des gens aiment-ils davantage le Parti conservateur ?</p>
       {:else if e === 3}
-        <span class="c13l-eti">2 · Pourquoi la poser</span>
-        <p class="c13l-grand">Une lacune dans ce qu’on sait</p>
-        <p class="c13l-gris">Lui : personne n’a étudié le populisme là où aucun parti ne l’alimente. Nous : on ne sait pas si son résultat de 2015 tient en 2025.</p>
-      {:else if e === 4}
         <span class="c13l-eti">3 · La revue de littérature</span>
         <p class="c13l-grand">Ce qu’on sait déjà, et ce qu’on ne sait pas</p>
-        <p class="c13l-gris">Lui : les études européennes sur le vote populiste. Vous : au moins 8 sources scientifiques.</p>
-      {:else if e === 5}
-        <span class="c13l-eti">Le cas</span>
-        <p class="c13l-grand">Le Canada, et une élection de 2015 sans parti populiste</p>
-        <p class="c13l-gris">Pas obligatoire, mais utile : pourquoi ce cas est intéressant.</p>
-      {:else if e === 6}
+        <p class="c13l-gris">Lui : les études européennes sur le vote populiste, et ce qui manque : le populisme là où aucun parti ne l’alimente. Vous : au moins 8 sources scientifiques.</p>
+      {:else if e === 4}
         <span class="c13l-eti">4 · L’hypothèse</span>
         <p class="c13l-grand">Tirée de la littérature, avec son hypothèse nulle</p>
         <p class="c13l-gris">Lui : un lien positif avec le vote conservateur et néodémocrate. Nous : H1, plus on est d’accord, plus on aime le Parti conservateur. H0 : aucune relation.</p>
-      {:else if e === 7}
+      {:else if e === 5}
         <span class="c13l-eti">5 · Données et méthodes</span>
         <p class="c13l-grand">La source, Y, X, la méthode</p>
         <p class="c13l-gris">Lui : le CES 2015, le vote, une échelle de 3 questions. Nous : le CES 2025, le sentiment envers le Parti conservateur (0 à 100), une seule question, deux régressions linéaires.</p>
-      {:else if e === 8}
+      {:else if e === 6}
         <span class="c13l-eti">5 · Les contrôles</span>
         <p class="c13l-grand">Ce qui pourrait agir à la fois sur X et sur Y : le GOA</p>
         <p class="c13l-gris">Lui : sexe, âge, langue, pays de naissance, scolarité, région, identification partisane. Nous : âge, femme, diplôme universitaire, Québec.</p>
@@ -298,26 +277,20 @@
       {/if}
     {:else if partie === 'lipset'}
       {#if e === 0}
-        <span class="c13l-eti">L’article</span>
+        <span class="c13l-eti c13l-r">Étude 1 de 4 · trouvez le biais</span>
         <p class="c13l-ref" lang="en">Lipset, S. M. (1959). Some social requisites of democracy: Economic development and political legitimacy. <em>American Political Science Review</em>, <em>53</em>(1), 69–105.</p>
-        <p class="c13l-gris">Un des articles les plus cités de l’histoire de la revue.</p>
+        <p class="c13l-gris">Un des articles les plus cités de la revue. Suivez sa méthode : le problème est là.</p>
       {:else if e === 1}
-        <span class="c13l-eti">Son tableau 1 : les cas</span>
-        <p class="c13l-grand">Des pays d’Europe, du monde anglophone et d’Amérique latine</p>
-        <p class="c13l-gris">Classés en démocraties stables, démocraties instables et dictatures.</p>
-      {:else if e === 2}
         <span class="c13l-eti">La thèse</span>
         <p class="c13l-grand">Plus un pays est riche, plus il a de chances de rester démocratique</p>
-      {:else if e === 3}
-        <span class="c13l-eti">La méthode</span>
-        <p class="c13l-grand">Comparer la richesse moyenne des pays plus démocratiques et des pays moins démocratiques</p>
-      {:else if e === 4}
-        <span class="c13l-eti">Le résultat, par exemple</span>
-        <p class="c13l-grand">17 personnes par voiture dans les démocraties européennes, 143 dans les autres</p>
+      {:else if e === 2}
+        <span class="c13l-eti c13l-r">La méthode</span>
+        <p class="c13l-grand">Comparer des pays entre eux, à une même époque</p>
+        <p class="c13l-gris">La richesse moyenne des pays plus démocratiques et celle des pays moins démocratiques, en Europe, dans le monde anglophone et en Amérique latine.</p>
       {:else}
-        <span class="c13l-eti">Son tableau 2</span>
-        <p class="c13l-grand">La richesse, l’industrialisation, l’éducation : toujours plus élevées dans les pays plus démocratiques</p>
-        <p class="c13l-gris">Conclusion : le développement économique favorise la démocratie.</p>
+        <span class="c13l-eti">Le résultat</span>
+        <p class="c13l-grand">Les pays plus démocratiques sont plus riches, plus industrialisés, plus instruits</p>
+        <p class="c13l-gris">Sa conclusion : le développement économique favorise la démocratie.</p>
       {/if}
     {:else if partie === 'ajry'}
       {#if e === 0}
@@ -327,21 +300,14 @@
         <span class="c13l-eti">Leur critique</span>
         <p class="c13l-grand">Les études comparent les pays sans contrôler ce qui agit à la fois sur la richesse et sur la démocratie</p>
       {:else if e === 2}
-        <span class="c13l-eti">Leur figure 1</span>
-        <p class="c13l-grand">La corrélation de Lipset est bien là : années 1990, les pays riches sont plus démocratiques</p>
+        <span class="c13l-eti c13l-r">Le biais</span>
+        <p class="c13l-grand c13l-r">Une variable omise</p>
+        <p class="c13l-gris">Un autre facteur agit à la fois sur le régime politique et sur l’économie : l’histoire de chaque pays.</p>
       {:else if e === 3}
-        <span class="c13l-eti">Le mot exact</span>
-        <p class="c13l-grand c13l-r">« Omitted variable bias »</p>
-        <p class="c13l-gris">Un autre facteur pourrait déterminer à la fois le régime politique et la croissance.</p>
-      {:else if e === 4}
-        <span class="c13l-eti">Quelle variable ?</span>
-        <p class="c13l-grand">L’histoire de chaque pays</p>
-        <p class="c13l-gris">Des facteurs historiques, propres à chaque pays, qui agissent sur son économie et sur sa politique.</p>
-      {:else if e === 5}
-        <span class="c13l-eti">Leur solution</span>
+        <span class="c13l-eti">Leur méthode</span>
         <p class="c13l-grand">Comparer chaque pays avec lui-même</p>
         <p class="c13l-gris">Pas les États-Unis avec la Colombie. La Colombie devient-elle plus démocratique quand elle s’enrichit ?</p>
-      {:else if e === 6}
+      {:else if e === 4}
         <span class="c13l-eti">Le résultat</span>
         <p class="c13l-grand c13l-r">La relation disparaît</p>
       {:else}
@@ -351,49 +317,37 @@
       {/if}
     {:else if partie === 'pape'}
       {#if e === 0}
-        <span class="c13l-eti">L’article</span>
+        <span class="c13l-eti c13l-r">Étude 2 de 4 · trouvez le biais</span>
         <p class="c13l-ref" lang="en">Pape, R. A. (2003). The strategic logic of suicide terrorism. <em>American Political Science Review</em>, <em>97</em>(3), 343–361.</p>
       {:else if e === 1}
-        <span class="c13l-eti">Les données</span>
-        <p class="c13l-grand">Tous les attentats suicides du monde, de 1980 à 2001 : 188</p>
-      {:else if e === 2}
         <span class="c13l-eti">La thèse</span>
         <p class="c13l-grand">Les attentats suicides servent à faire céder des démocraties</p>
-      {:else if e === 3}
-        <span class="c13l-eti">Ce qu’il observe</span>
-        <p class="c13l-grand">Les campagnes visent le retrait de forces militaires d’un territoire</p>
-      {:else if e === 4}
-        <span class="c13l-eti">Ce qu’il observe</span>
-        <p class="c13l-grand">Toutes visent un État démocratique</p>
-        <p class="c13l-gris">Sa conclusion : l’occupation par une démocratie provoque les attentats suicides.</p>
+        <p class="c13l-gris">Pour qu’elles retirent leurs troupes d’un territoire.</p>
+      {:else if e === 2}
+        <span class="c13l-eti c13l-r">La méthode</span>
+        <p class="c13l-grand">Réunir tous les attentats suicides du monde, de 1980 à 2001</p>
+        <p class="c13l-gris">188 attentats. Puis chercher ce qu’ils ont en commun.</p>
       {:else}
-        <span class="c13l-eti">Son tableau 1</span>
-        <p class="c13l-grand">La liste de toutes les campagnes d’attentats suicides</p>
+        <span class="c13l-eti">Le résultat</span>
+        <p class="c13l-grand">Toutes les campagnes visent un État démocratique</p>
+        <p class="c13l-gris">Sa conclusion : l’occupation d’un territoire par une démocratie provoque les attentats suicides.</p>
       {/if}
     {:else if partie === 'ars'}
       {#if e === 0}
         <span class="c13l-eti">La réfutation</span>
         <p class="c13l-ref" lang="en">Ansolabehere, S., Rodden, J., &amp; Snyder, J. M. (2008). The strength of issues: Using multiple measures to gauge preference stability, ideological constraint, and issue voting. <em>American Political Science Review</em>, <em>102</em>(2), 215–232.</p>
       {:else if e === 1}
-        <span class="c13l-eti">Ce qu’on croyait depuis Converse</span>
-        <p class="c13l-grand">Les électeurs ont des opinions incohérentes et instables</p>
-      {:else if e === 2}
         <span class="c13l-eti">Leur thèse</span>
-        <p class="c13l-grand c13l-r">C’est l’erreur de mesure de chaque question</p>
-      {:else if e === 3}
+        <p class="c13l-grand c13l-r">L’instabilité vient de l’erreur de mesure de chaque question</p>
+        <p class="c13l-gris">Pas des électeurs.</p>
+      {:else if e === 2}
         <span class="c13l-eti">Leur méthode</span>
         <p class="c13l-grand">La moyenne de plusieurs questions sur un même thème</p>
         <p class="c13l-gris">Une échelle, comme à la séance 9.</p>
-      {:else if e === 4}
+      {:else if e === 3}
         <span class="c13l-eti">Le résultat</span>
         <p class="c13l-grand">Plus il y a de questions, plus les opinions sont stables</p>
         <p class="c13l-gris">Presque autant que l’identification partisane.</p>
-      {:else if e === 5}
-        <span class="c13l-eti">Et le vote</span>
-        <p class="c13l-grand">Les opinions expliquent beaucoup mieux le vote</p>
-      {:else if e === 6}
-        <span class="c13l-eti">Ce qu’ils disent de Converse</span>
-        <p class="c13l-grand">Ses chiffres s’expliquent : beaucoup d’erreur de mesure, des opinions stables</p>
       {:else}
         <span class="c13l-eti">Leur figure 1</span>
         <p class="c13l-grand">La stabilité monte avec le nombre de questions</p>
@@ -438,45 +392,36 @@
       {/if}
     {:else if partie === 'converse'}
       {#if e === 0}
-        <span class="c13l-eti">L’article</span>
+        <span class="c13l-eti c13l-r">Étude 3 de 4 · trouvez le biais</span>
         <p class="c13l-ref" lang="en">Converse, P. E. (1964). The nature of belief systems in mass publics. In D. E. Apter (Ed.), <em>Ideology and discontent</em>. Free Press.</p>
         <p class="c13l-gris">Un des textes les plus cités de la science politique.</p>
       {:else if e === 1}
-        <span class="c13l-eti">Les données</span>
-        <p class="c13l-grand">Les mêmes personnes, les mêmes questions, à deux ans d’intervalle</p>
-        <p class="c13l-gris">1956, 1958, 1960.</p>
+        <span class="c13l-eti c13l-r">La méthode</span>
+        <p class="c13l-grand">Poser les mêmes questions aux mêmes personnes, à deux ans d’intervalle</p>
+        <p class="c13l-gris">1956, 1958, 1960. Une seule question par enjeu.</p>
       {:else if e === 2}
         <span class="c13l-eti">Le résultat</span>
         <p class="c13l-grand">13 personnes sur 20 restent du même côté. Le hasard en donnerait 10.</p>
-      {:else if e === 3}
-        <span class="c13l-eti">L’interprétation</span>
-        <p class="c13l-grand">Beaucoup répondent comme à pile ou face</p>
       {:else}
         <span class="c13l-eti">La conclusion</span>
         <p class="c13l-grand">Une grande partie de l’électorat n’a pas de vraies opinions</p>
       {/if}
     {:else}
       {#if e === 0}
-        <span class="c13l-eti">L’article</span>
+        <span class="c13l-eti c13l-r">Étude 4 de 4 · trouvez le biais</span>
         <p class="c13l-ref" lang="en">Reinhart, C. M., &amp; Rogoff, K. S. (2010). Growth in a time of debt. <em>American Economic Review</em>, <em>100</em>(2), 573–578.</p>
         <p class="c13l-gris">Ici, la version de travail du NBER.</p>
       {:else if e === 1}
         <span class="c13l-eti">La question</span>
         <p class="c13l-grand">La dette publique ralentit-elle la croissance ?</p>
       {:else if e === 2}
-        <span class="c13l-eti">Les données</span>
-        <p class="c13l-grand">44 pays, environ deux siècles</p>
-      {:else if e === 3}
+        <span class="c13l-eti c13l-r">La méthode</span>
+        <p class="c13l-grand">Classer chaque année selon la dette du pays, puis comparer la croissance</p>
+        <p class="c13l-gris">44 pays, environ deux siècles. Quatre catégories : moins de 30 %, 30 à 60 %, 60 à 90 %, plus de 90 % du PIB.</p>
+      {:else}
         <span class="c13l-eti">Le résultat</span>
         <p class="c13l-grand">Au-delà de 90 %, la croissance médiane est plus faible d’environ un point</p>
-        <p class="c13l-gris">Le résultat a été cité dans les débats sur l’austérité.</p>
-      {:else if e === 4}
-        <span class="c13l-eti">La méthode</span>
-        <p class="c13l-grand">Chaque année est classée selon la dette : moins de 30 %, 30 à 60 %, 60 à 90 %, plus de 90 % du PIB</p>
-      {:else}
-        <span class="c13l-eti">Leur figure 2</span>
-        <p class="c13l-grand">La croissance, pour chaque catégorie de dette</p>
-        <p class="c13l-gris">À droite, plus de 90 % : la croissance la plus faible.</p>
+        <p class="c13l-gris">Lu comme : la dette ralentit la croissance. Le résultat a été cité dans les débats sur l’austérité.</p>
       {/if}
     {/if}
   {/snippet}
@@ -489,4 +434,6 @@
   .c13l-gris { margin: 0; font-size: 0.9em; color: var(--dk-gris); line-height: 1.4; }
   .c13l-q { margin: 0; font-size: 1.8em; font-weight: 700; line-height: 1.2; color: var(--dk-accent); }
   .c13l-r { color: var(--dk-accent); }
+  .c13l-choix { display: flex; flex-wrap: wrap; gap: 0.4em; margin-top: 0.3em; }
+  .c13l-choix span { border: 2px solid var(--dk-encre); padding: 0.15em 0.5em; font-size: 0.8em; font-weight: 600; }
 </style>
