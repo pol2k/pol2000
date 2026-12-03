@@ -11,7 +11,7 @@
    * la séance porte sur les biais). 1. Les biais (Arel-Bundock 2021, ch. 8 à
    * 11), un gabarit (C13Biais : schéma à gauche, jauge « vrai effet / ce que
    * trouve la régression » à droite). Pour chaque biais, quatre temps, à la
-   * demande du professeur : une vraie étude et « Qu'est-ce qui cloche ? »
+   * demande du professeur : une vraie étude et « Quel est le problème ? »
    * (C13Lecture : la vraie page, comme Blais et Gélineau à la séance 8, la
    * réponse au dernier clic), l'explication, puis comment
    * l'éviter (C13Eviter). Les pompiers (le livre), une variable

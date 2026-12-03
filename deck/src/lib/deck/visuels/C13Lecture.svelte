@@ -3,7 +3,7 @@
    * Les quatre études de la partie « biais », lues dans le texte comme Blais
    * et Gélineau à la séance 8 (M8Article) : la première page, puis la thèse,
    * la méthode et le résultat (l'argument d'ensemble, pas les détails), puis
-   * « Qu'est-ce qui cloche dans la méthode ? » et les quatre biais, puis la réponse.
+   * « Quel est le problème dans la méthode ? », puis la réponse.
    *
    *   'gabarit-a' Medeiros (2021, RCSP, CC BY), le gabarit du travail final :
    *               introduction, question, littérature, hypothèse, données;
@@ -38,7 +38,7 @@
 
   let { partie = 'pape' } = $props();
 
-  // q : le temps « Qu'est-ce qui cloche ? »; r : le temps de la réponse.
+  // q : le temps « Quel est le problème dans la méthode ? »; r : le temps de la réponse.
   const D = {
     'gabarit-a': {
       pages: PMD, mots: MMD, numeros: ['p. 918', 'p. 919', 'p. 920', 'p. 921', 'p. 922', 'p. 923', 'p. 924', 'p. 925', 'p. 926', 'p. 927', 'p. 928', 'p. 929'], nom: 'Medeiros (2021)',
@@ -95,10 +95,8 @@
       etats: [
         { vue: 'page', passages: [{ phrase: 'Income and Democracy', ton: 'encre' }] },
         { passages: [{ phrase: 'Existing studies establish a strong cross-country correlation between income and democracy but do not control for factors that simultaneously affect both variables.' }] },
-        { passages: [{ phrase: 'Second, and more important, there is the potential for omitted variable bias.' }, { phrase: 'Some other factor may determine both the nature of the political regime and the potential for economic growth.', ton: 'encre' }] },
-        { passages: [{ phrase: 'to ask whether Colombia is more likely to become (relatively) democratic as it becomes (relatively) richer.' }] },
-        { passages: [{ phrase: 'once fixed effects are introduced, the positive relationship between income per capita and various measures of democracy disappears.' }] },
-        { passages: [], focus: { page: 3, y: 24 } }
+        { passages: [{ phrase: 'We show that controlling for such factors by including country fixed effects removes the statistical association between income per capita and' }] },
+        { passages: [{ phrase: 'reflects a positive correlation between changes in income and democracy over the past 500 years.' }] }
       ],
       q: -1, r: -1
     },
@@ -189,8 +187,7 @@
   {#snippet note(e)}
     {#if e === d.q}
       <span class="c13l-eti">À vous</span>
-      <p class="c13l-q">Qu’est-ce qui cloche dans la méthode ?</p>
-      <div class="c13l-choix"><span>Variable omise</span><span>Sélection</span><span>Mesure</span><span>Simultanéité</span></div>
+      <p class="c13l-q">Quel est le problème dans la méthode ?</p>
     {:else if e === d.r}
       {#if partie === 'lipset'}
         <span class="c13l-eti c13l-r">Le biais, souligné par Acemoglu, Johnson, Robinson et Yared (2008)</span>
@@ -279,7 +276,7 @@
       {#if e === 0}
         <span class="c13l-eti c13l-r">Étude 1 de 4 · trouvez le biais</span>
         <p class="c13l-ref" lang="en">Lipset, S. M. (1959). Some social requisites of democracy: Economic development and political legitimacy. <em>American Political Science Review</em>, <em>53</em>(1), 69–105.</p>
-        <p class="c13l-gris">Un des articles les plus cités de la revue. Suivez sa méthode : le problème est là.</p>
+        <p class="c13l-gris">Un des articles les plus cités de la revue.</p>
       {:else if e === 1}
         <span class="c13l-eti">La thèse</span>
         <p class="c13l-grand">Plus un pays est riche, plus il a de chances de rester démocratique</p>
@@ -296,24 +293,18 @@
       {#if e === 0}
         <span class="c13l-eti">49 ans plus tard</span>
         <p class="c13l-ref" lang="en">Acemoglu, D., Johnson, S., Robinson, J. A., &amp; Yared, P. (2008). Income and democracy. <em>American Economic Review</em>, <em>98</em>(3), 808–842.</p>
+        <p class="c13l-gris">Le résumé de l’article.</p>
       {:else if e === 1}
         <span class="c13l-eti">Leur critique</span>
-        <p class="c13l-grand">Les études comparent les pays sans contrôler ce qui agit à la fois sur la richesse et sur la démocratie</p>
+        <p class="c13l-grand">Les études ne contrôlent pas les facteurs qui agissent à la fois sur la richesse et sur la démocratie</p>
+        <p class="c13l-gris">Ce qui agit à la fois sur X et sur Y : une variable omise.</p>
       {:else if e === 2}
-        <span class="c13l-eti c13l-r">Le biais</span>
-        <p class="c13l-grand c13l-r">Une variable omise</p>
-        <p class="c13l-gris">Un autre facteur agit à la fois sur le régime politique et sur l’économie : l’histoire de chaque pays.</p>
-      {:else if e === 3}
-        <span class="c13l-eti">Leur méthode</span>
-        <p class="c13l-grand">Comparer chaque pays avec lui-même</p>
-        <p class="c13l-gris">Pas les États-Unis avec la Colombie. La Colombie devient-elle plus démocratique quand elle s’enrichit ?</p>
-      {:else if e === 4}
         <span class="c13l-eti">Le résultat</span>
-        <p class="c13l-grand c13l-r">La relation disparaît</p>
+        <p class="c13l-grand c13l-r">Une fois ces facteurs contrôlés, le lien entre richesse et démocratie disparaît</p>
       {:else}
-        <span class="c13l-eti">Leur figure 2</span>
-        <p class="c13l-grand">De 1970 à 1995 : les pays qui s’enrichissent ne deviennent pas plus démocratiques</p>
-        <p class="c13l-gris">Chaque point : la variation de la richesse et de la démocratie d’un pays.</p>
+        <span class="c13l-eti">La variable omise</span>
+        <p class="c13l-grand">L’histoire de chaque pays</p>
+        <p class="c13l-gris">Richesse et démocratie ont évolué ensemble sur 500 ans.</p>
       {/if}
     {:else if partie === 'pape'}
       {#if e === 0}
@@ -434,6 +425,4 @@
   .c13l-gris { margin: 0; font-size: 0.9em; color: var(--dk-gris); line-height: 1.4; }
   .c13l-q { margin: 0; font-size: 1.8em; font-weight: 700; line-height: 1.2; color: var(--dk-accent); }
   .c13l-r { color: var(--dk-accent); }
-  .c13l-choix { display: flex; flex-wrap: wrap; gap: 0.4em; margin-top: 0.3em; }
-  .c13l-choix span { border: 2px solid var(--dk-encre); padding: 0.15em 0.5em; font-size: 0.8em; font-weight: 600; }
 </style>
