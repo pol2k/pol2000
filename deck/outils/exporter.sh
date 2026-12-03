@@ -7,6 +7,7 @@
 #   build/slides/**            → slides/**             one folder per deck, plus slides/index.html
 #   build/_app/                → _app/                 the shared bundle, replaced atomically
 #   build/img/                 → img/                  images used by site and decks
+#   build/pdf/                 → pdf/                  one PDF per deck (outils/pdf.sh)
 #
 # The build uses relative paths (svelte.config.js), so a deck still works
 # from any folder and from file:// on a laptop with no network.
@@ -23,6 +24,9 @@ rm -rf "$DEST/_app"; cp -r "$SRC/build/_app" "$DEST/_app"
 rm -rf "$DEST/img";  cp -r "$SRC/build/img" "$DEST/img"
 cp "$SRC/build/index.html" "$DEST/index.html"
 mkdir -p "$DEST/syllabus"; cp "$SRC/build/syllabus/index.html" "$DEST/syllabus/index.html"
+
+# Les PDF des diapositives (outils/pdf.sh → static/pdf → build/pdf).
+if [ -d "$SRC/build/pdf" ]; then rm -rf "$DEST/pdf"; cp -r "$SRC/build/pdf" "$DEST/pdf"; fi
 
 mkdir -p "$DEST/slides"
 cp "$SRC/build/slides/index.html" "$DEST/slides/index.html"

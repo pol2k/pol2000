@@ -58,6 +58,7 @@
           <div class="action">
             {#if s.deck}
               <a class="bouton" href="{base}/{s.deck}">Diapositives <span class="fl">→</span></a>
+              <a class="bouton" href="{base}/pdf/pol2000-seance-{s.n}.pdf">PDF</a>
             {:else}
               <span class="etiq gris">à venir</span>
             {/if}
@@ -108,7 +109,7 @@
   li.lecture h3 { color: var(--gris); }
   .resume { font-size: 0.86rem; color: var(--gris); max-width: var(--mesure); }
   .note { font-size: 0.8rem; font-weight: 600; }
-  .action { align-self: center; }
+  .action { align-self: center; display: flex; gap: 0.6rem; flex-wrap: wrap; }
   @media (max-width: 40rem) {
     .liste li { grid-template-columns: 2.6rem minmax(0, 1fr); }
     .num { font-size: 1.6rem; }

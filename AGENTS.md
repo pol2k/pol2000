@@ -172,6 +172,11 @@ npm run exporter                              # → repo root: index.html, sylla
 - To publish a new deck: add `deck: 'slides/seance-N/'` to the séance in
   `deck/src/lib/data/cours.js`. The landing page, the « Maintenant » panel
   and `slides/` pick it up.
+- **Each published deck also has a PDF** (one page per slide, at its last
+  click state), linked by the « PDF » button next to « Diapositives ». After
+  building, run `CHROMIUM=… ./outils/pdf.sh N` (writes
+  `static/pdf/pol2000-seance-N.pdf`), rebuild, then export. A deck without
+  its PDF leaves a dead button, and Cloudflare answers it with the landing page.
 - The landing page computes « Maintenant » from today's date at build time
   and again in the browser. Dates live in `cours.js`; status logic in
   `deck/src/lib/site/dates.js`.

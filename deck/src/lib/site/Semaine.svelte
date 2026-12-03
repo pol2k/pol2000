@@ -37,6 +37,7 @@
         <div class="actions">
           {#if seance.deck}
             <a class="bouton plein" href="{base}/{seance.deck}">Diapositives <span class="fl">→</span></a>
+            <a class="bouton" href="{base}/pdf/pol2000-seance-{seance.n}.pdf">PDF</a>
           {:else}
             <span class="bouton inactif">Diapositives · à venir</span>
           {/if}
