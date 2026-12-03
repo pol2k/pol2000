@@ -83,13 +83,14 @@
       etats: [
         { vue: 'site', passages: [] },
         { vue: 'page', passages: [{ phrase: 'SOME SOCIAL REQUISITES OF DEMOCRACY', ton: 'encre' }] },
-        { passages: [{ phrase: 'the more well-to-do a nation, the greater the chances that it will sustain democracy.' }] },
+        { passages: [{ phrase: 'the more well-to-do a nation, the greater the chances that it will sustain democracy.' }], calque: true },
         { passages: [{ phrase: 'averages (means) have been computed for the countries which have been classified as more or less democratic' }] },
         { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN' }] },
         { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN', ton: 'encre' }] },
         { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN', ton: 'encre' }] }
       ],
       q: 4, r: 5,
+      goa: { x: 'Richesse d’un pays', y: 'Démocratie' },
       une: { img: 's13-lipset-site.png', l: 1143, h: 310, cadre: { x: 91.8, y: 24.5, l: 6.8, h: 19.4 }, src: 'Cambridge Core, la page de l’article, consultée le 3 décembre 2026',
         eti: 'Sur le site de la revue', grand: 'Cité 3 814 fois', gris: 'Un des articles les plus cités de l’American Political Science Review.' }
     },
@@ -110,13 +111,14 @@
       etats: [
         { vue: 'site', passages: [] },
         { vue: 'page', passages: [{ phrase: 'The Strategic Logic of Suicide Terrorism', ton: 'encre' }] },
-        { passages: [{ phrase: 'suicide terrorism follows a strategic logic, one specifically designed to coerce modern liberal democracies to make significant territorial concessions.' }] },
+        { passages: [{ phrase: 'suicide terrorism follows a strategic logic, one specifically designed to coerce modern liberal democracies to make significant territorial concessions.' }], calque: true },
         { passages: [{ phrase: 'this study collects the universe of suicide terrorist attacks worldwide from 1980 to 2001, 188 in all.' }] },
         { passages: [{ phrase: 'every suicide terrorist campaign since 1980 has been targeted against a state that had a democratic form of government.' }] },
         { passages: [{ phrase: 'every suicide terrorist campaign since 1980 has been targeted against a state that had a democratic form of government.', ton: 'encre' }] },
         { passages: [{ phrase: 'every suicide terrorist campaign since 1980 has been targeted against a state that had a democratic form of government.', ton: 'encre' }] }
       ],
       q: 4, r: 5,
+      goa: { x: 'Occupation par une démocratie', y: 'Campagne d’attentats-suicides' },
       une: { img: 's13-pape-site.png', l: 1381, h: 270, cadre: { x: 75.8, y: 27, l: 6, h: 25 }, src: 'Cambridge Core, la page de l’article, consultée le 3 décembre 2026',
         eti: 'Sur le site de la revue', grand: 'Cité 636 fois', gris: '' }
     },
