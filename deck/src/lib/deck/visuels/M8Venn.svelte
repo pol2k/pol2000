@@ -14,7 +14,7 @@
    *      (hachuré). Ce qui reste en rouge plein, c'est la part propre de la
    *      scolarité qui touche l'intérêt : le coefficient « à âge égal ».
    *
-   * Pourquoi pas « ce que la pente simple attribuait à tort » : dans la CES,
+   * Pourquoi pas « ce que la pente simple attribuait à tort » : dans le CES,
    * la pente monte quand on tient l'âge constant (TRANCHES : 0,17 seule,
    * 0,19 à âge égal; la diapositive précédente le montre). Un diagramme de
    * Venn ne sait pas dessiner un effet masqué. Il montre donc quelle

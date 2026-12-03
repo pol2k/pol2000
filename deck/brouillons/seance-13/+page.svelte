@@ -18,7 +18,7 @@
    * omise en science politique, le sens du biais (C13Sens, p. 154-155); la
    * sélection, puis le biais de publication lu dans Arel-Bundock et al.
    * (2022), figure 1; la mesure, puis une échelle plutôt qu'une question; la
-   * simultanéité, puis les deux vagues de la CES (C13Vagues); « Quel
+   * simultanéité, puis les deux vagues du CES (C13Vagues); « Quel
    * biais ? » (C13Quiz). Pause. 2. Le travail final : une association, pas
    * une cause; quatre biais, quatre questions pour les limites; l'atelier.
    * 3. Si le temps le permet : les expériences (le problème fondamental,
@@ -51,8 +51,8 @@
   import C13Article from '$lib/deck/visuels/C13Article.svelte';
   import { DEVOIRS, EVALUATIONS } from '$lib/data/cours.js';
 
-  // Le GOA de l'atelier (Medeiros 2021 refait avec la CES 2025) : X, Y,
-  // quatre contrôles, et l'identification partisane, dans la CES mais pas
+  // Le GOA de l'atelier (Medeiros 2021 refait avec le CES 2025) : X, Y,
+  // quatre contrôles, et l'identification partisane, dans le CES mais pas
   // dans le modèle. Arête 0 : X → Y.
   const GOA_ATELIER = {
     x: 'populiste', y: 'conservateur',
@@ -74,7 +74,7 @@
       ['pid', 'populiste'], ['pid', 'conservateur']
     ]
   };
-  const TOTAL = 56;
+  const TOTAL = 37;
   const dc = DEVOIRS.find((d) => d.seance === 13);
   const ex3 = EVALUATIONS.find((v) => v.id === 'examen3');
   const tf = EVALUATIONS.find((v) => v.id === 'final');
@@ -201,7 +201,7 @@
       <C13Eviter biais="simultaneite" />
     </Slide>
 
-    <Slide bandeau="Simultanéité · la CES" droite={D}>
+    <Slide bandeau="Simultanéité · le CES" droite={D}>
       <h2 class="e">Mesurer X avant Y</h2>
       <C13Vagues />
     </Slide>
@@ -219,7 +219,7 @@
     <Slide fond="encre" bandeau="Pause" droite={D}>
       <h1 class="e">Pause</h1>
       <hr class="filet" />
-      <p class="lead e">Ensuite : votre travail final, puis, si le temps le permet, les expériences.</p>
+      <p class="lead e">Ensuite : votre travail final, section par section.</p>
     </Slide>
 
     <!-- ================= 2. VOTRE TRAVAIL FINAL ================= -->
@@ -227,7 +227,7 @@
     <Slide fond="encre" bandeau="Travail final" droite={D}>
       <h1 class="e">2. Votre travail final</h1>
       <hr class="filet" />
-      <p class="lead e">Un article, section par section. On suit Medeiros (2021), puis on fait notre version avec la CES 2025.</p>
+      <p class="lead e">Un article, section par section. On suit Medeiros (2021), puis on fait notre version avec le CES 2025.</p>
     </Slide>
 
     <Slide bandeau="Travail final · le gabarit" droite={D}>
@@ -239,7 +239,7 @@
       <Goa graphe={GOA_ATELIER} taille={0.9} haut="50vh" temps={[
         { voir: ['populiste', 'conservateur'], aretes: [0], verdict: false, note: 'X et Y' },
         { verdict: false, note: 'Ce qui pourrait agir à la fois sur X et sur Y' },
-        { controles: ['age', 'femme', 'universitaire', 'quebec'], accent: ['pid'], verdict: false, note: 'Encadré : contrôlé. En rouge : dans la CES, pas dans notre modèle.' }
+        { controles: ['age', 'femme', 'universitaire', 'quebec'], accent: ['pid'], verdict: false, note: 'Encadré : contrôlé. En rouge : dans le CES, pas dans notre modèle.' }
       ]} />
     </Slide>
 
@@ -288,120 +288,10 @@
     <Slide bandeau="Travail final · des limites" droite={D}>
       <h2 class="e">8 · Limites : quatre biais, quatre questions</h2>
       <div class="serre"><M11Liste items={[
-        { t: 'Variable omise : quelle variable de mon GOA manque dans la CES ?', g: 'Dans quel sens fausse-t-elle mon coefficient ? Regardez les signes de ses deux flèches.' },
+        { t: 'Variable omise : quelle variable de mon GOA manque dans le CES ?', g: 'Dans quel sens fausse-t-elle mon coefficient ? Regardez les signes de ses deux flèches.' },
         { t: 'Sélection : qui manque dans mes données ?', g: 'Un sondage en ligne, des personnes qui acceptent de répondre, des valeurs manquantes.' },
         { t: 'Mesure : mes variables mesurent-elles bien mes concepts ?', g: 'Une seule question, ou une échelle ?' },
-        { t: 'Simultanéité : Y pourrait-il agir sur X ?', g: 'Si oui, la CES permet-elle de mesurer X avant Y ?' }
-      ]} /></div>
-    </Slide>
-
-    <!-- ================= 3. SI LE TEMPS LE PERMET : LES EXPÉRIENCES ================= -->
-
-    <Slide fond="encre" bandeau="Les expériences" droite={D}>
-      <h1 class="e">3. Si le temps le permet : les expériences</h1>
-      <hr class="filet" />
-      <p class="lead e">Le hasard contre les biais. Arel-Bundock (2021), chapitres 7 et 12.</p>
-    </Slide>
-
-    <Slide bandeau="Rappel · séance 11" droite={D}>
-      <h2 class="e">L’université rend-elle Marie plus intéressée par la politique&#8239;?</h2>
-      <M11Carrefour />
-    </Slide>
-
-    <Slide bandeau="Le problème fondamental" droite={D}>
-      <h2 class="e">Si on pouvait voir les deux mondes</h2>
-      <C13Mondes mode="dieu" />
-    </Slide>
-
-    <Slide bandeau="Le problème fondamental" droite={D}>
-      <h2 class="e">Dans la vraie vie</h2>
-      <C13Mondes mode="cache" />
-    </Slide>
-
-    <Slide bandeau="Le problème fondamental" droite={D}>
-      <h2 class="e">On n’observe jamais les deux mondes pour la même personne</h2>
-      <M11Liste items={[
-        { t: 'L’effet de la crise de 2009 sur l’Aube dorée, en Grèce', g: 'On ne verra jamais la Grèce sans la crise.' },
-        { t: 'L’effet du doctorat sur le revenu de Vincent Arel-Bundock', g: 'On ne verra jamais le Vincent qui a arrêté ses études plus tôt.' },
-        { t: 'L’effet d’une thérapie cognitivo-comportementale sur une personne', g: 'On ne verra jamais la même personne, au même moment, sans la thérapie.' }
-      ]} />
-      <p class="source e">Exemples d’Arel-Bundock (2021), p. 139-140.</p>
-    </Slide>
-
-    <Slide bandeau="Comparer deux groupes" droite={D}>
-      <h2 class="e">Comparer deux groupes, quand chacun choisit</h2>
-      <C13Mondes mode="choix" />
-    </Slide>
-
-    <Slide bandeau="Le hasard" droite={D}>
-      <h2 class="e">À pile ou face</h2>
-      <C13Mondes mode="piece" />
-    </Slide>
-
-    <Slide bandeau="Le hasard" droite={D}>
-      <h2 class="e">Et si la pièce était tombée autrement&#8239;?</h2>
-      <C13Mondes mode="relance" />
-    </Slide>
-
-    <Slide bandeau="Le problème fondamental" droite={D}>
-      <h2 class="e">Ce que contient l’écart entre deux groupes</h2>
-      <C13Ecart />
-    </Slide>
-
-    <Slide bandeau="Contrôler ou tirer au sort" droite={D}>
-      <h2 class="e">Une régression rend égal ce qu’on a mesuré. Le hasard rend tout égal.</h2>
-      <C13Controle />
-    </Slide>
-
-    <Slide fond="encre" bandeau="Une vraie expérience" droite={D}>
-      <h1 class="e">Une vraie expérience</h1>
-      <hr class="filet" />
-      <p class="lead e">Gerber, Green et Larimer (2008), American Political Science Review.</p>
-    </Slide>
-
-    <Slide bandeau="Une vraie expérience · l’article" droite={D}>
-      <C13Article partie="ggl-a" />
-    </Slide>
-
-    <Slide bandeau="Une vraie expérience · la lettre" droite={D}>
-      <C13Article partie="lettre" />
-    </Slide>
-
-    <Slide bandeau="Une vraie expérience · les résultats" droite={D}>
-      <h2 class="e">La pression sociale fait-elle voter&#8239;?</h2>
-      <C13Ggl />
-    </Slide>
-
-    <Slide bandeau="Une vraie expérience · le tableau 3" droite={D}>
-      <C13Article partie="ggl-b" />
-    </Slide>
-
-    <Slide bandeau="Une vraie expérience" droite={D}>
-      <h2 class="e">Pourquoi ne pas tout décider à pile ou face&#8239;?</h2>
-      <M11Liste items={[
-        { t: 'On ne peut pas donner un sexe, un âge ou un pays de naissance à pile ou face', g: 'On peut comparer des hommes et des femmes. On ne peut pas décider au hasard qui sera une femme.' },
-        { t: 'Certaines choses ne doivent pas être imposées au hasard', g: 'Une guerre, une crise économique, un décrochage scolaire.' },
-        { t: 'Le passé ne se refait pas', g: 'On ne relancera pas l’élection de 2025.' },
-        { t: 'Une expérience n’est pas toujours la vraie vie', g: 'Ce qui marche au Michigan en 2006 marche-t-il au Québec aujourd’hui ?' }
-      ]} />
-    </Slide>
-
-    <Slide fond="encre" bandeau="La puissance" droite={D}>
-      <h1 class="e">La puissance statistique</h1>
-      <hr class="filet" />
-      <p class="lead e">Arel-Bundock, Briggs, Doucouliagos, Mendoza Aviña et Stanley, «&#8239;Quantitative Political Science Research is Greatly Underpowered&#8239;».</p>
-    </Slide>
-
-    <Slide bandeau="La puissance · l’article" droite={D}>
-      <C13Article partie="ab" />
-    </Slide>
-
-    <Slide bandeau="La puissance" droite={D}>
-      <h2 class="e">Ce que ça veut dire</h2>
-      <div class="serre"><M11Liste items={[
-        { t: 'Une étude seule peut rater un effet qui existe', g: 'Beaucoup d’effets réels sont petits, et les données coûtent cher. Chaque équipe fait avec ce qu’elle a.' },
-        { t: 'Mises ensemble, les études s’approchent du vrai effet', g: 'C’est ce que fait une méta-analyse. C’est aussi comme ça que cet article a pu mesurer la puissance.' },
-        { t: 'Et votre travail final ?', g: 'Des milliers de répondants de la CES : votre puissance est bonne. Votre limite est ailleurs : la causalité.' }
+        { t: 'Simultanéité : Y pourrait-il agir sur X ?', g: 'Si oui, le CES permet-il de mesurer X avant Y ?' }
       ]} /></div>
     </Slide>
 

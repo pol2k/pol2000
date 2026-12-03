@@ -2,7 +2,7 @@
   /**
    * « 19 fois sur 20 », pour la pente : le miroir de DixNeufSurVingt (la
    * marge d'erreur, séance 5), même dessin, pour que la salle le
-   * reconnaisse. Les 20 180 répondant.e.s de la CES 2025 sont la population
+   * reconnaisse. Les 20 180 répondant.e.s du CES 2025 sont la population
    * d'exercice : on y connaît la vraie pente (POP.b1, +0,17), R non. On y
    * tire 20 sondages de 1 000 personnes au hasard (VINGT.sondages, dans
    * src/lib/data/seance7.js); le premier est NOTRE sondage. Pour les 19

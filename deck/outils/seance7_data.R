@@ -20,7 +20,7 @@
 #       intérêt) à 10 (beaucoup d'intérêt), divisé par 10.
 # « Ne sais pas / Préfère ne pas répondre » (code 12, ou -99) devient NA.
 #
-# Le dispositif est celui de la séance 5 : les 20 180 répondant.e.s de la CES
+# Le dispositif est celui de la séance 5 : les 20 180 répondant.e.s du CES
 # 2025 sont la population d'exercice. On y connaît la vraie droite. Chaque
 # sondage tire 1 000 personnes parmi les 20 180 (comme le « budget de 1 000 »),
 # puis la régression se fait sur celles et ceux qui ont répondu aux deux
@@ -266,7 +266,7 @@ TIERS <- list(
 
 # ---- 9. Un modèle à plusieurs variables, pour le tableau et le graphique des
 # coefficients. Même sondage (ces1000). Tout de 0 à 1 (l'âge : 0 = 18 ans,
-# 1 = l'âge le plus élevé de la CES).
+# 1 = l'âge le plus élevé du CES).
 m2 <- lm(interet ~ scolarite + age + femme + revenu + quebec, data = ces1000)
 MULTIPLE <- list(
   code = "lm(interet ~ scolarite + age + femme + revenu + quebec, data = ces1000)",

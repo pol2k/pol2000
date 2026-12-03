@@ -11,7 +11,7 @@
    * la droite (secondaire non terminé et maîtrise ou doctorat), pas une
    * personne qui retourne aux études : la régression compare des gens.
    *
-   * Sous l'équation, toujours visible : « toute la CES (20 180) : 0,17 ·
+   * Sous l'équation, toujours visible : « toute le CES (20 180) : 0,17 ·
    * notre sondage (1 000, R en garde 981) : 0,20 » (POP.b1, NOTRE.coefs),
    * pour qu'on sache d'où vient 0,20.
    *
@@ -91,7 +91,7 @@
 
 <div class="visuel lire-pente" bind:this={hote} data-temps={e}>
   <EquationDroite b0={R0} b1={R1} {actif} />
-  <p class="deux-pentes">toute la CES ({mille(POP.n)})&#8239;: {P_POP} · <b>notre sondage ({mille(NOTRE.n)}, R en garde {mille(NOTRE.n_modele)})&#8239;: {P_NOTRE}</b></p>
+  <p class="deux-pentes">toute le CES ({mille(POP.n)})&#8239;: {P_POP} · <b>notre sondage ({mille(NOTRE.n)}, R en garde {mille(NOTRE.n_modele)})&#8239;: {P_NOTRE}</b></p>
 
   <div class="corps">
     <svg viewBox="0 0 640 432" role="img" aria-label="La droite de R&#8239;: intérêt égale {B0} plus {MONTE} fois scolarité. De {NIV0.toLowerCase()} à la maîtrise ou au doctorat, de 0 à 1, la droite monte de {MONTE}, soit {SUR_DIX} points sur 10. Un niveau de 0,25 vaut environ {B_NIVEAU}. À 0, {NIV0.toLowerCase()}, la droite prédit {B0}.">

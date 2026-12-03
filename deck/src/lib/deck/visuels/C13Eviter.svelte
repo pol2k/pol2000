@@ -22,11 +22,11 @@
     ],
     mesure: [
       ['Plusieurs questions plutôt qu’une', 'Une échelle, comme à la séance 9. C’est ce qu’ont fait Ansolabehere, Rodden et Snyder.'],
-      ['Des questions déjà éprouvées', 'Reprendre les questions d’études reconnues, comme la CES, plutôt qu’en inventer une.'],
+      ['Des questions déjà éprouvées', 'Reprendre les questions d’études reconnues, comme le CES, plutôt qu’en inventer une.'],
       ['Savoir ce que fait l’erreur', 'Une erreur dans X tire le coefficient vers zéro. Une erreur dans Y le rend seulement moins précis.']
     ],
     simultaneite: [
-      ['Mesurer X avant Y', 'X doit s’être produit, et avoir été mesuré, avant Y. Dans la CES : X à la vague 1, pendant la campagne. Y à la vague 2, après l’élection.'],
+      ['Mesurer X avant Y', 'X doit s’être produit, et avoir été mesuré, avant Y. Dans le CES : X à la vague 1, pendant la campagne. Y à la vague 2, après l’élection.'],
       ['Tirer X au sort', 'Le chercheur décide X à pile ou face. Gerber, Karlan et Bergan (2009) donnent des abonnements au Washington Post ou au Washington Times à des ménages tirés au hasard : lire le journal ne dépend plus de l’intérêt.'],
       ['Le dire', 'Si Y peut agir sur X, l’écrire dans les limites de votre travail. Pour la dette d’un pays, aucun tirage n’est possible.']
     ]

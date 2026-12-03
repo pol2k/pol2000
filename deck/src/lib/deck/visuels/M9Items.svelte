@@ -1,5 +1,5 @@
 <script module>
-  /** Les quatorze questions de la CES 2025 qu'on croit de gauche ou de droite.
+  /** Les quatorze questions du CES 2025 qu'on croit de gauche ou de droite.
    *  « court » va sur la diapo; « t » est le libellé français du questionnaire,
    *  mot pour mot, pour l'annexe. 0 = gauche, 1 = droite. « gauche » : être
    *  d'accord, c'est être à gauche, on retourne avec 1 − x. Les trois « paris »
@@ -31,7 +31,7 @@
 <script>
   /**
    * Les quatorze questions, en trois groupes de pastilles. Une pastille : quelques
-   * mots, le nom de la variable dans la CES, et « ⇄ » si être d'accord, c'est être à gauche.
+   * mots, le nom de la variable dans le CES, et « ⇄ » si être d'accord, c'est être à gauche.
    * « exact » : le libellé mot pour mot (annexe), pour les groupes demandés.
    */
   let { exact = null } = $props();

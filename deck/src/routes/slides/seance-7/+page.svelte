@@ -16,7 +16,7 @@
    *
    * L'exemple fil rouge (choisi par le prof le 14 octobre) : un classique,
    * la scolarité (cinq niveaux) et l'intérêt pour la politique (le curseur de
-   * 0 à 10), dans la CES 2025, tout recodé de 0 à 1. Les 20 180 répondant.e.s
+   * 0 à 10), dans le CES 2025, tout recodé de 0 à 1. Les 20 180 répondant.e.s
    * servent de population d'exercice,
    * comme à la séance 5 :
    * on connaît la vraie droite, et « notre sondage » tire 1 000 personnes
@@ -326,7 +326,7 @@
     </Slide>
 
     <Slide bandeau="La variable confondante" droite={D}>
-      <h2 class="e">Et dans la CES ?</h2>
+      <h2 class="e">Et dans le CES ?</h2>
       <GrapheEpsilon x="scolarité" y="intérêt" xEq={VARS.x.nom} yEq={VARS.y.nom} z="l’âge" autres={['le revenu', 'le genre', 'la région']} alerte={['l’âge', 'touche aussi x']} etiqY="plus d’intérêt" etiqX="moins de scolarité" b1={TIERS.b1_seul} pied="le graphe est une hypothèse · séance 11" />
     </Slide>
 

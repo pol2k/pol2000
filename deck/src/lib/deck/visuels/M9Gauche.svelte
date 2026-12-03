@@ -1,6 +1,6 @@
 <script>
   /**
-   * Se placer soi-même de 0 à 10 : la question de la CES 2025. Mais un 3
+   * Se placer soi-même de 0 à 10 : la question du CES 2025. Mais un 3
    * veut-il dire la même chose pour tout le monde ? Une ligne par parti; sur
    * chaque ligne, deux points : où le placent les gens qui se disent à gauche
    * (plein) et ceux qui se disent à droite (vide). Vrais chiffres (GAUCHE,

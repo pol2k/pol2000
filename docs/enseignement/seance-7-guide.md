@@ -16,7 +16,7 @@ Sa figure p. 84 est exactement l'exemple de la crème glacée, avec le nœud
 ## 0. Le dispositif et l'exemple fil rouge
 
 - **La question** : « Plus on est scolarisé, plus on s'intéresse à la
-  politique ? » Un classique, dans la CES 2025, tout recodé de 0 à 1.
+  politique ? » Un classique, dans le CES 2025, tout recodé de 0 à 1.
 - **X** = `scolarite` (`cps25_education`, codebook p. 41, « Quel est votre
   plus haut niveau de scolarité complété ? »), regroupée en cinq niveaux :
   secondaire non terminé 0 (codes 1 à 4) · secondaire 0,25 (5) · collégial
@@ -27,7 +27,7 @@ Sa figure p. 84 est exactement l'exemple de la crème glacée, avec le nœud
   « collège ».
 - **Y** = `interet` (`cps25_interest_gen_1`, p. 45) : le curseur de 0
   (aucun intérêt) à 10 (beaucoup d'intérêt), divisé par 10. -99 devient NA
-  (404 personnes dans la CES).
+  (404 personnes dans le CES).
 - **La population d'exercice** : les 20 180, comme à la séance 5. 19 736
   ont répondu aux deux questions. **Constante 0,56, pente +0,17**, t = 24,
   R² 0,03, r 0,17. Moyennes par niveau : **0,56 · 0,61 · 0,65 · 0,69 ·
@@ -95,7 +95,7 @@ corrigent. On dit où en est la correction.
 
 ## 4. Le hasard et le biais
 
-- **La vraie droite** (+0,17) n'est connue ici que parce que la CES joue la
+- **La vraie droite** (+0,17) n'est connue ici que parce que le CES joue la
   population. Notre sondage : +0,20, à environ une erreur type.
 - **1 000 sondages au hasard** : une cloche centrée sur +0,171 (vraie pente
   +0,172). **1 000 sondages de gens déjà intéressés (6 sur 10 ou plus)** :
@@ -118,7 +118,7 @@ corrigent. On dit où en est la correction.
 - **ε est théorique** : les résidus de R ne sont jamais corrélés avec x,
   par construction (Arel-Bundock, note 5 p. 84). Seul le raisonnement (le
   graphe) dit ce qui s'y cache. C'est la séance 11.
-- **Dans la CES : l'âge masque une partie du lien.** Les 65 ans et plus
+- **Dans le CES : l'âge masque une partie du lien.** Les 65 ans et plus
   ont un peu moins de scolarité (0,59 contre 0,63 chez les 35 ans et
   moins), mais beaucoup plus d'intérêt (0,76 contre 0,60). Laissé dans ε,
   l'âge pousse la scolarité vers le bas et l'intérêt vers le haut : il tire

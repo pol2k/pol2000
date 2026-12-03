@@ -11,11 +11,11 @@
    *   1  Un tampon rouge sur le chemin : « pas un échantillon aléatoire
    *      simple »; la quatrième boîte arrive, la pondération.
    *   2  L'âge moyen, en grands chiffres : Statistique Canada (adultes de
-   *      18 ans et plus, 1er juillet 2025) contre la CES brute, et l'écart.
-   *   3  La CES pondérée, et son écart, plus petit.
+   *      18 ans et plus, 1er juillet 2025) contre le CES brut, et l'écart.
+   *   3  Le CES pondéré, et son écart, plus petit.
    *
    * Mêmes noms et mêmes couleurs que la diapositive suivante (EecCanada) :
-   * gris pour Statistique Canada, rouge pour la CES brute, noir pour la CES
+   * gris pour Statistique Canada, rouge pour le CES brut, noir pour le CES
    * pondérée. Ce sont des estimations de population (tableau
    * 17-10-0005-01), pas le recensement.
    *
@@ -55,13 +55,13 @@
   const COL = [170, 500, 830];
   const MOY = [
     { nom: 'Statistique Canada', m: R.moyenneStatcan, trait: 'lg-bat', ecart: '' },
-    { nom: 'CES brute', m: R.moyenneCes, trait: 'lg-brut', ecart: ecart(R.moyenneCes) },
-    { nom: 'CES pondérée', m: R.moyenneCesPondere, trait: 'lg-pond', ecart: ecart(R.moyenneCesPondere) }
+    { nom: 'CES brut', m: R.moyenneCes, trait: 'lg-brut', ecart: ecart(R.moyenneCes) },
+    { nom: 'CES pondéré', m: R.moyenneCesPondere, trait: 'lg-pond', ecart: ecart(R.moyenneCesPondere) }
   ];
 </script>
 
 <div class="visuel leger2025" bind:this={hote}>
-  <svg viewBox="0 0 1000 500" role="img" aria-label="Étude électorale canadienne 2025 : un panel en ligne de Léger, des quotas de région, de genre et d’âge, un échantillon de {n} répondant.e.s. Ce n’est pas un échantillon aléatoire simple : des poids corrigent les écarts. L’âge moyen des adultes : {f(R.moyenneStatcan, 1)} ans selon Statistique Canada, {f(R.moyenneCes, 1)} ans dans la CES brute, {f(R.moyenneCesPondere, 1)} ans dans la CES pondérée.">
+  <svg viewBox="0 0 1000 500" role="img" aria-label="Étude électorale canadienne 2025 : un panel en ligne de Léger, des quotas de région, de genre et d’âge, un échantillon de {n} répondant.e.s. Ce n’est pas un échantillon aléatoire simple : des poids corrigent les écarts. L’âge moyen des adultes : {f(R.moyenneStatcan, 1)} ans selon Statistique Canada, {f(R.moyenneCes, 1)} ans dans le CES brut, {f(R.moyenneCesPondere, 1)} ans dans le CES pondéré.">
     <!-- Les trois premières boîtes et leurs flèches. -->
     {#each [0, 1, 2] as k}
       <rect x={bx(k)} y={BY} width={W} height={BH} class="lg-boite" />

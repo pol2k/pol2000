@@ -23,7 +23,7 @@ d <- if (nzchar(rds) && file.exists(rds)) readRDS(rds) else
 IMG <- normalizePath(file.path(ici, "..", "static", "img"))
 r <- function(x, k = 2) round(x, k)
 
-# ---- Les quatorze questions (clé : variable de la CES). 0 = gauche, 1 = droite.
+# ---- Les quatorze questions (clé : variable du CES). 0 = gauche, 1 = droite.
 V <- c(niveau_vie = "pes25_stdofliving", inegalites = "pes25_govt_act_ineq", prive = "pes25_privjobs",
        merite = "pes25_blame", prog_sociaux = "pes25_deserve2", egalite = "pes25_equalrights",
        femmes = "pes25_womenhome", integration = "pes25_fitin", immig_emplois = "pes25_immigjobs",
@@ -74,7 +74,7 @@ ATELIER$charger <- console(
   "df_raw <- readRDS(\"ces2025.rds\")",
   "df_clean <- data.frame(id = 1:nrow(df_raw))"
 )
-# Une question, telle que la CES la code : 1 = fortement en désaccord … 5 =
+# Une question, telle que le CES la code : 1 = fortement en désaccord … 5 =
 # fortement d'accord, 6 = ne sait pas, NA = pas au sondage postélectoral.
 ATELIER$item <- console(
   "table(as_factor(df_raw$pes25_equalrights), useNA = \"ifany\")"
@@ -199,7 +199,7 @@ writeLines(c(
   "   et sondage postélectoral (quatorze questions, voir ITEMS), sans pondération. GAUCHE : pondéré",
   "   (cps25_weight_general_all). Ne pas modifier à la main. */",
   "",
-  "/* Les quatorze questions (clé, variable, libellé anglais de la CES). */",
+  "/* Les quatorze questions (clé, variable, libellé anglais du CES). */",
   paste0("export const ITEMS = ", J(ITEMS), ";"),
   "/* Corrélations entre les quatorze (ligne i, colonne j), dans l'ordre de ITEMS. */",
   paste0("export const CORR = ", J(CORR), ";"),

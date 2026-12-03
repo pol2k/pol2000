@@ -30,7 +30,7 @@
    *
    * Données. Avant la pause : notre sondage de la séance 7 (1 000 parmi les
    * 20 180, graine 62), pour retrouver les mêmes chiffres. Blais et
-   * Gélineau en 2025 : toute la CES. Rien n'est inventé pour une sortie de R ni pour une
+   * Gélineau en 2025 : toute le CES. Rien n'est inventé pour une sortie de R ni pour une
    * figure : tout vient de src/lib/data/seance8.js et static/img/s8-*.png,
    * générés par outils/seance8_data.R.
    */
@@ -84,7 +84,7 @@
   const nb = (v) => v.toLocaleString('fr-CA').replace(/\s/g, ' ');
   const N = COEFS.n;
 
-  const c_charger = avec('charger', ['', 'haven : pour lire les codes de la CES', 'ces2025.rds, sauvegardé à la séance 2', `vous devriez voir ${nb(COEFS.n_ces)}`, 'df_raw ne change jamais']);
+  const c_charger = avec('charger', ['', 'haven : pour lire les codes du CES', 'ces2025.rds, sauvegardé à la séance 2', `vous devriez voir ${nb(COEFS.n_ces)}`, 'df_raw ne change jamais']);
   const c_question = avec('question', ['pes25 : le sondage après l’élection, aux mêmes personnes']);
   const c_apres = avec('apres', ['la recette de la séance 4', 'NA : pas de réponse après l’élection, ou « ne sait pas »']);
   const c_vote = avec('vote', ['les libéraux ont formé le gouvernement']);

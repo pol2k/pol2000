@@ -1,6 +1,6 @@
 <script>
   /**
-   * Contre la simultanéité, dans votre travail : la CES 2025 interroge les
+   * Contre la simultanéité, dans votre travail : le CES 2025 interroge les
    * mêmes personnes deux fois. Vague 1 (cps25_) pendant la campagne, du
    * 24 mars au 27 avril 2025 (20 180 personnes); élection le 28 avril;
    * vague 2 (pes25_) du 29 avril au 13 mai (14 075 des mêmes personnes).
@@ -12,7 +12,7 @@
   import { brancherTemps } from '../temps.js';
 
   const LEG = [
-    'La CES 2025 interroge les mêmes personnes deux fois : pendant la campagne, puis après l’élection.',
+    'Le CES 2025 interroge les mêmes personnes deux fois : pendant la campagne, puis après l’élection.',
     'Prenez X dans la première vague et Y dans la deuxième. Y, mesuré après, n’a pas pu causer X, mesuré avant.',
     'Ce n’est pas parfait : l’intérêt qu’on avait avant la campagne a pu agir sur X. Mais c’est mieux que de tout mesurer le même jour.'
   ];

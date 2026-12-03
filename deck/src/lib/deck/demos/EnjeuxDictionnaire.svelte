@@ -4,7 +4,7 @@
   import { brancherTemps } from '../temps.js';
 
   /**
-   * L'ancienne façon, sur la question ouverte de la CES 2025 : un dictionnaire
+   * L'ancienne façon, sur la question ouverte du CES 2025 : un dictionnaire
    * de mots-clés, écrit à la main, en anglais et en français. Même mise en
    * scène que EnjeuxClassifieur (même tableau, mêmes trois stations, même
    * ligne de R dessous, mêmes trois réponses) : seul le milieu change.

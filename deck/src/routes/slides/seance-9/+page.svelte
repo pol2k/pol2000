@@ -11,7 +11,7 @@
    * faites dans un article. Ce qu'elle a sauté, c'est le pas que le travail
    * final exige : du concept dans l'hypothèse à la colonne dans df_clean.
    * 1. Mesurer un concept qu'on ne voit pas : l'âge et l'idéologie, se placer
-   * de 0 à 10 (vrais chiffres de la CES), construire une échelle, des échelles
+   * de 0 à 10 (vrais chiffres du CES), construire une échelle, des échelles
    * de tous les jours, fiabilité (statistique) et validité (théorique),
    * l'examen d'histoire, les trois chiffres. Puis pour vrai : une échelle
    * gauche-droite (CES 2025) avec sondr::topdown_fa(). Quatorze questions qu'on
@@ -158,7 +158,7 @@ OPENROUTER_API_KEY=votre_cle_ici
 
   // Les consoles viennent de R telles quelles; seules les notes sont d'ici.
   const avec = (cle, notes = []) => ATELIER[cle].map((l, i) => ({ ...l, note: notes[i] || '' }));
-  const c_charger = avec('charger', ['', 'haven : pour lire les codes de la CES', 'ces2025.rds, sauvegardé à la séance 2', 'df_raw ne change jamais']);
+  const c_charger = avec('charger', ['', 'haven : pour lire les codes du CES', 'ces2025.rds, sauvegardé à la séance 2', 'df_raw ne change jamais']);
   const c_item = avec('item', ['pes25 : après l’élection. 1 = fortement en désaccord … 5 = fortement d’accord, 6 = ne sait pas. NA : pas au sondage postélectoral']);
   const c_economie = avec('economie', ['une fonction : 1 à 5 devient 0 à 1, le reste NA', 'voir à un niveau de vie décent (0), laisser faire (1)', 'd’accord = gauche : on retourne, 1 − x', 'd’accord = droite', '', '']);
   const c_societe = avec('societe', ['d’accord = droite', '', '', '', '', 'd’accord = gauche : 1 − x']);
@@ -249,7 +249,7 @@ OPENROUTER_API_KEY=votre_cle_ici
     <Slide bandeau="Mesurer un concept · une échelle" droite={D}>
       <h2 class="e">Alors, on construit une échelle</h2>
       <M9Arbre arbre={MERKLEY} reponses={false} />
-      <p class="credits e">Merkley, E. (2022). Polarization Eh? Ideological Divergence and Partisan Sorting in the Canadian Mass Public. <em>Public Opinion Quarterly</em>, 86(4). Huit questions de la CES, deux dimensions, un seul score d’idéologie.</p>
+      <p class="credits e">Merkley, E. (2022). Polarization Eh? Ideological Divergence and Partisan Sorting in the Canadian Mass Public. <em>Public Opinion Quarterly</em>, 86(4). Huit questions du CES, deux dimensions, un seul score d’idéologie.</p>
     </Slide>
 
     <Slide bandeau="Mesurer un concept · des échelles partout" droite={D}>
@@ -767,7 +767,7 @@ chat_ollama(model = "gemma3")     # sur VOTRE machine`}
     <Slide fond="encre" bandeau="Annexe" droite={D}>
       <h1 class="e">Annexe : tout le code</h1>
       <hr class="filet" />
-      <p class="lead e">Une échelle gauche-droite avec la CES 2025, étape par étape. À refaire chez vous.</p>
+      <p class="lead e">Une échelle gauche-droite avec le CES 2025, étape par étape. À refaire chez vous.</p>
     </Slide>
 
     <Slide bandeau="Annexe · le plan" droite={D}>
@@ -784,7 +784,7 @@ chat_ollama(model = "gemma3")     # sur VOTRE machine`}
     </Slide>
 
     <Slide bandeau="Annexe · regarder" droite={D}>
-      <h2 class="e">Une question, telle que la CES la code</h2>
+      <h2 class="e">Une question, telle que le CES la code</h2>
       <Console lignes={c_item} />
     </Slide>
 

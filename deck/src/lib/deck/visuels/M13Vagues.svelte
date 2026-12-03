@@ -1,6 +1,6 @@
 <script>
   /**
-   * Une piste contre la simultanéité, dans la base du travail final : la CES
+   * Une piste contre la simultanéité, dans la base du travail final : le CES
    * 2025 interroge les mêmes personnes deux fois. Mesurer X pendant la
    * campagne et Y après l'élection : Y, mesuré plus tard, n'a pas pu agir
    * sur X tel qu'on l'a mesuré.
@@ -33,14 +33,14 @@
   const POST = { x1: jx(4, 29), x2: jx(5, 13) };
   const ELEC = jx(4, 28);
   const LEG = [
-    'La CES 2025 interroge les mêmes personnes deux fois : pendant la campagne, puis après l’élection.',
+    'Le CES 2025 interroge les mêmes personnes deux fois : pendant la campagne, puis après l’élection.',
     'X mesuré pendant la campagne, Y après l’élection : Y, mesuré plus tard, n’a pas pu agir sur X tel qu’on l’a mesuré.',
     'L’ordre dans le temps aide, sans tout régler : Y, avant la campagne, a pu agir sur X.'
   ];
 </script>
 
 <div class="visuel m13v" bind:this={hote}>
-  <svg viewBox="0 0 1400 520" role="img" aria-label="Ligne du temps de la CES 2025 : sondage de campagne du 24 mars au 27 avril 2025, 20 180 personnes; élection le 28 avril; sondage postélectoral du 29 avril au 13 mai, 14 075 des mêmes personnes.">
+  <svg viewBox="0 0 1400 520" role="img" aria-label="Ligne du temps du CES 2025 : sondage de campagne du 24 mars au 27 avril 2025, 20 180 personnes; élection le 28 avril; sondage postélectoral du 29 avril au 13 mai, 14 075 des mêmes personnes.">
     <defs>
       <marker id="m13v-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="pt-b" /></marker>
       <marker id="m13v-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="pt-g" /></marker>

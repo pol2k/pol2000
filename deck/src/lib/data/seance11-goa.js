@@ -232,8 +232,8 @@ export const GOA = {
   travailFinal: {
     x: 'X', y: 'Y',
     noeuds: [
-      { id: 'v1', label: 'Variable 1\n(dans la CES)', x: 500, y: 0 },
-      { id: 'v2', label: 'Variable 2\n(dans la CES)', x: 500, y: 190 },
+      { id: 'v1', label: 'Variable 1\n(dans le CES)', x: 500, y: 0 },
+      { id: 'v2', label: 'Variable 2\n(dans le CES)', x: 500, y: 190 },
       { id: 'X', label: 'Votre X', x: 0, y: 380 },
       { id: 'Y', label: 'Votre Y', x: 1000, y: 380 },
       { id: 'v3', label: 'Variable 3\n(absente)', x: 500, y: 600 }

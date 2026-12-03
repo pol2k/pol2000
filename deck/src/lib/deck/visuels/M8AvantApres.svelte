@@ -3,7 +3,7 @@
    * Avant, après : la satisfaction envers la démocratie des gagnants, des
    * perdants et des abstentionnistes, pendant la campagne puis après
    * l'élection. 1997 (Blais et Gélineau, tableau 1 : les gagnants et les
-   * perdants aux deux niveaux) à gauche, 2025 (la CES, nos calculs) à droite.
+   * perdants aux deux niveaux) à gauche, 2025 (le CES, nos calculs) à droite.
    *
    *   0  1997 : les trois lignes montent;
    *   1  2025 : les gagnants montent, les perdants et les abstentionnistes baissent;

@@ -1,14 +1,14 @@
 <script>
   /**
-   * La pondération. Suite de « La CES ressemble-t-elle au Canada ? ». Trois
+   * La pondération. Suite de « Le CES ressemble-t-il au Canada ? ». Trois
    * temps (deux clics). Le ratissage a été retiré le 1er octobre 2026, à la
    * demande de l'enseignant : on parle seulement de poids.
    *
    *   0  En haut, la règle en fraction : un poids = % dans la population ÷
-   *      % dans l'échantillon. Le gris est le Canada, le rouge la CES : la
+   *      % dans l'échantillon. Le gris est le Canada, le rouge le CES : la
    *      fraction sert aussi de légende. Dessous, deux groupes côte à côte.
    *      Pour chacun, un « plancher » gris donne la place que le groupe
-   *      occupe au Canada, et des personnages rouges (la CES) se tiennent
+   *      occupe au Canada, et des personnages rouges (le CES) se tiennent
    *      dessus. Les 18 à 22 ans ne remplissent pas leur plancher, les 58 à
    *      62 ans débordent du leur.
    *   1  Les 18 à 22 ans : 7,4 ÷ 5,2 = 1,4. Chaque personnage grossit de
@@ -19,8 +19,8 @@
    *
    * Les pourcentages et les rangées de personnages viennent de RECENSEMENT
    * (src/lib/data/seance5_normale.js : Statistique Canada, tableau
-   * 17-10-0005-01, et la CES 2025 brute). Les poids sont leur rapport,
-   * calculé ici. La longueur d'une rangée est proportionnelle au % de la CES,
+   * 17-10-0005-01, et le CES 2025 brute). Les poids sont leur rapport,
+   * calculé ici. La longueur d'une rangée est proportionnelle au % du CES,
    * celle d'un plancher au % du Canada : une rangée grossie du poids a donc
    * exactement la longueur du plancher. Le nombre de personnages est le %
    * arrondi (un personnage par point de %), c'est un dessin, pas un effectif.
@@ -60,7 +60,7 @@
 </script>
 
 <div class="visuel ponderation" bind:this={hote}>
-  <svg viewBox="0 0 1000 440" role="img" aria-label="Un poids = % dans la population ÷ % dans l’échantillon. Les {JEUNES.groupe} ans : {f(JEUNES.pop)} % du Canada, {f(JEUNES.ech)} % de la CES. Les personnages de la CES grossissent : chacun compte pour {f(JEUNES.poids)} personne. Les {AINES.groupe} ans : {f(AINES.pop)} % contre {f(AINES.ech)} %. Ils rapetissent : chacun compte pour {f(AINES.poids)} personne. Chaque répondant.e reçoit son poids.">
+  <svg viewBox="0 0 1000 440" role="img" aria-label="Un poids = % dans la population ÷ % dans l’échantillon. Les {JEUNES.groupe} ans : {f(JEUNES.pop)} % du Canada, {f(JEUNES.ech)} % du CES. Les personnages du CES grossissent : chacun compte pour {f(JEUNES.poids)} personne. Les {AINES.groupe} ans : {f(AINES.pop)} % contre {f(AINES.ech)} %. Ils rapetissent : chacun compte pour {f(AINES.poids)} personne. Chaque répondant.e reçoit son poids.">
     <!-- 0 : la règle, qui sert aussi de légende (gris = Canada, rouge = CES). -->
     <text x="290" y="54" class="po-titre">Un poids&#8239;=</text>
     <text x="570" y="38" class="po-frac po-gris">% dans la population</text>
@@ -85,7 +85,7 @@
         <rect x={c.x0} y={SOL + 3} width={c.plancher} height="10" class="po-plancher" />
         <line x1={c.x0 + c.plancher} y1="160" x2={c.x0 + c.plancher} y2={SOL + 13} class="po-fin" />
 
-        <!-- les répondant.e.s de la CES -->
+        <!-- les répondant.e.s du CES -->
         {#each Array.from({ length: c.n }, (_, i) => i) as i}
           <g class="po-perso" style:transform="translate({c.x0 + i * c.u * w}px, {SOL}px) scale({w})">
             <rect x={c.u * 0.2} y={-c.u * 0.8} width={c.u * 0.6} height={c.u * 0.8} />

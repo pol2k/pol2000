@@ -6,7 +6,7 @@
    * Niveaux.svelte (séance 1) : des boîtes éparses, des marches, une règle.
    * Trois temps :
    *
-   *   0  les trois niveaux, avec un exemple de la CES chacun;
+   *   0  les trois niveaux, avec un exemple du CES chacun;
    *   1  le verdict pour Y : nominale refusée, les deux autres acceptées;
    *   2  « oui ou non » est nominal aussi.
    *

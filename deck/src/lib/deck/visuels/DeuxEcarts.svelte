@@ -16,7 +16,7 @@
    *   2  La rangée du sondage : un.e répondant.e vote conservateur ou non,
    *      soit 100 ou 0 sur une échelle de 0 à 100. L'écart type de ce vote
    *      0 ou 1, en points, est racine(vrai × (1 − vrai)) × 100, avec
-   *      vrai = BUDGET.vrai (la part conservatrice de la CES 2025) : environ
+   *      vrai = BUDGET.vrai (la part conservatrice du CES 2025) : environ
    *      47 points. Pour une variable oui ou non, cet écart type mesure à
    *      quel point les gens sont partagés : 0 si tout le monde répond
    *      pareil, 50 au maximum, quand c'est moitié-moitié. D'où la légende
@@ -50,7 +50,7 @@
    *   la taille : POPULATION.ecartType (les adultes de NHANES) et
    *     CLASSES.ecartType (1 000 classes de 50), en pouces,
    *     src/lib/data/seance5_tailles.js, outils/seance5_tailles.R;
-   *   l'âge : POP.ecartType (les 20 180 répondant.e.s de la CES 2025) et
+   *   l'âge : POP.ecartType (les 20 180 répondant.e.s du CES 2025) et
    *     ecartTypeDesMoyennes de l'entrée à 50 de DISTRIBUTIONS (1 000
    *     échantillons de 50), src/lib/data/seance5.js, outils/seance5_data.R;
    *   le sondage : BUDGET.vrai (l'écart type d'un.e répondant.e se calcule

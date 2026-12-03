@@ -7,7 +7,7 @@
    * Deux usages, selon les props :
    *   - l'exemple d'Arel-Bundock (2021, p. 84) : crème glacée (x), noyades (y),
    *     et la chaleur cachée dans ε (par défaut);
-   *   - la CES : scolarité (x), intérêt pour la politique (y), et l'âge dans
+   *   - le CES : scolarité (x), intérêt pour la politique (y), et l'âge dans
    *     ε, qui pousse la scolarité vers le bas et l'intérêt vers le haut (les
    *     deux flèches portent une étiquette). Les chiffres viennent sur la
    *     diapo suivante (TiersPente).
@@ -196,7 +196,7 @@
   .ge-rouge-t { fill: var(--dk-accent); }
   .ge-trace { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.8s ease-out; }
   .ge-trace.ge-vu { stroke-dashoffset: 0; }
-  /* Pour la CES, la flèche reste une hypothèse : pointillée, une fois tracée. */
+  /* Pour le CES, la flèche reste une hypothèse : pointillée, une fois tracée. */
 
   .ge-etape { opacity: 0; transition: opacity 0.3s; }
   .ge-etape.ge-vu { opacity: 1; transition: opacity 0.5s; }

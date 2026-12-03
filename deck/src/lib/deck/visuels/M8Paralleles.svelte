@@ -4,7 +4,7 @@
    * séance 7 (1 000, graine 62), les 877 qui ont répondu à toutes les
    * questions du modèle de la séance 7 : les mêmes que la diapo suivante
    * (M8Pente) et que l'escalier, pour que la droite seule soit partout la
-   * même. La figure 5.4 d'Arel-Bundock (2021) refaite dans la CES :
+   * même. La figure 5.4 d'Arel-Bundock (2021) refaite dans le CES :
    * interet ~ scolarite, puis interet ~ scolarite + femme.
    *
    *   0  le nuage, gris, et une seule droite (la scolarité seule). Le genre

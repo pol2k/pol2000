@@ -6,7 +6,7 @@
    * points à l'écran : le nombre est celui que R calcule sur les 20 180.
    * (La séance 3 garde sa propre version, EcartType.svelte, avec un schéma.)
    *
-   *   0  Six vraies personnes (les six premières lignes de la CES) sur l'axe
+   *   0  Six vraies personnes (les six premières lignes du CES) sur l'axe
    *      de l'âge, et la moyenne des 20 180 en rouge.
    *   1  Une flèche va de la moyenne à chaque personne, avec sa distance en
    *      années : chaque personne est à une certaine distance de la moyenne.
@@ -56,7 +56,7 @@
   const XR = X(POP.moyenne + POP.ecartType);
   const XL = X(POP.moyenne - POP.ecartType);
 
-  // Les six premières personnes de la CES : leur âge et leur distance à la moyenne.
+  // Les six premières personnes du CES : leur âge et leur distance à la moyenne.
   const RAYON = 9;
   const GENS = POIDS_LIGNES.map((l, i) => {
     const xp = X(l.age);

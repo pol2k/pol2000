@@ -19,7 +19,7 @@
    *      que la droite prédit à scolarité 0, « secondaire non terminé » (la
    *      constante, NOTRE.coefs[0].b, 0,54), et à scolarité 1, « maîtrise,
    *      doctorat » (constante + pente, 0,74). Un écart de 0,20 sur une
-   *      échelle de 0 à 1, soit 2 points sur 10 sur le curseur de la CES,
+   *      échelle de 0 à 1, soit 2 points sur 10 sur le curseur du CES,
    *      p < 0,001. Puis la phrase : p dit
    *      « rare, si c'était le hasard », β1 dit « combien ».
    *
@@ -62,7 +62,7 @@
   const [CST, PENTE] = NOTRE.coefs;
   const A0 = CST.b, A10 = CST.b + PENTE.b;
   const ECART = A10 - A0;
-  // Le même écart sur le curseur de 0 à 10 de la CES.
+  // Le même écart sur le curseur de 0 à 10 du CES.
   const SUR_10 = Math.round(ECART * VARS.y.max);
   const pS = PENTE.p < 0.001 ? 'p < 0,001' : `p = ${fr(PENTE.p, 3)}`;
   // Un intérêt de 1 = 300.

@@ -9,7 +9,7 @@
 #   scolarite (cps25_education), 5 niveaux : 0, 0,25, 0,5, 0,75, 1
 #     (codes 1-4, 5, 6-7, 8-9, 10-11);
 #   interet (cps25_interest_gen_1), le curseur de 0 à 10 divisé par 10.
-# La population d'exercice : les 20 180 répondant.e.s de la CES 2025; R garde
+# La population d'exercice : les 20 180 répondant.e.s du CES 2025; R garde
 # celles et ceux qui ont répondu aux deux questions. Le nuage, les moyennes
 # et QUINZE viennent de seance7.js; ce script ajoute la corrélation, la
 # prédiction et les trois droites essayées sur QUINZE. Aucune valeur n'est

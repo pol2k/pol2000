@@ -8,7 +8,7 @@
 # Même dispositif et mêmes variables que outils/seance7_data.R, QU'IL FAUT
 # AVOIR ROULÉ AVANT : on relit son seance7.js (POP, MILLE, ERREUR_TYPE) pour
 # vérifier qu'on refait bien les mêmes tirages, et le script s'arrête sinon.
-# Les 20 180 répondant.e.s de la CES 2025 sont la population d'exercice;
+# Les 20 180 répondant.e.s du CES 2025 sont la population d'exercice;
 # interet (0 à 1) selon scolarite (0 à 1).
 #
 # Ce que ce script ajoute :
@@ -17,7 +17,7 @@
 #              (intention de vote, cps25_votechoice = 2, graine 2026) : les
 #              MÊMES tirages que MILLE, avec cette fois la constante et la pente
 #              de chacun, pour dessiner les droites. Vérifié contre MILLE.
-#   CONSERVATEURS  les conservateurs de la CES, niveau par niveau : leur
+#   CONSERVATEURS  les conservateurs du CES, niveau par niveau : leur
 #              intérêt moyen, leur ε moyen (distance à la VRAIE droite, celle
 #              des 20 180), la part de conservateurs à chaque niveau de
 #              scolarité, et leur droite. Vérifié contre MILLE$moyennes_facile

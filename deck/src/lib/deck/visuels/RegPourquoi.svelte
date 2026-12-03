@@ -17,7 +17,7 @@
    *      Du secondaire non terminé à la maîtrise ou au doctorat (x de 0 à 1,
    *      toute l'échelle), l'intérêt monte de 0,17 sur une échelle de 0 à 1.
    *
-   * Tout vient de la population d'exercice : les 20 180 de la CES 2025, dont
+   * Tout vient de la population d'exercice : les 20 180 du CES 2025, dont
    * 19 736 ont répondu aux deux questions (POP, outils/seance7_data.R). La
    * phrase « du … à la … » est écrite ici (la grammaire l'exige), sur les
    * deux bouts de VARS.x.niveaux.

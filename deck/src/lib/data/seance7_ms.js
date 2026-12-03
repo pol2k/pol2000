@@ -1,6 +1,6 @@
 /* Généré par outils/seance7_ms.R. Le code est exactement celui qui a produit
    les images static/img/s7-ms-*.png (modelsummary, output = "….png").
-   Données : notre sondage de la CES 2025 (1 000, graine 62). Ne pas modifier à la main. */
+   Données : notre sondage du CES 2025 (1 000, graine 62). Ne pas modifier à la main. */
 
 /* Une ligne : le tableau par défaut. lignes = les bandes de texte de l'image
    (haut, bas en fraction de la hauteur), pour les surligner. */

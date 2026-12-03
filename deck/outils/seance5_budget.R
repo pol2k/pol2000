@@ -1,5 +1,5 @@
 # « Notre budget : 1 000 personnes. » L'histoire qui porte la première moitié
-# de la séance 5 : les 20 180 répondant.e.s de la CES 2025 sont la population
+# de la séance 5 : les 20 180 répondant.e.s du CES 2025 sont la population
 # d'exercice, et on veut estimer la part du vote conservateur (parmi celles et
 # ceux qui déclarent un vote, comme dans un vrai sondage) avec 1 000 personnes.
 # La vraie réponse (BUDGET.vrai) est connue ici, pas du sondeur. Exporte

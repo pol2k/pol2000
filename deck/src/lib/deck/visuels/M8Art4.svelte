@@ -30,10 +30,10 @@
 
 {#if e === 0}
   <span class="m8n-eti">Les données, p. 428</span>
-  <p class="m8n-grand">La CES 1997</p>
+  <p class="m8n-grand">Le CES 1997</p>
   <p class="m8n-chiffre"><strong>3 949</strong><span>répondants pendant la campagne</span></p>
   <p class="m8n-chiffre"><strong>3 170</strong><span>réinterrogés après l’élection</span></p>
-  <p class="m8n-vous"><span class="m8n-eti">Vous</span>La CES 2025</p>
+  <p class="m8n-vous"><span class="m8n-eti">Vous</span>Le CES 2025</p>
 {:else if e === 1}
   <span class="m8n-eti">La consigne</span>
   <p class="m8n-consigne">Votre variable dépendante&#8239;: ratio, intervalle ou ordinale. Pas de Y nominal.</p>

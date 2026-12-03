@@ -10,10 +10,10 @@
    *
    *   0  La vraie vie : à gauche, la population (le Canada, des millions
    *      d'adultes), sa vraie valeur inconnue (un grand « ? »). Une flèche
-   *      vers un seul échantillon : la CES, N répondant.e.s.
-   *   1  Le truc : la population pâlit. La CES devient « population
+   *      vers un seul échantillon : le CES, N répondant.e.s.
+   *   1  Le truc : la population pâlit. Le CES devient « population
    *      d'exercice » (cadre rouge), et son âge moyen, la vraie valeur, connue.
-   *   2  Trois petits échantillons tirés au hasard dans la CES : trois
+   *   2  Trois petits échantillons tirés au hasard dans le CES : trois
    *      cases de 50 points (une grille, pas des âges), des flèches, « … ».
    *   3  Une phrase : on connaît la réponse, les échantillons la trouvent-ils ?
    *
@@ -80,7 +80,7 @@
     <text x={c(B2)} y="48" class="pe-titre pe-bascule" class:pe-vu={e < 1}>un seul échantillon</text>
     <text x={c(B2)} y="48" class="pe-titre pe-rouge pe-bascule" class:pe-vu={e >= 1}>population d’exercice</text>
     <rect x={B2.x} y={BY} width={B2.w} height={BH} class="pe-boite" class:pe-exercice={e >= 1} />
-    <text x={c(B2)} y={BY + 50} class="pe-nom">la CES</text>
+    <text x={c(B2)} y={BY + 50} class="pe-nom">le CES</text>
     <text x={c(B2)} y={BY + 92} class="pe-n">{n}</text>
     <text x={c(B2)} y={BY + 120} class="pe-t">répondant.e.s</text>
     <g class="pe-bascule" class:pe-vu={e >= 1}>

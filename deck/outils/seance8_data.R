@@ -14,9 +14,9 @@
 #    (MULTIPLE).
 #
 # 2. Blais et Gélineau en 2025 (après la pause) : Blais et Gélineau (2007,
-#    Political Studies 55:2) trouvent, dans la CES 1997, que les gagnants
+#    Political Studies 55:2) trouvent, dans le CES 1997, que les gagnants
 #    d'une élection deviennent plus satisfaits de la démocratie que les
-#    perdants, même à satisfaction égale avant l'élection. La CES 2025 pose
+#    perdants, même à satisfaction égale avant l'élection. Le CES 2025 pose
 #    la même question pendant la campagne et après l'élection, aux mêmes
 #    personnes : on le teste. Deux variables nettoyées en classe (apres,
 #    gagnant), puis le contrôle (avant), même recette que Y. Le code affiché est une chaîne, et c'est
@@ -29,7 +29,7 @@
 #    Deux façons de contribuer : VÉRIFIER (leur modèle, en 2025 : modele1,
 #    modele2), puis FAIRE MIEUX. Leur note 1 (p. 439) dit qu'ils n'ont pas
 #    contrôlé l'élection précédente : la satisfaction avant « capte » déjà
-#    son influence, et le souvenir du vote est douteux. La CES 2025 demande,
+#    son influence, et le souvenir du vote est douteux. Le CES 2025 demande,
 #    pendant la campagne, le vote de 2021 (cps25_vote_2021) : modele3 ajoute
 #    gagnant_2021 (les libéraux avaient aussi gagné en 2021). Si on a le
 #    temps : X mesuré AVANT le résultat, l'intention de vote de la campagne
@@ -388,7 +388,7 @@ writeLines(c(
   paste0("export const MULTI = ", J(MULTI), ";"),
   "/* Blais et Gélineau (2007), tableau 1 (p. 431) et une ligne du tableau 2 : recopiés de l'article. */",
   paste0("export const BG = ", J(BG), ";"),
-  "/* Blais et Gélineau en 2025 : toute la CES. Les consoles, à options(width = 100), dans l'ordre. */",
+  "/* Blais et Gélineau en 2025 : toute le CES. Les consoles, à options(width = 100), dans l'ordre. */",
   paste0("export const ATELIER = ", J(ATELIER), ";"),
   "/* Le tableau à deux colonnes (image) et le même tableau dans Word. */",
   paste0("export const TABLEAU = ", J(TABLEAU), ";"),

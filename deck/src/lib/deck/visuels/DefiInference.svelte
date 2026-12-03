@@ -16,7 +16,7 @@
    *   4  « Aujourd'hui : comment y répondre. »
    *
    * Données (src/lib/data/seance5.js, généré par outils/seance5_data.R) :
-   *   - POP.n : le nombre de répondant.e.s de la CES 2025.
+   *   - POP.n : le nombre de répondant.e.s du CES 2025.
    *   - INTERET_AGE (src/lib/data/seance5_normale.js, outils/seance5_normale.R) :
    *     l'intérêt moyen pour la politique, de 0 à 10, chez les 18 à 34 ans et
    *     chez les 55 ans et plus. Sans pondération. Exemple choisi le 1er

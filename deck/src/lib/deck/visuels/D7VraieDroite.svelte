@@ -1,7 +1,7 @@
 <script>
   /**
    * « La vraie droite », séance 7. Le dispositif de la séance 5 : les
-   * 20 180 répondant.e.s de la CES 2025 sont la population d'exercice. On
+   * 20 180 répondant.e.s du CES 2025 sont la population d'exercice. On
    * peut donc calculer la VRAIE droite, ce qu'on ne peut jamais faire dans
    * la vraie vie. Puis notre sondage de 1 000, et sa droite à lui.
    *
@@ -67,7 +67,7 @@
   const PTS = NOTRE.points;
 
   const ARIA =
-    `Les ${f(POP.n)} répondant.e.s de la CES 2025 : l’intérêt moyen pour la politique à chacun des cinq niveaux de scolarité, de 0 à 1. ` +
+    `Les ${f(POP.n)} répondant.e.s du CES 2025 : l’intérêt moyen pour la politique à chacun des cinq niveaux de scolarité, de 0 à 1. ` +
     `La vraie droite monte de ${f(b1, 2)} du secondaire non terminé à la maîtrise ou au doctorat. On la connaît exactement ici, jamais dans la vraie vie. ` +
     `Notre sondage de ${f(NOTRE.n)} personnes donne une pente de ${f(n1, 2)}${NN}: proche, pas pareille.`;
 </script>

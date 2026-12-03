@@ -232,7 +232,7 @@
 
 <div class="rf" bind:this={hote}>
   <svg viewBox="0 0 {W} {H}" class="fond" role="img"
-    aria-label="Les 19 736 répondant.e.s de la CES 2025, une par point : l’intérêt pour la politique selon la scolarité. Empilées, elles ne font que 55 points. Écartées puis regroupées, on voit où sont les gens. Les cinq moyennes montent d’un niveau à l’autre, et la droite passe presque sur elles.">
+    aria-label="Les 19 736 répondant.e.s du CES 2025, une par point : l’intérêt pour la politique selon la scolarité. Empilées, elles ne font que 55 points. Écartées puis regroupées, on voit où sont les gens. Les cinq moyennes montent d’un niveau à l’autre, et la droite passe presque sur elles.">
     <line x1={AXE_Y} y1={AXE_X} x2={X1 + 30} y2={AXE_X} class="axe" />
     <line x1={AXE_Y} y1={AXE_X} x2={AXE_Y} y2={Y1 - 24} class="axe" />
     {#each VARS.x.valeurs as v, i}

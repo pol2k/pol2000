@@ -172,7 +172,7 @@
     </Slide>
 
     <Slide bandeau="L’échantillon" droite={D}>
-      <h2 class="e">La CES ressemble-t-elle au Canada ?</h2>
+      <h2 class="e">Le CES ressemble-t-il au Canada ?</h2>
       <EecCanada />
     </Slide>
 
@@ -336,7 +336,7 @@
     </Slide>
 
     <Slide bandeau="En direct · ggplot2" droite={D}>
-      <h2 class="e">Les données : la CES 2025</h2>
+      <h2 class="e">Les données : le CES 2025</h2>
       <Console lignes={c_donnees} />
     </Slide>
 

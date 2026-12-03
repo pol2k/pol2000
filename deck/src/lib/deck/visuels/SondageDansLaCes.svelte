@@ -3,7 +3,7 @@
    * « Dans la vraie vie, on a un sondage » : la diapo qui rend le dispositif
    * impossible à manquer, juste avant « Jouer avec la droite ».
    *
-   * À gauche, la foule : les 20 180 répondant.e.s de la CES 2025 (POP.n),
+   * À gauche, la foule : les 20 180 répondant.e.s du CES 2025 (POP.n),
    * un petit carré par personne, en rangées de 180 (chaque rangée est une
    * ligne pointillée : 113 lignes plutôt que 20 180 éléments). C'est la
    * population d'exercice : on y connaît la vraie pente (POP.b1, 0,17).
@@ -70,11 +70,11 @@
 </script>
 
 <div class="visuel sondage-ces" bind:this={hote} data-temps={e}>
-  <svg viewBox="0 0 1000 440" role="img" aria-label="Les {mille(POP.n)} répondant.e.s de la CES, la population d’exercice&#8239;: on y connaît la vraie pente, {P_POP}. On en tire {mille(NOTRE.n)} au hasard, comme un vrai sondeur&#8239;: c’est notre sondage. R en garde {mille(NOTRE.n_modele)}. Leur droite a une pente de {P_NOTRE}&#8239;: proche, pas pareille.">
+  <svg viewBox="0 0 1000 440" role="img" aria-label="Les {mille(POP.n)} répondant.e.s du CES, la population d’exercice&#8239;: on y connaît la vraie pente, {P_POP}. On en tire {mille(NOTRE.n)} au hasard, comme un vrai sondeur&#8239;: c’est notre sondage. R en garde {mille(NOTRE.n_modele)}. Leur droite a une pente de {P_NOTRE}&#8239;: proche, pas pareille.">
 
     <!-- La légende de la foule, qui change au temps 1. -->
     <g class="fondu" class:vu={e === 0}>
-      <text x={CX} y="30" class="titre">toute la CES&#8239;: {mille(POP.n)} répondant.e.s</text>
+      <text x={CX} y="30" class="titre">toute le CES&#8239;: {mille(POP.n)} répondant.e.s</text>
       <text x={CX} y="58" class="sous">on connaît la vraie réponse</text>
     </g>
     <g class="fondu" class:vu={e >= 1}>
@@ -92,7 +92,7 @@
     <text x={CX} y="432" class="note fondu" class:vu={e >= 2}>R en garde {mille(NOTRE.n_modele)} ({SANS} sans réponse sur l’intérêt)</text>
 
     <!-- Les deux droites. -->
-    <text x={GX0 - 50} y="30" class="titre droit">pente de toute la CES&#8239;: {P_POP}</text>
+    <text x={GX0 - 50} y="30" class="titre droit">pente de toute le CES&#8239;: {P_POP}</text>
     <text x={GX0 - 50} y="62" class="titre droit rouge fondu" class:vu={e >= 2}>pente de notre sondage&#8239;: {P_NOTRE}</text>
     <line x1={GX0} y1={GYB} x2={GX1 + 10} y2={GYB} class="axe" />
     <line x1={GX0} y1={GYB} x2={GX0} y2={GYT - 10} class="axe" />

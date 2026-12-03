@@ -6,7 +6,7 @@
    * geom_count() : sa surface est proportionnelle au nombre de personnes
    * (POP.cases). En rouge, la moyenne de chaque niveau, un point dont la
    * surface suit le nombre de personnes du niveau (POP.moyennes). 19 736
-   * personnes : les 20 180 répondant.e.s de la CES 2025 qui ont répondu
+   * personnes : les 20 180 répondant.e.s du CES 2025 qui ont répondu
    * aux deux questions (outils/seance7_data.R). Les niveaux et les bornes
    * viennent de VARS (le codebook).
    *
@@ -53,7 +53,7 @@
 </script>
 
 <svg viewBox="0 0 820 540" class="rb" class:pale role="img"
-  aria-label="Les 19 736 répondant.e.s de la CES 2025 : l’intérêt pour la politique selon la scolarité. La moyenne monte à chaque niveau de scolarité.">
+  aria-label="Les 19 736 répondant.e.s du CES 2025 : l’intérêt pour la politique selon la scolarité. La moyenne monte à chaque niveau de scolarité.">
   <defs>
     <clipPath id="rb-cadre-{uid}"><rect x={X0 - 30} y={Y1 - 30} width={X1 - X0 + 60} height={Y0 - Y1 + 60} /></clipPath>
   </defs>

@@ -54,7 +54,7 @@
         'On veut l’effet de la scolarité sur l’intérêt pour la politique.',
         'Une famille qui parle de politique pousse vers plus d’études et vers plus d’intérêt. Elle n’est pas dans le modèle.',
         'Le coefficient mélange l’effet des études et celui de la famille : ici, il est trop haut. Il peut aussi être trop bas, selon le sens des flèches.',
-        'Dans votre travail : contrôlez la variable si la CES la mesure. Sinon, nommez-la, et dites dans quel sens elle fausse le coefficient.'
+        'Dans votre travail : contrôlez la variable si le CES la mesure. Sinon, nommez-la, et dites dans quel sens elle fausse le coefficient.'
       ]
     },
     selection: {
@@ -91,7 +91,7 @@
         'On veut l’effet de suivre les nouvelles sur l’intérêt pour la politique.',
         'Mais l’intérêt pour la politique pousse aussi à suivre les nouvelles.',
         'Le coefficient mélange les deux sens. On ne sait pas quelle part va dans quel sens.',
-        'Dans votre travail : prenez X dans la première vague de la CES, pendant la campagne, et Y dans la deuxième, après l’élection. Ou tirez X au sort : c’est une expérience.'
+        'Dans votre travail : prenez X dans la première vague du CES, pendant la campagne, et Y dans la deuxième, après l’élection. Ou tirez X au sort : c’est une expérience.'
       ]
     }
   };

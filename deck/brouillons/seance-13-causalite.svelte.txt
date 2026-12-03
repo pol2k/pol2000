@@ -1,0 +1,120 @@
+<!-- Le bloc « causalité » de la séance 13 (les expériences : le problème fondamental,
+     Gerber, Green et Larimer 2008, la puissance statistique), retiré le 2 décembre 2026
+     à la demande du professeur. Pour le remettre (« add the causality bit again ») :
+     coller ce bloc dans brouillons/seance-13/+page.svelte juste avant la ligne
+     <!-- ================= FIN ================= -->, remettre la phrase de la pause
+     (« Ensuite : votre travail final, puis, si le temps le permet, les expériences. »),
+     puis recalculer TOTAL (nombre de <Slide>). Les composantes (C13Mondes, C13Ecart,
+     C13Controle, C13Ggl, C13Article, M11Carrefour…) restent dans src/lib et
+     leurs imports restent dans la page. 19 diapos. -->
+
+    <!-- ================= 3. SI LE TEMPS LE PERMET : LES EXPÉRIENCES ================= -->
+
+    <Slide fond="encre" bandeau="Les expériences" droite={D}>
+      <h1 class="e">3. Si le temps le permet : les expériences</h1>
+      <hr class="filet" />
+      <p class="lead e">Le hasard contre les biais. Arel-Bundock (2021), chapitres 7 et 12.</p>
+    </Slide>
+
+    <Slide bandeau="Rappel · séance 11" droite={D}>
+      <h2 class="e">L’université rend-elle Marie plus intéressée par la politique&#8239;?</h2>
+      <M11Carrefour />
+    </Slide>
+
+    <Slide bandeau="Le problème fondamental" droite={D}>
+      <h2 class="e">Si on pouvait voir les deux mondes</h2>
+      <C13Mondes mode="dieu" />
+    </Slide>
+
+    <Slide bandeau="Le problème fondamental" droite={D}>
+      <h2 class="e">Dans la vraie vie</h2>
+      <C13Mondes mode="cache" />
+    </Slide>
+
+    <Slide bandeau="Le problème fondamental" droite={D}>
+      <h2 class="e">On n’observe jamais les deux mondes pour la même personne</h2>
+      <M11Liste items={[
+        { t: 'L’effet de la crise de 2009 sur l’Aube dorée, en Grèce', g: 'On ne verra jamais la Grèce sans la crise.' },
+        { t: 'L’effet du doctorat sur le revenu de Vincent Arel-Bundock', g: 'On ne verra jamais le Vincent qui a arrêté ses études plus tôt.' },
+        { t: 'L’effet d’une thérapie cognitivo-comportementale sur une personne', g: 'On ne verra jamais la même personne, au même moment, sans la thérapie.' }
+      ]} />
+      <p class="source e">Exemples d’Arel-Bundock (2021), p. 139-140.</p>
+    </Slide>
+
+    <Slide bandeau="Comparer deux groupes" droite={D}>
+      <h2 class="e">Comparer deux groupes, quand chacun choisit</h2>
+      <C13Mondes mode="choix" />
+    </Slide>
+
+    <Slide bandeau="Le hasard" droite={D}>
+      <h2 class="e">À pile ou face</h2>
+      <C13Mondes mode="piece" />
+    </Slide>
+
+    <Slide bandeau="Le hasard" droite={D}>
+      <h2 class="e">Et si la pièce était tombée autrement&#8239;?</h2>
+      <C13Mondes mode="relance" />
+    </Slide>
+
+    <Slide bandeau="Le problème fondamental" droite={D}>
+      <h2 class="e">Ce que contient l’écart entre deux groupes</h2>
+      <C13Ecart />
+    </Slide>
+
+    <Slide bandeau="Contrôler ou tirer au sort" droite={D}>
+      <h2 class="e">Une régression rend égal ce qu’on a mesuré. Le hasard rend tout égal.</h2>
+      <C13Controle />
+    </Slide>
+
+    <Slide fond="encre" bandeau="Une vraie expérience" droite={D}>
+      <h1 class="e">Une vraie expérience</h1>
+      <hr class="filet" />
+      <p class="lead e">Gerber, Green et Larimer (2008), American Political Science Review.</p>
+    </Slide>
+
+    <Slide bandeau="Une vraie expérience · l’article" droite={D}>
+      <C13Article partie="ggl-a" />
+    </Slide>
+
+    <Slide bandeau="Une vraie expérience · la lettre" droite={D}>
+      <C13Article partie="lettre" />
+    </Slide>
+
+    <Slide bandeau="Une vraie expérience · les résultats" droite={D}>
+      <h2 class="e">La pression sociale fait-elle voter&#8239;?</h2>
+      <C13Ggl />
+    </Slide>
+
+    <Slide bandeau="Une vraie expérience · le tableau 3" droite={D}>
+      <C13Article partie="ggl-b" />
+    </Slide>
+
+    <Slide bandeau="Une vraie expérience" droite={D}>
+      <h2 class="e">Pourquoi ne pas tout décider à pile ou face&#8239;?</h2>
+      <M11Liste items={[
+        { t: 'On ne peut pas donner un sexe, un âge ou un pays de naissance à pile ou face', g: 'On peut comparer des hommes et des femmes. On ne peut pas décider au hasard qui sera une femme.' },
+        { t: 'Certaines choses ne doivent pas être imposées au hasard', g: 'Une guerre, une crise économique, un décrochage scolaire.' },
+        { t: 'Le passé ne se refait pas', g: 'On ne relancera pas l’élection de 2025.' },
+        { t: 'Une expérience n’est pas toujours la vraie vie', g: 'Ce qui marche au Michigan en 2006 marche-t-il au Québec aujourd’hui ?' }
+      ]} />
+    </Slide>
+
+    <Slide fond="encre" bandeau="La puissance" droite={D}>
+      <h1 class="e">La puissance statistique</h1>
+      <hr class="filet" />
+      <p class="lead e">Arel-Bundock, Briggs, Doucouliagos, Mendoza Aviña et Stanley, «&#8239;Quantitative Political Science Research is Greatly Underpowered&#8239;».</p>
+    </Slide>
+
+    <Slide bandeau="La puissance · l’article" droite={D}>
+      <C13Article partie="ab" />
+    </Slide>
+
+    <Slide bandeau="La puissance" droite={D}>
+      <h2 class="e">Ce que ça veut dire</h2>
+      <div class="serre"><M11Liste items={[
+        { t: 'Une étude seule peut rater un effet qui existe', g: 'Beaucoup d’effets réels sont petits, et les données coûtent cher. Chaque équipe fait avec ce qu’elle a.' },
+        { t: 'Mises ensemble, les études s’approchent du vrai effet', g: 'C’est ce que fait une méta-analyse. C’est aussi comme ça que cet article a pu mesurer la puissance.' },
+        { t: 'Et votre travail final ?', g: 'Des milliers de répondants du CES : votre puissance est bonne. Votre limite est ailleurs : la causalité.' }
+      ]} /></div>
+    </Slide>
+

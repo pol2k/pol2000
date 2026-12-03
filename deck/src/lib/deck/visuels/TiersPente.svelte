@@ -17,7 +17,7 @@
    *      une partie du lien ». Et sous elle : causal ? pas prouvé.
    *
    * Tout vient de TIERS dans src/lib/data/seance7.js (outils/seance7_data.R,
-   * section 8) : les 20 180 répondant.e.s de la CES 2025, celles et ceux qui
+   * section 8) : les 20 180 répondant.e.s du CES 2025, celles et ceux qui
    * ont répondu aux trois questions (TIERS.n). b1_seul = lm(interet ~
    * scolarite), b1_a_egal = le coefficient de la scolarité dans
    * lm(interet ~ scolarite + age). TIERS.jeunes et TIERS.aines : moyennes des
@@ -54,7 +54,7 @@
 </script>
 
 <div class="visuel tp" bind:this={hote}>
-  <svg viewBox="0 0 1000 490" role="img" aria-label="Dans la CES, les 65 ans et plus ont un peu moins de scolarité que les 35 ans et moins ({f(TIERS.aines.scolarite)} contre {f(TIERS.jeunes.scolarite)}) mais plus d’intérêt pour la politique ({f(TIERS.aines.interet)} contre {f(TIERS.jeunes.interet)}). La pente de la scolarité passe de {s(SEUL)} seule à {s(EGAL)} à âge égal{N}: l’âge cachait une partie du lien.">
+  <svg viewBox="0 0 1000 490" role="img" aria-label="Dans le CES, les 65 ans et plus ont un peu moins de scolarité que les 35 ans et moins ({f(TIERS.aines.scolarite)} contre {f(TIERS.jeunes.scolarite)}) mais plus d’intérêt pour la politique ({f(TIERS.aines.interet)} contre {f(TIERS.jeunes.interet)}). La pente de la scolarité passe de {s(SEUL)} seule à {s(EGAL)} à âge égal{N}: l’âge cachait une partie du lien.">
     <!-- 0 : l'âge pousse les deux, en sens contraires. -->
     <text x="0" y="22" class="tp-leg"><tspan class="tp-rouge-t">■ 65 ans et plus</tspan>   <tspan class="tp-encre-t">■ 35 ans et moins</tspan></text>
     {#each PANNEAUX as p}
@@ -95,7 +95,7 @@
       <text x={(ZERO + gx(EGAL)) / 2} y={R2 + H + 34} class="tp-sous">causal{N}? pas prouvé</text>
     </g>
 
-    <text x="0" y="484" class="tp-source">La CES, les {nb} qui ont répondu aux trois questions (scolarité, intérêt, âge)</text>
+    <text x="0" y="484" class="tp-source">Le CES, les {nb} qui ont répondu aux trois questions (scolarité, intérêt, âge)</text>
   </svg>
 </div>
 

@@ -230,7 +230,7 @@
       {#if e === 0}
         <span class="c13l-eti">Un vrai article, section par section</span>
         <p class="c13l-ref" lang="en">Medeiros, M. (2021). Demand without supply: Populist attitudes without salient supply-side factors of populism. <em>Revue canadienne de science politique</em>, <em>54</em>(4), 918–938.</p>
-        <p class="c13l-gris">Avec la CES 2015. On suit son plan, puis on fait notre version avec la CES 2025.</p>
+        <p class="c13l-gris">Avec le CES 2015. On suit son plan, puis on fait notre version avec le CES 2025.</p>
       {:else if e === 1}
         <span class="c13l-eti">1 · Introduction</span>
         <p class="c13l-grand">Le contexte, et pourquoi la question compte</p>
@@ -258,7 +258,7 @@
       {:else if e === 7}
         <span class="c13l-eti">5 · Données et méthodes</span>
         <p class="c13l-grand">La source, Y, X, la méthode</p>
-        <p class="c13l-gris">Lui : la CES 2015, le vote, une échelle de 3 questions. Nous : la CES 2025, le sentiment envers le Parti conservateur (0 à 100), une seule question, deux régressions linéaires.</p>
+        <p class="c13l-gris">Lui : le CES 2015, le vote, une échelle de 3 questions. Nous : le CES 2025, le sentiment envers le Parti conservateur (0 à 100), une seule question, deux régressions linéaires.</p>
       {:else if e === 8}
         <span class="c13l-eti">5 · Les contrôles</span>
         <p class="c13l-grand">Ce qui pourrait agir à la fois sur X et sur Y : le GOA</p>

@@ -16,7 +16,7 @@
    *      niveau à eux seuls. On le dit de vive voix.
    *
    * Questions, réponses, niveaux et codes : VARS dans seance7.js
-   * (outils/seance7_data.R), copiés du codebook officiel de la CES 2025
+   * (outils/seance7_data.R), copiés du codebook officiel du CES 2025
    * (ces::download_pdf_codebook("2025")) : cps25_education p. 41,
    * cps25_interest_gen_1 p. 45 (« collègue » y est une coquille du codebook,
    * corrigée dans VARS). Libellés « ne sait pas » et codes 12 / -99 : mêmes

@@ -3,7 +3,7 @@
    * Étape 1 du travail : une question claire, précise, mesurable. On part
    * d'une question floue, on arrive à la question de la séance (« Plus on
    * est scolarisé, plus on s'intéresse à la politique ? »), et chaque
-   * morceau de la question trouve sa variable dans le codebook de la CES
+   * morceau de la question trouve sa variable dans le codebook du CES
    * 2025. Suite de l'entonnoir de la séance 1 (Entonnoir.svelte), cette
    * fois avec le vrai codebook. Quatre temps :
    *
@@ -35,7 +35,7 @@
   const CRITERES = [
     { k: 'CLAIRE', t: 'une relation, X → Y' },
     { k: 'PRÉCISE', t: 'deux concepts, une population' },
-    { k: 'MESURABLE', t: 'les deux sont dans la CES' }
+    { k: 'MESURABLE', t: 'les deux sont dans le CES' }
   ];
 </script>
 

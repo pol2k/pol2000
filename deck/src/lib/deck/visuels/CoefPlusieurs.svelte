@@ -4,7 +4,7 @@
    * aperçu de la séance 8. Même sondage (ces1000), 877 cas complets :
    * interet ~ scolarite + age + femme + revenu + quebec, toutes les
    * variables codées de 0 à 1 (âge : 0 = 18 ans, 1 = MULTIPLE.age_max ans,
-   * la personne la plus âgée de la CES. Revenu : 0 = la tranche la plus
+   * la personne la plus âgée du CES. Revenu : 0 = la tranche la plus
    * basse, 1 = la plus haute, sur huit). Cinq rangées, dans l'ordre du
    * tableau (de haut en bas), la constante laissée de côté. Deux usages,
    * selon `mode` :

@@ -8,3 +8,8 @@ include it and nothing reaches pol2000.com.
   deck/src/routes/slides/seance-13`, `git mv deck/brouillons/img/s13-* deck/static/img/`,
   add `deck: 'slides/seance-13/'` to séance 13 in `src/lib/data/cours.js`, then
   build, export, check and push with the instructor's go-ahead.
+
+- `seance-13-causalite.svelte.txt`: the « causalité » block of séance 13 (the
+  experiments: fundamental problem, Gerber-Green-Larimer, power), taken out
+  on 2 Dec 2026. The instructor's phrase to restore it: « add the causality
+  bit again ». Instructions at the top of the file.

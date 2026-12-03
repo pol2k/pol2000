@@ -15,7 +15,7 @@
    *
    * Les lignes et la console viennent de POIDS_LIGNES et CONSOLE_POIDS
    * (src/lib/data/seance5_normale.js, produits par outils/seance5_normale.R,
-   * variable cps25_weight_general_all de la CES 2025). Les deux appels du
+   * variable cps25_weight_general_all du CES 2025). Les deux appels du
    * temps 3 sont écrits ici : ce sont des gabarits, pas des sorties.
    */
   import { brancherTemps } from '../temps.js';

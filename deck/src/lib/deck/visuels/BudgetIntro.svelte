@@ -11,7 +11,7 @@
    *   0  La population d'exercice, une grande foule de points (un point
    *      pour 20 répondant.e.s) : vote conservateur en rouge, autre vote en
    *      gris, pas de vote déclaré en contour pâle. Au-dessus, sur toute la
-   *      largeur : « Faisons comme si les 20 180 répondant.e.s de la CES
+   *      largeur : « Faisons comme si les 20 180 répondant.e.s du CES
    *      étaient tout le Canada. » (trop longue pour le panneau de droite,
    *      d'où sa place en haut). À droite, « la vraie réponse » en grand
    *      (vote conservateur, parmi les votes déclarés), puis, en petit,
@@ -123,7 +123,7 @@
   <svg viewBox="0 0 1000 540" role="img" aria-label="Notre population d’exercice. Faisons comme si les {nPop} répondant.e.s de l’Étude électorale canadienne 2025 étaient tout le Canada. Certain.e.s ne déclarent pas de vote. La vraie réponse, le vote conservateur parmi les votes déclarés&#8239;: {vrai}&#8239;%. C’est le paramètre. Chaque sondage en donne un estimé. Ici, on connaît la réponse. Notre budget&#8239;: {nBudget} personnes. Comment choisir les {nBudget}&#8239;?">
     <!-- 0 : la population d'exercice, une foule de points. -->
     <text x={FX} y="34" class="bi-titre">notre population d’exercice</text>
-    <text x={FX} y="64" class="bi-t">Faisons comme si les <tspan class="bi-fort">{nPop}</tspan> répondant.e.s de la CES étaient tout le Canada.</text>
+    <text x={FX} y="64" class="bi-t">Faisons comme si les <tspan class="bi-fort">{nPop}</tspan> répondant.e.s du CES étaient tout le Canada.</text>
     <rect x={FX} y={FY} width={FW} height={FH} class="bi-cadre" />
     {#each foule as p}
       <circle cx={p.x} cy={p.y} r={R} class={p.classe} />

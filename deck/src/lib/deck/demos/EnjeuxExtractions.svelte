@@ -2,7 +2,7 @@
   import d from './enjeux-extractions.json';
 
   /**
-   * La même réponse de la CES 2025, six consignes différentes. On ne change
+   * La même réponse du CES 2025, six consignes différentes. On ne change
    * pas de donnée, on change de consigne, et c'est ce qui distingue un LLM
    * d'un dictionnaire de mots-clés, qui ne sait poser qu'une question.
    *

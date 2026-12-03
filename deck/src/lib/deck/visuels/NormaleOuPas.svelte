@@ -21,7 +21,7 @@
    *
    * Les cartes : hommes (déjà une cloche, et leurs moyennes aussi),
    * poilievre, nyc, age. Poilievre : la note de 0 à 100 donnée au chef
-   * conservateur par les répondant.e.s de la CES 2025. Tranches de 5 points;
+   * conservateur par les répondant.e.s du CES 2025. Tranches de 5 points;
    * la dernière, [100, 105), ne contient que les notes de 100 pile. La
    * tranche [0, 5) contient aussi les notes de 1 à 4 : on ne la cite donc pas
    * comme « des zéros ». La source affiche la taille de toute l'enquête
@@ -44,7 +44,7 @@
    *
    * L'âge, vérifié le 30 septembre 2026 contre Statistique Canada (tableau
    * 17-10-0005-01, 1er juillet 2025, 18 ans et plus) : de 7 à 9 % par
-   * tranche de cinq ans jusque vers 70 ans, puis ça descend. La CES, bâtie
+   * tranche de cinq ans jusque vers 70 ans, puis ça descend. Le CES, bâtie
    * avec des quotas d'âge, reproduit ce plateau (la petite bosse vers 60 ans
    * vient du panel, pas de la population).
    */
