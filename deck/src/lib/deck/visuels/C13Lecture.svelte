@@ -80,6 +80,7 @@
       pages: PL, mots: ML, numeros: ['p. 69', 'p. 74', 'p. 75', 'p. 76'], nom: 'Lipset (1959)',
       src: (n) => `Lipset (1959), American Political Science Review, 53(1), ${n}`,
       etats: [
+        { vue: 'site', passages: [] },
         { vue: 'page', passages: [{ phrase: 'SOME SOCIAL REQUISITES OF DEMOCRACY', ton: 'encre' }] },
         { passages: [{ phrase: 'the more well-to-do a nation, the greater the chances that it will sustain democracy.' }] },
         { passages: [{ phrase: 'averages (means) have been computed for the countries which have been classified as more or less democratic' }] },
@@ -87,7 +88,8 @@
         { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN', ton: 'encre' }] },
         { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN', ton: 'encre' }] }
       ],
-      q: 4, r: 5
+      q: 5, r: 6,
+      une: { img: 's13-lipset-site.png', l: 1143, h: 310, cadre: { x: 91.8, y: 24.5, l: 6.8, h: 19.4 }, src: 'Cambridge Core, la page de l’article, consultée le 3 décembre 2026' }
     },
     ajry: {
       pages: PJ, mots: MJ, numeros: ['p. 808', 'p. 809', 'p. 810', 'p. 811'], nom: 'Acemoglu et al. (2008)',
@@ -183,7 +185,7 @@
 
 {#snippet source(n)}{d.src(n)}{/snippet}
 
-<M8Article etats={d.etats} pages={d.pages} mots={d.mots} numeros={d.numeros} premiere={1} nom={d.nom} {source} rail={d.rail ?? true}>
+<M8Article etats={d.etats} pages={d.pages} mots={d.mots} numeros={d.numeros} premiere={1} nom={d.nom} {source} rail={d.rail ?? true} une={d.une ?? null}>
   {#snippet note(e)}
     {#if e === d.q}
       <span class="c13l-eti">À vous</span>
@@ -274,13 +276,16 @@
       {/if}
     {:else if partie === 'lipset'}
       {#if e === 0}
+        <span class="c13l-eti">Sur le site de la revue</span>
+        <p class="c13l-grand">Cité 3 814 fois</p>
+        <p class="c13l-gris">Un des articles les plus cités de l’American Political Science Review.</p>
+      {:else if e === 1}
         <span class="c13l-eti c13l-r">Étude 1 de 4 · trouvez le biais</span>
         <p class="c13l-ref" lang="en">Lipset, S. M. (1959). Some social requisites of democracy: Economic development and political legitimacy. <em>American Political Science Review</em>, <em>53</em>(1), 69–105.</p>
-        <p class="c13l-gris">Un des articles les plus cités de la revue.</p>
-      {:else if e === 1}
+      {:else if e === 2}
         <span class="c13l-eti">La thèse</span>
         <p class="c13l-grand">Plus un pays est riche, plus il a de chances de rester démocratique</p>
-      {:else if e === 2}
+      {:else if e === 3}
         <span class="c13l-eti c13l-r">La méthode</span>
         <p class="c13l-grand">Comparer des pays entre eux, à une même époque</p>
         <p class="c13l-gris">La richesse moyenne des pays plus démocratiques et celle des pays moins démocratiques, en Europe, dans le monde anglophone et en Amérique latine.</p>

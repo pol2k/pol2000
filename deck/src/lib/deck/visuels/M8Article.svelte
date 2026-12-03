@@ -18,6 +18,10 @@
    *             vue     'page' : la première page entière, réduite pour
    *                     tenir dans la fenêtre (la une de l'article); le temps
    *                     suivant zoome dans le texte, sans coupure.
+   *                     'site' : la capture du site de la revue (prop une),
+   *                     avant la première page.
+   *   une     { img, l, h, cadre: { x, y, l, h } en %, src } : une capture
+   *           d'écran montrée au temps 'site', un cadre rouge sur le détail.
    *   note    snippet (e) : l'explication du temps e, posée sur la page.
    *   e       le temps en cours (bind:e), pour qu'un parent suive la marche
    *           (M8Fil change le titre et la bande des étapes avec lui).
@@ -39,7 +43,7 @@
   // document : pages, mots, le numéro de sa première page, son nom (texte
   // de remplacement des images) et la référence sous la vue (snippet qui
   // reçoit le numéro de la page au milieu de la fenêtre).
-  let { etats, note, e = $bindable(0), pages = PAGES8, mots = MOTS8, premiere = 425, numeros = null, nom = 'Blais et Gélineau (2007)', source = null, sombre = false, rail = true } = $props();
+  let { etats, note, e = $bindable(0), pages = PAGES8, mots = MOTS8, premiere = 425, numeros = null, nom = 'Blais et Gélineau (2007)', source = null, sombre = false, rail = true, une = null } = $props();
   // numeros : une étiquette par page quand les pages ne se suivent pas
   // (« p. 44 », « titre »); sinon « p. » + (premiere + i).
   const etiq = (i) => (numeros ? numeros[i] : `p. ${premiere + i}`);
@@ -80,7 +84,8 @@
 
   // La une : la première page entière, réduite et centrée à gauche de la
   // carte (la colonne du document commence à 2,5 % et la carte à 64,5 %).
-  const pleine = $derived(etat.vue === 'page');
+  const site = $derived(etat.vue === 'site' && une);
+  const pleine = $derived(etat.vue === 'page' || !!site);
   const reduit = $derived.by(() => {
     if (!pleine || !larg || !haut) return null;
     const s = (haut * 0.94) / hauteurs[0];
@@ -119,7 +124,15 @@
 
 <div class="visuel m8a" class:m8a-sombre={sombre} bind:this={hote}>
   <div class="m8a-vue" class:m8a-pleine={pleine} bind:this={vue} bind:clientHeight={haut} bind:clientWidth={largVue}>
-    <div class="m8a-doc" class:m8a-glisse={glisse} bind:clientWidth={larg} style="transform: {transforme}">
+    {#if une}
+      <div class="m8a-site" class:on={site} aria-hidden={!site}>
+        <div class="m8a-site-img" style="aspect-ratio: {une.l} / {une.h}">
+          <img src="{base}/img/{une.img}" alt="{nom}, sur le site de la revue" />
+          {#if une.cadre}<span class="m8a-cadre" style="left: {une.cadre.x}%; top: {une.cadre.y}%; width: {une.cadre.l}%; height: {une.cadre.h}%"></span>{/if}
+        </div>
+      </div>
+    {/if}
+    <div class="m8a-doc" class:m8a-glisse={glisse} class:m8a-sous={site} bind:clientWidth={larg} style="transform: {transforme}">
       {#each PAGES as p, i}
         <div class="m8a-page" style="aspect-ratio: {p.l} / {p.h}; margin-bottom: {i < PAGES.length - 1 ? larg * ECART : 0}px">
           <img src="{base}/img/{p.img}" alt="{nom}, {etiq(i)}" />
@@ -143,11 +156,11 @@
       </div>
     {/if}
 
-    <div class="m8a-rail" class:m8a-cache={!rail} aria-hidden="true">
+    <div class="m8a-rail" class:m8a-cache={!rail || site} aria-hidden="true">
       {#each PAGES as _, i}<span class:on={i === pageVue}>{etiq(i)}</span>{/each}
     </div>
   </div>
-  <p class="m8a-src">{#if source}{@render source(numeros ? numeros[pageVue] : premiere + pageVue)}{:else}Blais et Gélineau (2007), <em>Political Studies</em>, 55(2), p. {425 + pageVue}{/if}</p>
+  <p class="m8a-src">{#if site}{une.src}{:else if source}{@render source(numeros ? numeros[pageVue] : premiere + pageVue)}{:else}Blais et Gélineau (2007), <em>Political Studies</em>, 55(2), p. {425 + pageVue}{/if}</p>
 </div>
 
 <style>
@@ -158,6 +171,15 @@
   .m8a-vue.m8a-pleine { cursor: default; }
   .m8a-doc { position: absolute; top: 0; left: 2.5%; width: 60%; transform-origin: 0 0; transition: transform 1.3s cubic-bezier(0.65, 0, 0.35, 1); }
   .m8a-doc.m8a-glisse { transition: transform 0.15s ease-out; }
+  .m8a-doc { transition: transform 1.3s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s; }
+  .m8a-doc.m8a-sous { opacity: 0; }
+  .m8a-site { position: absolute; top: 0; bottom: 0; left: 2.5%; width: 60%; display: grid; place-items: center; opacity: 0; transform: scale(0.97); transition: opacity 0.6s, transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); pointer-events: none; z-index: 1; }
+  .m8a-site.on { opacity: 1; transform: none; }
+  .m8a-site-img { position: relative; width: 100%; box-shadow: none; border: 2px solid var(--dk-filet); background: white; }
+  .m8a-site-img img { display: block; width: 100%; height: 100%; }
+  .m8a-cadre { position: absolute; border: 4px solid var(--dk-accent); opacity: 0; }
+  .m8a-site.on .m8a-cadre { animation: m8a-cadre 0.6s 0.9s ease-out forwards; }
+  @keyframes m8a-cadre { from { opacity: 0; transform: scale(1.4); } to { opacity: 1; transform: none; } }
   .m8a-page { position: relative; background: #fff; border: 1px solid var(--dk-filet); }
   .m8a-page { transition: opacity 0.6s; }
   /* La une : les pages suivantes s'effacent, elles reviennent au zoom. */
