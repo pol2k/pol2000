@@ -41,6 +41,7 @@
   import Goa from '$lib/deck/visuels/Goa.svelte';
   import C13Atelier from '$lib/deck/visuels/C13Atelier.svelte';
   import C13Lecture from '$lib/deck/visuels/C13Lecture.svelte';
+  import C13Selection from '$lib/deck/visuels/C13Selection.svelte';
   import C13Eviter from '$lib/deck/visuels/C13Eviter.svelte';
   import C13Sens from '$lib/deck/visuels/C13Sens.svelte';
   import C13Vagues from '$lib/deck/visuels/C13Vagues.svelte';
@@ -74,7 +75,7 @@
       ['pid', 'populiste'], ['pid', 'conservateur']
     ]
   };
-  const TOTAL = 37;
+  const TOTAL = 38;
   const dc = DEVOIRS.find((d) => d.seance === 13);
   const ex3 = EVALUATIONS.find((v) => v.id === 'examen3');
   const tf = EVALUATIONS.find((v) => v.id === 'final');
@@ -148,6 +149,10 @@
 
     <Slide bandeau="Les biais · étude 2 de 4" droite={D}>
       <C13Lecture partie="pape" />
+    </Slide>
+
+    <Slide bandeau="Sélection · choisir ses cas" droite={D}>
+      <C13Selection />
     </Slide>
 
     <Slide bandeau="Sélection" droite={D}>
