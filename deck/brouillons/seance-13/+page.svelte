@@ -230,13 +230,13 @@
     </Slide>
 
     <Slide bandeau="Atelier" droite={D}>
-      <h2 class="e">Atelier&#8239;: nettoyer une variable, à la main</h2>
-      <M11Liste items={[
-        { t: 'Trouver la variable dans le codebook', g: 'Sa question exacte, ses codes, ses « ne sait pas ».' },
-        { t: 'La regarder', g: 'table(as_factor(df_raw$...)) : combien de réponses dans chaque catégorie ?' },
-        { t: 'La recoder', g: 'case_when(), de 0 à 1, comme à la séance 4.' },
-        { t: 'Vérifier', g: 'table(df_clean$..., useNA = "ifany") : rien ne s’est perdu en route ?' }
-      ]} />
+      <h2 class="e">Atelier : le travail final, du début à la fin</h2>
+      <div class="serre"><M11Liste items={[
+        { t: 'La question', g: 'Medeiros (2021, Revue canadienne de science politique) : les attitudes populistes et le vote en 2015. Et en 2025 ?' },
+        { t: 'Y et X', g: 'Y : le sentiment envers le Parti conservateur (0 à 100). X : « Les politiciens ne se soucient pas des gens ».' },
+        { t: 'Les contrôles', g: 'Âge, femme, diplôme universitaire, Québec, avec case_when(), comme à la séance 4.' },
+        { t: 'Deux modèles, un tableau', g: 'lm(Y ~ X), puis lm(Y ~ X + contrôles), puis modelsummary().' }
+      ]} /></div>
     </Slide>
 
     <!-- ================= 3. SI LE TEMPS LE PERMET : LES EXPÉRIENCES ================= -->
