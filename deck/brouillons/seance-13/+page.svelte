@@ -90,7 +90,7 @@
     <Slide fond="encre" bandeau="Les biais" droite={D}>
       <h1 class="e">1. Les biais</h1>
       <hr class="filet" />
-      <p class="lead e">Ce qui peut fausser le coefficient d’une régression. Arel-Bundock (2021), chapitres 8 à 11.</p>
+      <p class="lead e">Quatre études publiées dans de grandes revues, et les recherches plus récentes qui ont souligné leurs biais. Arel-Bundock (2021), chapitres 8 à 11.</p>
     </Slide>
 
     <Slide bandeau="Les biais · étude 1 de 4" droite={D}>

@@ -147,22 +147,26 @@
       <span class="c13l-eti">À vous</span>
       <p class="c13l-q">Qu’est-ce qui cloche ?</p>
     {:else if e === d.r}
-      <span class="c13l-eti c13l-r">La réponse</span>
       {#if partie === 'ajry'}
+        <span class="c13l-eti c13l-r">Le biais, souligné par Acemoglu et ses collègues (2008)</span>
         <p class="c13l-grand c13l-r">Une variable omise : « omitted variable bias »</p>
-        <p class="c13l-gris">Un autre facteur pourrait déterminer à la fois le régime politique et la croissance.</p>
+        <p class="c13l-gris">Un autre facteur pourrait déterminer à la fois le régime politique et la croissance. Les études précédentes ne le contrôlaient pas.</p>
       {:else if partie === 'pape'}
+        <span class="c13l-eti c13l-r">Le biais, souligné par Ashworth, Clinton, Meirowitz et Ramsay (2008)</span>
         <p class="c13l-grand c13l-r">Un biais de sélection : seulement des cas où le résultat s’est produit</p>
-        <p class="c13l-gris">Pour savoir si l’occupation cause les attentats suicides, il faut aussi les occupations sans attentats. Ashworth, Clinton, Meirowitz et Ramsay (2008, APSR). Pape a répondu, dans la même revue, qu’il étudiait tous les cas d’attentats.</p>
+        <p class="c13l-gris">Leur commentaire, dans la même revue : pour savoir si l’occupation cause les attentats suicides, il faut aussi les occupations sans attentats. Pape leur a répondu qu’il étudiait tous les cas d’attentats.</p>
       {:else if partie === 'geddes-a'}
+        <span class="c13l-eti c13l-r">Le biais, souligné par Geddes (1990)</span>
         <p class="c13l-grand c13l-r">Un biais de sélection : des cas choisis selon le résultat</p>
         <p class="c13l-gris">Seulement des pays qui ont réussi. Et les pays qui répriment autant leurs syndicats, mais qui n’ont pas réussi ?</p>
       {:else if partie === 'converse'}
+        <span class="c13l-eti c13l-r">Le biais, souligné par Ansolabehere, Rodden et Snyder (2008)</span>
         <p class="c13l-grand c13l-r">Un biais de mesure : une seule question par enjeu</p>
-        <p class="c13l-gris">Converse juge ses questions fiables. Ansolabehere, Rodden et Snyder (2008, APSR) montrent le contraire : avec plusieurs questions par enjeu, les opinions sont stables.</p>
+        <p class="c13l-gris">Converse jugeait ses questions fiables. Leur article, 44 ans plus tard : avec plusieurs questions par enjeu, les opinions sont stables.</p>
       {:else}
+        <span class="c13l-eti c13l-r">Le biais, souligné par Panizza et Presbitero (2014) et d’autres</span>
         <p class="c13l-grand c13l-r">Un biais de simultanéité</p>
-        <p class="c13l-gris">La dette est mesurée en pourcentage du PIB. Si l’économie ralentit, le PIB recule et ce pourcentage monte, même sans un dollar de plus emprunté. La croissance agit donc sur la dette. Qui cause qui ? L’article ne le teste pas.</p>
+        <p class="c13l-gris">La dette est mesurée en pourcentage du PIB : si l’économie ralentit, ce pourcentage monte, même sans emprunter davantage. La croissance agit donc sur la dette. Une fois ce problème traité, ils ne trouvent pas d’effet causal de la dette sur la croissance (Journal of Macroeconomics).</p>
       {/if}
     {:else if partie === 'ajry'}
       {#if e === 0}
