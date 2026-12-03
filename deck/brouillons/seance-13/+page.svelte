@@ -103,7 +103,7 @@
 
     <Slide bandeau="Variable omise" droite={D}>
       <h2 class="e">Le biais par variable omise</h2>
-      <C13Biais type="pompiers" />
+      <C13Biais type="lipset" />
     </Slide>
 
     <Slide bandeau="Variable omise" droite={D}>

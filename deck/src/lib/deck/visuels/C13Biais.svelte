@@ -4,7 +4,11 @@
    * 11), un même gabarit : à gauche le schéma, à droite une jauge, « le vrai
    * effet » et « ce que trouve la régression ». Une phrase par clic.
    *
-   *   type 'pompiers'     l'exemple du livre : pompiers → dommages, et
+   *   type 'lipset'       la richesse d'un pays → la démocratie, et son
+   *                       histoire hors de la comparaison (Lipset 1959,
+   *                       Acemoglu et al. 2008) : positif entre pays, à peu
+   *                       près nul une fois l'histoire neutralisée;
+   *        'pompiers'     l'exemple du livre : pompiers → dommages, et
    *                       l'intensité du feu (p. 147-148); le vrai effet est
    *                       négatif, le coefficient sort positif;
    *        'omise'        GOA : scolarité → intérêt, et une famille qui parle
@@ -34,6 +38,14 @@
         'Plus il y a de pompiers sur un incendie, plus il y a de dommages. Les pompiers causent-ils les dommages ?',
         'Un gros feu fait venir plus de pompiers, et il cause plus de dommages. L’intensité du feu agit sur les deux.',
         'En vrai, les pompiers réduisent les dommages. Sans l’intensité du feu dans le modèle, le coefficient sort positif.'
+      ]
+    },
+    lipset: {
+      jauge: 2, vrai: 0, trouve: 0.42, min: -0.2, max: 0.6, page: '147-155', src: 'Schéma d’après Lipset (1959) et Acemoglu et al. (2008)',
+      leg: [
+        'Lipset : plus un pays est riche, plus il est démocratique. La richesse cause-t-elle la démocratie ?',
+        'L’histoire de chaque pays, sa colonisation, ses institutions, agit sur sa richesse et sur sa démocratie. Elle n’est pas dans la comparaison.',
+        'Comparer des pays entre eux donne un coefficient positif. Selon Acemoglu et ses collègues, une fois l’histoire neutralisée, l’effet de la richesse est à peu près nul.'
       ]
     },
     omise: {
@@ -123,10 +135,13 @@
       <marker id="c13b-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="c13b-pointer" /></marker>
     </defs>
 
-    {#if type === 'omise' || type === 'pompiers'}
+    {#if type === 'omise' || type === 'pompiers' || type === 'lipset'}
       {#if type === 'omise'}
         {@render boite(40, 330, 'Scolarité')}
         {@render boite(500, 330, 'Intérêt pour', 'la politique')}
+      {:else if type === 'lipset'}
+        {@render boite(40, 330, 'Richesse', 'du pays')}
+        {@render boite(500, 330, 'Démocratie')}
       {:else}
         {@render boite(40, 330, 'Nombre', 'de pompiers')}
         {@render boite(500, 330, 'Dommages')}
@@ -136,10 +151,12 @@
       <g class="c13b-app" class:c13b-vu={e >= 1}>
         {#if type === 'omise'}
           {@render boite(250, 60, 'Famille qui parle', 'de politique', 'c13b-z', 310)}
+        {:else if type === 'lipset'}
+          {@render boite(250, 60, 'Histoire', 'du pays', 'c13b-z', 310)}
         {:else}
           {@render boite(270, 60, 'Intensité', 'du feu', 'c13b-z')}
         {/if}
-        <text x="405" y="44" class="c13b-note">pas dans le modèle</text>
+        <text x="405" y="44" class="c13b-note">{type === 'lipset' ? 'pas dans la comparaison' : 'pas dans le modèle'}</text>
         <line x1="330" y1="160" x2="190" y2="324" class="c13b-fl c13b-r" marker-end="url(#c13b-fr)" />
         <line x1="480" y1="160" x2="620" y2="324" class="c13b-fl c13b-r" marker-end="url(#c13b-fr)" />
       </g>
@@ -205,7 +222,7 @@
     </g>
   </svg>
   <p class="c13b-legende"><b>{e + 1}</b>{LEG[e]}</p>
-  <p class="c13b-cap">{type === 'omise' || type === 'pompiers' || type === 'simultaneite' ? 'Schéma' : 'Données inventées'} · Arel-Bundock (2021), p. {t.page}</p>
+  <p class="c13b-cap">{t.src ?? (type === 'omise' || type === 'pompiers' || type === 'simultaneite' ? 'Schéma' : 'Données inventées')} · Arel-Bundock (2021), p. {t.page}</p>
 </div>
 
 <style>
