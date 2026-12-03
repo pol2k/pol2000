@@ -39,7 +39,10 @@
   // document : pages, mots, le numéro de sa première page, son nom (texte
   // de remplacement des images) et la référence sous la vue (snippet qui
   // reçoit le numéro de la page au milieu de la fenêtre).
-  let { etats, note, e = $bindable(0), pages = PAGES8, mots = MOTS8, premiere = 425, nom = 'Blais et Gélineau (2007)', source = null, sombre = false, rail = true } = $props();
+  let { etats, note, e = $bindable(0), pages = PAGES8, mots = MOTS8, premiere = 425, numeros = null, nom = 'Blais et Gélineau (2007)', source = null, sombre = false, rail = true } = $props();
+  // numeros : une étiquette par page quand les pages ne se suivent pas
+  // (« p. 44 », « titre »); sinon « p. » + (premiere + i).
+  const etiq = (i) => (numeros ? numeros[i] : `p. ${premiere + i}`);
   const PAGES = pages;
   const MOTS = mots;
 
@@ -119,7 +122,7 @@
     <div class="m8a-doc" class:m8a-glisse={glisse} bind:clientWidth={larg} style="transform: {transforme}">
       {#each PAGES as p, i}
         <div class="m8a-page" style="aspect-ratio: {p.l} / {p.h}; margin-bottom: {i < PAGES.length - 1 ? larg * ECART : 0}px">
-          <img src="{base}/img/{p.img}" alt="{nom}, page {premiere + i}" />
+          <img src="{base}/img/{p.img}" alt="{nom}, {etiq(i)}" />
           {#each etat.passages as pa, k (e + '-' + k)}
             {#each pa.rects.filter((r) => r.page === i) as r, j}
               <span class="m8a-surl m8a-{pa.ton}" style="left: {r.x - 0.4}%; top: {r.y - 0.25}%; width: {r.l + 0.8}%; height: {r.h + 0.5}%; --d: {0.9 + (k * 3 + j) * 0.12}s"></span>
@@ -141,10 +144,10 @@
     {/if}
 
     <div class="m8a-rail" class:m8a-cache={!rail} aria-hidden="true">
-      {#each PAGES as _, i}<span class:on={i === pageVue}>p. {premiere + i}</span>{/each}
+      {#each PAGES as _, i}<span class:on={i === pageVue}>{etiq(i)}</span>{/each}
     </div>
   </div>
-  <p class="m8a-src">{#if source}{@render source(premiere + pageVue)}{:else}Blais et Gélineau (2007), <em>Political Studies</em>, 55(2), p. {425 + pageVue}{/if}</p>
+  <p class="m8a-src">{#if source}{@render source(numeros ? numeros[pageVue] : premiere + pageVue)}{:else}Blais et Gélineau (2007), <em>Political Studies</em>, 55(2), p. {425 + pageVue}{/if}</p>
 </div>
 
 <style>

@@ -5,36 +5,26 @@
    * l'éducation des parents (deux signes +, l'estimé est trop haut);
    * l'alcool et l'exercice (un signe −, l'estimé est trop bas).
    *
-   *   0  les livres : les deux flèches et leurs signes;
-   *   1  même signe : trop haut;
-   *   2  l'alcool : les deux flèches et leurs signes;
-   *   3  signes contraires : trop bas;
-   *   4  la règle, approximative.
+   * Sans clic (à la demande du professeur) : tout est visible au repos. À
+   * l'entrée de la diapo (IntersectionObserver), les boîtes apparaissent,
+   * les flèches se tracent, les signes et le verdict suivent, l'exemple de
+   * gauche puis celui de droite.
    */
-  import { brancherTemps } from '../temps.js';
-
-  const LEG = [
-    'Les livres à la maison et la réussite scolaire. L’éducation des parents agit sur les deux, dans le même sens.',
-    'Deux flèches de même signe : le coefficient des livres est trop haut.',
-    'L’alcool et la santé. L’exercice va avec moins d’alcool, et avec une meilleure santé.',
-    'Deux flèches de signes contraires : le coefficient de l’alcool est trop bas.',
-    'Même signe : trop haut. Signes contraires : trop bas. Le livre précise : une règle approximative, pas une loi.'
-  ];
   const EX = [
-    { x: 'Livres', y: 'Réussite', z: 'Éducation', z2: 'des parents', sx: '+', sy: '+', res: 'trop haut', voir: 0 },
-    { x: 'Alcool', y: 'Santé', z: 'Exercice', z2: '', sx: '−', sy: '+', res: 'trop bas', voir: 2 }
+    { x: 'Livres', y: 'Réussite', z: 'Éducation', z2: 'des parents', sx: '+', sy: '+', res: 'trop haut' },
+    { x: 'Alcool', y: 'Santé', z: 'Exercice', z2: '', sx: '−', sy: '+', res: 'trop bas' }
   ];
-
-  // Les deux flèches de Z : du bas de sa boîte (y 114) au haut de X et de Y
-  // (y 270), centrées sur chaque boîte; le signe au milieu de la flèche.
+  // Les deux flèches de Z : du bas de sa boîte au haut de X et de Y, le
+  // signe au milieu de la flèche.
   const FL = { y1: 118, y2: 264 };
 
-  let e = $state(0);
+  let joue = $state(false);
   let hote = $state(null);
   $effect(() => {
-    if (!hote) return;
-    e = 0;
-    return brancherTemps(hote, { total: LEG.length - 1, lire: () => e, ecrire: (v) => (e = v) });
+    if (!hote || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver((vus) => (joue = vus[vus.length - 1].isIntersecting), { threshold: 0.5 });
+    obs.observe(hote);
+    return () => obs.disconnect();
   });
 </script>
 
@@ -44,31 +34,31 @@
   {#if l2}<text x={x + 110} y={y + 64} class="c13s-bt {cl}">{l2}</text>{/if}
 {/snippet}
 
-<div class="visuel c13s" bind:this={hote}>
-  <svg viewBox="0 0 1400 500" role="img" aria-label={LEG.join(' ')}>
+<div class="visuel c13s" class:joue bind:this={hote}>
+  <svg viewBox="0 0 1400 500" role="img" aria-label="Livres et réussite, avec l’éducation des parents : deux flèches de même signe, le coefficient est trop haut. Alcool et santé, avec l’exercice : deux flèches de signes contraires, le coefficient est trop bas.">
     <defs>
       <marker id="c13s-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="c13s-pointe" /></marker>
       <marker id="c13s-fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="c13s-pointer" /></marker>
     </defs>
     {#each EX as ex, k (k)}
       {@const o = k * 720}
-      <g class="c13s-app" class:c13s-vu={e >= ex.voir}>
+      <g style="--k: {k}">
+        <g class="c13s-boites">
         {@render boite(o + 200, 30, ex.z, ex.z2, 'c13s-z')}
         {@render boite(o + 20, 270, ex.x)}
         {@render boite(o + 400, 270, ex.y)}
+        </g>
         {#each [[o + 270, o + 130, ex.sx], [o + 350, o + 510, ex.sy]] as [xa, xb, sg], j (j)}
-          <line x1={xa} y1={FL.y1} x2={xb} y2={FL.y2} class="c13s-fl c13s-r" marker-end="url(#c13s-fr)" />
-          <circle cx={(xa + xb) / 2} cy={(FL.y1 + FL.y2) / 2} r="26" class="c13s-signe" />
-          <text x={(xa + xb) / 2} y={(FL.y1 + FL.y2) / 2 + 13} class="c13s-st">{sg}</text>
+          <line x1={xa} y1={FL.y1} x2={xb} y2={FL.y2} pathLength="1" class="c13s-fl c13s-r c13s-trace" marker-end="url(#c13s-fr)" />
+          <g class="c13s-pop"><circle cx={(xa + xb) / 2} cy={(FL.y1 + FL.y2) / 2} r="26" class="c13s-signe" />
+          <text x={(xa + xb) / 2} y={(FL.y1 + FL.y2) / 2 + 13} class="c13s-st">{sg}</text></g>
         {/each}
-        <line x1={o + 240} y1="312" x2={o + 396} y2="312" class="c13s-fl" marker-end="url(#c13s-f)" />
-      </g>
-      <g class="c13s-app" class:c13s-vu={e >= ex.voir + 1}>
-        <text x={o + 320} y="430" class="c13s-res">le coefficient : {ex.res}</text>
+        <line x1={o + 240} y1="312" x2={o + 396} y2="312" pathLength="1" class="c13s-fl c13s-trace" marker-end="url(#c13s-f)" />
+        <text x={o + 320} y="430" class="c13s-res c13s-verdict">le coefficient : {ex.res}</text>
       </g>
     {/each}
   </svg>
-  <p class="c13s-legende"><b>{e + 1}</b>{LEG[e]}</p>
+  <p class="c13s-legende">Même signe : trop haut. Signes contraires : trop bas. Une règle approximative, pas une loi.</p>
   <p class="c13s-cap">Les deux exemples d’Arel-Bundock (2021), p. 154-155</p>
 </div>
 
@@ -87,9 +77,16 @@
   .c13s-signe { fill: var(--dk-accent); }
   .c13s-st { font-size: 38px; font-weight: 700; text-anchor: middle; fill: white; }
   .c13s-res { font-size: 34px; font-weight: 700; text-anchor: middle; fill: var(--dk-accent); }
-  .c13s-app { opacity: 0; transition: opacity 0.5s; }
-  .c13s-app.c13s-vu { opacity: 1; }
+  /* L'entrée : au repos, tout est visible; .joue rejoue l'animation. */
+  .joue .c13s-boites { animation: c13s-fondu 0.5s both; animation-delay: calc(var(--k) * 1.6s); }
+  .joue .c13s-trace { stroke-dasharray: 1; animation: c13s-trace 0.7s ease-out both; animation-delay: calc(var(--k) * 1.6s + 0.4s); }
+  .joue .c13s-pop { animation: c13s-fondu 0.4s both; animation-delay: calc(var(--k) * 1.6s + 0.9s); }
+  .joue .c13s-verdict { animation: c13s-fondu 0.5s both; animation-delay: calc(var(--k) * 1.6s + 1.2s); }
+  @keyframes c13s-fondu { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes c13s-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .joue .c13s-boites, .joue .c13s-trace, .joue .c13s-pop, .joue .c13s-verdict { animation: none; }
+  }
   .c13s-legende { margin: 0; display: flex; align-items: baseline; gap: 0.5em; font-size: 0.95em; font-weight: 600; min-height: 2.6em; }
-  .c13s-legende b { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; color: white; background: var(--dk-accent); font-size: 0.75em; flex: none; }
-  .c13s-cap { margin: 0; font-size: 0.62em; color: var(--dk-gris); }
+    .c13s-cap { margin: 0; font-size: 0.62em; color: var(--dk-gris); }
 </style>

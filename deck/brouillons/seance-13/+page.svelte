@@ -12,7 +12,8 @@
    * 11), un gabarit (C13Biais : schéma à gauche, jauge « vrai effet / ce que
    * trouve la régression » à droite). Pour chaque biais, quatre temps, à la
    * demande du professeur : une vraie étude et « Qu'est-ce qui cloche ? »
-   * (C13Etude, la réponse au dernier clic), l'explication, puis comment
+   * (C13Lecture : la vraie page, comme Blais et Gélineau à la séance 8, la
+   * réponse au dernier clic), l'explication, puis comment
    * l'éviter (C13Eviter). Les pompiers (le livre), une variable
    * omise en science politique, le sens du biais (C13Sens, p. 154-155); la
    * sélection, puis le biais de publication lu dans Arel-Bundock et al.
@@ -36,7 +37,7 @@
   import M11Carrefour from '$lib/deck/visuels/M11Carrefour.svelte';
   import C13Mondes from '$lib/deck/visuels/C13Mondes.svelte';
   import C13Biais from '$lib/deck/visuels/C13Biais.svelte';
-  import C13Etude from '$lib/deck/visuels/C13Etude.svelte';
+  import C13Lecture from '$lib/deck/visuels/C13Lecture.svelte';
   import C13Eviter from '$lib/deck/visuels/C13Eviter.svelte';
   import C13Sens from '$lib/deck/visuels/C13Sens.svelte';
   import C13Vagues from '$lib/deck/visuels/C13Vagues.svelte';
@@ -47,7 +48,7 @@
   import C13Article from '$lib/deck/visuels/C13Article.svelte';
   import { DEVOIRS, EVALUATIONS } from '$lib/data/cours.js';
 
-  const TOTAL = 47;
+  const TOTAL = 48;
   const dc = DEVOIRS.find((d) => d.seance === 13);
   const ex3 = EVALUATIONS.find((v) => v.id === 'examen3');
   const tf = EVALUATIONS.find((v) => v.id === 'final');
@@ -92,7 +93,7 @@
     </Slide>
 
     <Slide bandeau="Les biais · étude 1 de 4" droite={D}>
-      <C13Etude biais="omise" />
+      <C13Lecture partie="messerli" />
     </Slide>
 
     <Slide bandeau="Variable omise" droite={D}>
@@ -116,7 +117,7 @@
     </Slide>
 
     <Slide bandeau="Les biais · étude 2 de 4" droite={D}>
-      <C13Etude biais="selection" />
+      <C13Lecture partie="geddes-a" />
     </Slide>
 
     <Slide bandeau="Sélection" droite={D}>
@@ -129,12 +130,16 @@
     </Slide>
 
     <Slide bandeau="Sélection · l’éviter" droite={D}>
+      <C13Lecture partie="geddes-b" />
+    </Slide>
+
+    <Slide bandeau="Sélection · l’éviter" droite={D}>
       <h2 class="e">Comment éviter le biais de sélection ?</h2>
       <C13Eviter biais="selection" />
     </Slide>
 
     <Slide bandeau="Les biais · étude 3 de 4" droite={D}>
-      <C13Etude biais="mesure" />
+      <C13Lecture partie="converse" />
     </Slide>
 
     <Slide bandeau="Mesure" droite={D}>
@@ -153,7 +158,7 @@
     </Slide>
 
     <Slide bandeau="Les biais · étude 4 de 4" droite={D}>
-      <C13Etude biais="simultaneite" />
+      <C13Lecture partie="rr" />
     </Slide>
 
     <Slide bandeau="Simultanéité" droite={D}>
