@@ -94,7 +94,6 @@
         <line x1="70" y1="200" x2="330" y2="200" class="moy" />
         <rect x="60" y="176" width="40" height="24" class="plein" /><rect x="300" y="176" width="40" height="24" class="plein" />
       </g>
-      <text x="200" y="260" class="lib centre">ce qui penche sans qu'on le voie</text>
     {:else if n === 15}
       <circle cx="200" cy="84" r="34" class="c" /><circle cx="200" cy="84" r="22" class="c" /><text x="200" y="30" class="lib centre">à pile ou face</text>
       <path d="M 180 120 L 110 170" class="fleche" marker-end="url(#fl)" /><path d="M 220 120 L 290 170" class="fleche" marker-end="url(#fl)" />

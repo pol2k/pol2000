@@ -84,6 +84,14 @@
         <path d="M 0 22 L 0 40 M -9 31 L 0 40 L 9 31" class="ici-f" />
       </g>
     {/if}
+    {#if ici === 13}
+      <!-- à la séance 13 : la prochaine fois, c'est l'examen (étiquette à droite
+           du nœud 14, pour ne pas toucher « vous êtes ici ») -->
+      <g class="ici" style="transform: translate({x(13)}px, 0px)">
+        <text x="30" y="44" class="ici-t ici-g">examen final</text>
+        <path d="M 26 40 L 13 56 M 13 47 L 13 56 L 21 54" class="ici-f" />
+      </g>
+    {/if}
     <!-- grève annoncée le 12 novembre (séance 10) : le mot au-dessus du nœud -->
     <g class="greve" style="transform: translate({x(9)}px, 70px)">
       <text y="-30" class="greve-t">grève ?</text>
@@ -162,6 +170,7 @@
   .ev-nom { font-family: var(--dk-mono); font-size: 13px; font-weight: 700; text-anchor: middle; fill: var(--dk-encre); }
   .eval.dc .ev-nom { fill: var(--dk-gris); font-weight: 600; }
   .ev-date { font-family: var(--dk-mono); font-size: 12px; text-anchor: middle; fill: var(--dk-gris); }
+  .ici-t.ici-g { text-anchor: start; }
   .ici-t { font-family: var(--dk-mono); font-size: 15px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-anchor: middle; fill: var(--dk-accent); }
   .ici-f { fill: none; stroke: var(--dk-accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; animation: saute 1.2s ease-in-out infinite; }
   @keyframes saute { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
