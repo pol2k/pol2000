@@ -1,7 +1,7 @@
 <!-- Le bloc « causalité » de la séance 13 (les expériences : le problème fondamental,
      Gerber, Green et Larimer 2008, la puissance statistique), retiré le 2 décembre 2026
      à la demande du professeur. Pour le remettre (« add the causality bit again ») :
-     coller ce bloc dans brouillons/seance-13/+page.svelte juste avant la ligne
+     coller ce bloc dans src/routes/slides/seance-13/+page.svelte juste avant la ligne
      <!-- ================= FIN ================= -->, remettre la phrase de la pause
      (« Ensuite : votre travail final, puis, si le temps le permet, les expériences. »),
      puis recalculer TOTAL (nombre de <Slide>). Les composantes (C13Mondes, C13Ecart,
