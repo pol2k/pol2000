@@ -6,9 +6,9 @@
    * l'alcool et l'exercice (un signe −, l'estimé est trop bas).
    *
    * Sans clic (à la demande du professeur) : tout est visible au repos. À
-   * l'entrée de la diapo (IntersectionObserver), les boîtes apparaissent,
-   * les flèches se tracent, les signes et le verdict suivent, l'exemple de
-   * gauche puis celui de droite.
+   * l'entrée de la diapo (IntersectionObserver), les deux exemples
+   * s'affichent ensemble en moins d'une seconde (le professeur trouvait
+   * l'entrée de 3 secondes trop lente, sans moyen de l'accélérer).
    */
   const EX = [
     { x: 'Livres', y: 'Réussite', z: 'Éducation', z2: 'des parents', sx: '+', sy: '+', res: 'trop haut' },
@@ -78,10 +78,10 @@
   .c13s-st { font-size: 38px; font-weight: 700; text-anchor: middle; fill: white; }
   .c13s-res { font-size: 34px; font-weight: 700; text-anchor: middle; fill: var(--dk-accent); }
   /* L'entrée : au repos, tout est visible; .joue rejoue l'animation. */
-  .joue .c13s-boites { animation: c13s-fondu 0.5s both; animation-delay: calc(var(--k) * 1.6s); }
-  .joue .c13s-trace { stroke-dasharray: 1; animation: c13s-trace 0.7s ease-out both; animation-delay: calc(var(--k) * 1.6s + 0.4s); }
-  .joue .c13s-pop { animation: c13s-fondu 0.4s both; animation-delay: calc(var(--k) * 1.6s + 0.9s); }
-  .joue .c13s-verdict { animation: c13s-fondu 0.5s both; animation-delay: calc(var(--k) * 1.6s + 1.2s); }
+  .joue .c13s-boites { animation: c13s-fondu 0.25s both; }
+  .joue .c13s-trace { stroke-dasharray: 1; animation: c13s-trace 0.35s ease-out both; animation-delay: 0.15s; }
+  .joue .c13s-pop { animation: c13s-fondu 0.2s both; animation-delay: 0.4s; }
+  .joue .c13s-verdict { animation: c13s-fondu 0.2s both; animation-delay: 0.5s; }
   @keyframes c13s-fondu { from { opacity: 0; } to { opacity: 1; } }
   @keyframes c13s-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @media (prefers-reduced-motion: reduce) {
