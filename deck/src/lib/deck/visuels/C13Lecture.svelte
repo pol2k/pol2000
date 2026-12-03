@@ -167,13 +167,15 @@
         { vue: 'site', passages: [] },
         { vue: 'page', passages: [{ phrase: 'THE NATURE OF BELIEF SYSTEMS', ton: 'encre' }] },
         { passages: [{ phrase: 'Our focus in this article is differences in the nature of belief systems held on the one hand by political actors and, on the other, by the masses' }], calque: true },
-        { passages: [{ phrase: 'A longitudinal study of the American electorate over a four-year period has permitted us to ask the same questions of the same people a number of times, usually separated by close to two-year intervals.' }] },
+        { passages: [{ phrase: 'A longitudinal study of the American electorate over a four-year period has permitted us to ask the same questions of the same people a number of times, usually separated by close to two-year intervals.' }], calque: 'item' },
         { passages: [{ phrase: 'only about thirteen people out of twenty manage to locate themselves even on the same side of the controversy in successive interrogations, when ten out of twenty could have done so by chance alone.' }] },
         { passages: [{ phrase: 'large portions of an electorate do not have meaningful beliefs' }] },
         { passages: [{ phrase: 'large portions of an electorate do not have meaningful beliefs', ton: 'encre' }] },
         { passages: [{ phrase: 'item reliability is adequate' }] }
       ],
       q: 5, r: 6,
+      // Une des questions du panel, telle que Converse la donne (note 21, p. 69).
+      item: { fr: 'Le gouvernement à Washington devrait voir à ce que toute personne qui veut travailler puisse trouver un emploi.', en: 'The government in Washington ought to see to it that everybody who wants to work can find a job.', src: 'Converse (1964), note 21, p. 69' },
       goa: { x: 'Élite ou électeur ordinaire', y: 'Opinions stables et cohérentes' },
       une: { img: 's13-converse-site.png', l: 1575, h: 410, cadre: { x: 0, y: 53, l: 7.8, h: 20.5 }, src: 'Taylor & Francis, la page de la réimpression de 2006, consultée le 3 décembre 2026',
         eti: 'Sur le site de la revue', grand: 'Cité 665 fois', gris: 'Seulement la réimpression de 2006. Le texte de 1964 est cité bien plus souvent.' }
@@ -200,9 +202,20 @@
 </script>
 
 {#snippet source(n)}{d.src(n)}{/snippet}
-{#snippet calque()}<div class="c13l-goa"><C13MiniGoa x={d.goa.x} y={d.goa.y} /></div>{/snippet}
+{#snippet calque(e0)}
+  {#if d.etats[e0]?.calque === 'item'}
+    <div class="c13l-item">
+      <span class="c13l-eti">Une des questions posées en 1956, 1958 et 1960</span>
+      <p class="c13l-item-q">« {d.item.fr} »</p>
+      <p class="c13l-gris" lang="en">« {d.item.en} »</p>
+      <p class="c13l-gris">{d.item.src}</p>
+    </div>
+  {:else if d.goa}
+    <div class="c13l-goa"><C13MiniGoa x={d.goa.x} y={d.goa.y} /></div>
+  {/if}
+{/snippet}
 
-<M8Article etats={d.etats} pages={d.pages} mots={d.mots} numeros={d.numeros} premiere={1} nom={d.nom} {source} rail={d.rail ?? true} une={d.une ?? null} calque={d.goa ? calque : null}>
+<M8Article etats={d.etats} pages={d.pages} mots={d.mots} numeros={d.numeros} premiere={1} nom={d.nom} {source} rail={d.rail ?? true} une={d.une ?? null} calque={d.goa || d.item ? calque : null}>
   {#snippet note(e0)}
     <!-- Le temps 0 des études qui ont une capture du site (d.une) : la carte
          des citations. Les autres temps gardent leur numéro sans elle (e). -->
@@ -449,4 +462,6 @@
   .c13l-q { margin: 0; font-size: 1.8em; font-weight: 700; line-height: 1.2; color: var(--dk-accent); }
   .c13l-r { color: var(--dk-accent); }
   .c13l-goa { width: 82%; }
+  .c13l-item { width: 82%; display: flex; flex-direction: column; gap: 0.5em; border-left: 8px solid var(--dk-accent); padding-left: 1em; }
+  .c13l-item-q { margin: 0; font-size: 1.35em; font-weight: 700; line-height: 1.3; }
 </style>
