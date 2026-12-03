@@ -9,7 +9,8 @@
    *
    *   0  la carte du monde et le GOA X → Y
    *   1  « Si je choisis les cas selon Y » : une flèche vers Y
-   *   2  « j'obtiens ces cas » : les 9 campagnes
+   *   2  « j'obtiens ces cas » : les 9 occupations où ont eu lieu les
+   *      18 campagnes (301 attentats en campagne sur 315, 1980 à 2003, introduction du livre)
    *   3  le lien paraît très fort (la flèche X → Y s'épaissit)
    *   4  « Si je choisis les cas selon X » : une flèche vers X
    *   5  « j'obtiens beaucoup plus de cas » : les 58 occupations
@@ -48,7 +49,6 @@
   });
 
   const epais = $derived(e >= 6 ? 2.5 : e >= 3 ? 16 : 5);
-  const n = $derived(e >= 5 ? CAS.length : e >= 2 ? AVEC.length : 0);
 </script>
 
 <div class="visuel c13sel" bind:this={hote}>
@@ -66,10 +66,13 @@
 
     <!-- Le compte, à droite de la carte -->
     <g class="compte" class:vu={e >= 2}>
-      <text x="1335" y="420" class="c-n">{n} cas</text>
-      <text x="1335" y="462" class="c-t">{e >= 5 ? 'des occupations,' : 'des campagnes,'}</text>
-      <text x="1335" y="496" class="c-t">{e >= 5 ? `${AVEC.length} avec une campagne` : 'toutes contre'}</text>
-      {#if e < 5}<text x="1335" y="530" class="c-t">une occupation</text>{/if}
+      <text x="1335" y="420" class="c-n">{e >= 5 ? CAS.length : AVEC.length} occupations</text>
+      {#if e >= 5}
+        <text x="1335" y="462" class="c-t">{AVEC.length} avec une campagne</text>
+      {:else}
+        <text x="1335" y="462" class="c-t">18 campagnes,</text>
+        <text x="1335" y="496" class="c-t">301 attentats</text>
+      {/if}
     </g>
 
     <!-- La légende et la mention -->
@@ -128,7 +131,7 @@
   .compte.vu, .leg.vu, .lien-t.vu, .pointe.vu { opacity: 1; }
   .leg-sans { transition: opacity 0.5s; }
   .leg-sans.cache { opacity: 0; }
-  .c-n { font-size: 46px; font-weight: 700; fill: var(--dk-encre); }
+  .c-n { font-size: 40px; font-weight: 700; fill: var(--dk-encre); }
   .c-t { font-size: 24px; fill: var(--dk-gris); }
   .leg text { font-size: 24px; fill: var(--dk-encre); }
   .fictif { font-size: 22px; fill: var(--dk-gris); }
