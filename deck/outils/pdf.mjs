@@ -19,20 +19,34 @@ await p.addInitScript(() => {
     return anime.call(this, k, opts);
   };
 });
+// Pas de site en direct dans le PDF (Site.svelte) : on bloque tout ce qui
+// n'est pas le serveur local, et on garde la capture d'écran du site.
+const hote = new URL(url).host;
+await p.route('**/*', (r) => (new URL(r.request().url()).host === hote ? r.continue() : r.abort()));
 await p.goto(url, { waitUntil: 'networkidle' });
+await p.addStyleTag({ content: '.cadre iframe{display:none!important}.cadre img.cache{opacity:1!important}' });
 await p.addStyleTag({ content: '*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important;transition-delay:0s!important;scroll-behavior:auto!important}' });
 await p.waitForTimeout(500);
 
+// Le focus reste sur la page et rien ne défile à l'horizontale.
+const recaler = () => p.evaluate(() => {
+  document.activeElement?.blur?.();
+  window.scrollTo(0, window.scrollY);
+  document.scrollingElement.scrollLeft = 0;
+  document.querySelectorAll('.deck, .diapo, .diapo-in').forEach((el) => { el.scrollLeft = 0; });
+});
 const ouSuisJe = () => p.evaluate(() => { const d = document.querySelector('.deck'); return Math.round(d.scrollTop / d.clientHeight); });
 const total = await p.evaluate(() => document.querySelectorAll('.diapo').length);
 for (let i = 0; i < total; i++) {
   await p.evaluate((n) => { const d = document.querySelector('.deck'); d.scrollTo({ top: n * d.clientHeight, behavior: 'instant' }); }, i);
   await p.waitForTimeout(400);
+  await recaler();
   let photo = await p.screenshot({ type: 'jpeg', quality: 82 });
   for (let k = 0; k < 80; k++) {
     await p.keyboard.press('ArrowRight');
     await p.waitForTimeout(220);
     if ((await ouSuisJe()) !== i) break;
+    await recaler();
     photo = await p.screenshot({ type: 'jpeg', quality: 82 });
   }
   fs.writeFileSync(`${dossier}/${String(i + 1).padStart(3, '0')}.jpg`, photo);
