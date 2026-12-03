@@ -11,9 +11,9 @@
 
   const V = {
     omise: [
-      ['Contrôler la variable', 'Si elle est mesurée, l’ajouter à la régression : la richesse du pays, par exemple.'],
+      ['Contrôler la variable', 'Si elle est mesurée, l’ajouter à la régression. Mais on ne contrôle que ce qu’on a mesuré : les infirmières l’ont appris.'],
       ['Dessiner son GOA d’abord', 'Pour trouver ce qui agit à la fois sur X et sur Y, avant de choisir ses contrôles (séance 11).'],
-      ['Tirer X au sort', 'Une expérience : le hasard rend les groupes semblables, même sur ce qu’on n’a pas mesuré.']
+      ['Tirer X au sort', 'Le chercheur décide qui reçoit X, à pile ou face : une expérience. C’est ce qu’a fait l’essai sur les hormones.']
     ],
     selection: [
       ['Prendre tous les cas', 'Geddes (1990) refait le test avec presque tous les pays en développement (Banque mondiale, 1960-1982). La relation disparaît : r² = 0,07.'],
@@ -26,9 +26,9 @@
       ['Savoir ce que fait l’erreur', 'Une erreur dans X tire le coefficient vers zéro. Une erreur dans Y le rend seulement moins précis.']
     ],
     simultaneite: [
-      ['Mesurer X avant Y', 'Deux moments différents : les deux vagues de la CES, par exemple.'],
-      ['Tirer X au sort', 'Une expérience : si le hasard fixe X, Y ne peut pas l’avoir causé.'],
-      ['Le dire', 'Si Y peut agir sur X, l’écrire dans les limites de votre travail.']
+      ['Mesurer X avant Y', 'X doit s’être produit, et avoir été mesuré, avant Y. Dans la CES : X à la vague 1, pendant la campagne. Y à la vague 2, après l’élection.'],
+      ['Tirer X au sort', 'Le chercheur décide X à pile ou face. Gerber, Karlan et Bergan (2009) donnent des abonnements au Washington Post ou au Washington Times à des ménages tirés au hasard : lire le journal ne dépend plus de l’intérêt.'],
+      ['Le dire', 'Si Y peut agir sur X, l’écrire dans les limites de votre travail. Pour la dette d’un pays, aucun tirage n’est possible.']
     ]
   };
   const t = V[biais];

@@ -49,6 +49,15 @@ DOCS = {
     # Reinhart and Rogoff: NBER working paper 15639 (January 2010), the
     # version of the AER Papers and Proceedings note: abstract (p. 1),
     # introduction (p. 2), the four debt categories (p. 7), figure 2 (p. 8).
+    # Grodstein et al. (2000), Annals of Internal Medicine 133, 933-941, the
+    # Nurses' Health Study: p. 933 (abstract), 935 (controls), 940 (their
+    # discussion of confounding). https://jhanley.biostat.mcgill.ca/c609/material/hrt1prevNurses.pdf
+    'grodstein': dict(liste=[1, 3, 8], box=(40, 50, 575, 772), r=200, prefix='s13-gro-p', js='seance13_grodstein.js',
+                      titre='Grodstein et al. (2000), Annals of Internal Medicine 133, 933-941'),
+    # The randomized trial: Writing Group for the WHI Investigators (2002),
+    # JAMA 288, 321-333, first page. https://jhanley.biostat.mcgill.ca/c609/material/hrtJama2002.pdf
+    'whi': dict(liste=[1], box=(40, 30, 572, 778), r=200, prefix='s13-whi-p', js='seance13_whi.js',
+                titre='Writing Group for the WHI Investigators (2002), JAMA 288, 321-333, p. 321'),
     'rr': dict(liste=[2, 3, 8, 9], box=(56, 50, 556, 760), r=200, prefix='s13-rr-p', js='seance13_rr.js',
                titre='Reinhart et Rogoff (2010), NBER Working Paper 15639'),
 }

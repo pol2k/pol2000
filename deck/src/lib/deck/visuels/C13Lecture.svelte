@@ -5,7 +5,9 @@
    * question, les données, le résultat et la conclusion surlignés là où ils
    * sont imprimés, puis « Qu'est-ce qui cloche ? », puis la réponse.
    *
-   *   'messerli'  Messerli (2012), NEJM : la page web imprimée, p. 1-2;
+   *   'grodstein' Grodstein et al. (2000), Annals of Internal Medicine : les
+   *               hormones semblent protéger le cœur (étude observationnelle);
+   *   'whi'       l'essai aléatoire qui l'a contredite (JAMA, 2002), p. 321;
    *   'geddes-a'  la thèse « réprimer les syndicats fait croître », telle que
    *               Geddes (1990) la présente (version de travail, UC Berkeley);
    *   'geddes-b'  son test : tous les pays en développement, r² = 0,07;
@@ -18,31 +20,46 @@
    * outils/seance13_article.py.
    */
   import M8Article from './M8Article.svelte';
-  import { PAGES as PM, MOTS as MM } from '$lib/data/seance13_messerli.js';
+  import { PAGES as PGR, MOTS as MGR } from '$lib/data/seance13_grodstein.js';
+  import { PAGES as PW, MOTS as MW } from '$lib/data/seance13_whi.js';
   import { PAGES as PG, MOTS as MG } from '$lib/data/seance13_geddes.js';
   import { PAGES as PC, MOTS as MC } from '$lib/data/seance13_converse.js';
   import { PAGES as PR, MOTS as MR } from '$lib/data/seance13_rr.js';
 
-  let { partie = 'messerli' } = $props();
+  let { partie = 'grodstein' } = $props();
 
   // q : le temps « Qu'est-ce qui cloche ? »; r : le temps de la réponse.
   const D = {
-    messerli: {
-      pages: PM, mots: MM, numeros: ['p. 1', 'p. 2'], nom: 'Messerli (2012)',
-      src: (n) => `Messerli (2012), New England Journal of Medicine, 367, 1562-1564 · page web imprimée, ${n}`,
+    grodstein: {
+      pages: PGR, mots: MGR, numeros: ['p. 933', 'p. 935', 'p. 940'], nom: 'Grodstein et al. (2000)',
+      src: (n) => `Grodstein, Manson, Colditz, Willett, Speizer et Stampfer (2000), Annals of Internal Medicine, 133, ${n}`,
       etats: [
-        { vue: 'page', passages: [{ phrase: 'Chocolate Consumption, Cognitive Function, and Nobel Laureates', ton: 'encre' }] },
-        { passages: [{ phrase: 'I wondered whether there would be a correlation between a country\'s level of chocolate consumption and its population\'s cognitive function.' }] },
-        { passages: [{ phrase: 'the total number of Nobel laureates per capita could serve as a surrogate end point' }] },
-        { passages: [{ phrase: 'Data on per capita yearly chocolate consumption in 22 countries was obtained from Chocosuisse' }] },
-        { passages: [{ phrase: 'There was a close, significant linear correlation (r=0.791, P<0.0001)' }] },
-        { passages: [{ phrase: 'it would take about 0.4 kg of chocolate per capita per year to increase the number of Nobel laureates in a given country by 1.' }] },
-        { passages: [{ phrase: 'it seems most likely that in a dose-dependent way, chocolate intake provides the abundant fertile ground needed for the sprouting of Nobel laureates.' }] },
-        { passages: [{ phrase: 'it seems most likely that in a dose-dependent way, chocolate intake provides the abundant fertile ground needed for the sprouting of Nobel laureates.', ton: 'encre' }] },
-        { passages: [{ phrase: 'Differences in socioeconomic status from country to country and geographic and climatic factors may play some role, but they fall short of fully explaining the close correlation observed.' }] },
-        { passages: [{ phrase: 'Dr. Messerli reports regular daily chocolate consumption' }] }
+        { vue: 'page', passages: [{ phrase: 'A Prospective, Observational Study of Postmenopausal Hormone', ton: 'encre' }] },
+        { passages: [{ phrase: 'Prospective, observational cohort study.' }] },
+        { passages: [{ phrase: 'Patients: 70 533 postmenopausal women' }] },
+        { passages: [{ phrase: 'relative risk, 0.61 [95% CI, 0.52 to 0.71]' }] },
+        { passages: [{ phrase: 'Postmenopausal hormone use appears to decrease risk for major coronary events' }] },
+        { passages: [{ phrase: 'The following confounding variables' }] },
+        { passages: [{ phrase: 'The following confounding variables', ton: 'encre' }] },
+        { passages: [
+          { phrase: 'participants in the Nurses’ Health Study choose whether to take hormone therapy.', ton: 'encre' },
+          { phrase: 'confounding by lifestyle or health practice probably does not explain our observations.' }
+        ], focus: 1 },
+        { passages: [{ phrase: 'Ongoing randomized clinical trials such as the' }] }
       ],
-      q: 7, r: 8
+      q: 6, r: 7
+    },
+    whi: {
+      pages: PW, mots: MW, numeros: ['p. 321'], nom: 'WHI (2002)', rail: false,
+      src: () => `Writing Group for the Women’s Health Initiative Investigators (2002), JAMA, 288, p. 321`,
+      etats: [
+        { vue: 'page', passages: [{ phrase: 'Risks and Benefits of Estrogen Plus Progestin', ton: 'encre' }] },
+        { passages: [{ phrase: 'Despite decades of accumulated observational evidence' }] },
+        { passages: [{ phrase: 'a randomized controlled primary prevention trial (planned duration, 8.5 years) in which 16 608' }] },
+        { passages: [{ phrase: 'CHD, 1.29' }] },
+        { passages: [{ phrase: 'The trial was stopped early based on health risks that exceeded health benefits' }] }
+      ],
+      q: -1, r: -1
     },
     'geddes-a': {
       pages: PG, mots: MG, numeros: ['titre', 'p. 4', 'p. 5', 'p. 10', 'fig. 2'], nom: 'Geddes (1990)',
@@ -105,16 +122,16 @@
 
 {#snippet source(n)}{d.src(n)}{/snippet}
 
-<M8Article etats={d.etats} pages={d.pages} mots={d.mots} numeros={d.numeros} premiere={1} nom={d.nom} {source}>
+<M8Article etats={d.etats} pages={d.pages} mots={d.mots} numeros={d.numeros} premiere={1} nom={d.nom} {source} rail={d.rail ?? true}>
   {#snippet note(e)}
     {#if e === d.q}
       <span class="c13l-eti">À vous</span>
       <p class="c13l-q">Qu’est-ce qui cloche ?</p>
     {:else if e === d.r}
       <span class="c13l-eti c13l-r">La réponse</span>
-      {#if partie === 'messerli'}
-        <p class="c13l-grand c13l-r">Une variable omise : la richesse du pays</p>
-        <p class="c13l-gris">Les pays riches mangent plus de chocolat, et ils financent plus de recherche. L’auteur écarte cette idée en une phrase, sans la mettre dans son analyse.</p>
+      {#if partie === 'grodstein'}
+        <p class="c13l-grand c13l-r">Une variable omise</p>
+        <p class="c13l-gris">Les femmes choisissent elles-mêmes de prendre des hormones. Celles qui le font sont différentes. Les auteurs l’envisagent, puis l’écartent.</p>
       {:else if partie === 'geddes-a'}
         <p class="c13l-grand c13l-r">Un biais de sélection : des cas choisis selon le résultat</p>
         <p class="c13l-gris">Seulement des pays qui ont réussi. Et les pays qui répriment autant leurs syndicats, mais qui n’ont pas réussi ?</p>
@@ -123,34 +140,54 @@
         <p class="c13l-gris">Converse juge ses questions fiables. Ansolabehere, Rodden et Snyder (2008, APSR) montrent le contraire : avec plusieurs questions par enjeu, les opinions sont stables.</p>
       {:else}
         <p class="c13l-grand c13l-r">Un biais de simultanéité</p>
-        <p class="c13l-gris">Une croissance faible fait aussi monter la dette : le PIB baisse, et la dette par rapport au PIB augmente. Qui cause qui ? L’article ne le teste pas.</p>
+        <p class="c13l-gris">La dette est mesurée en pourcentage du PIB. Si l’économie ralentit, le PIB recule et ce pourcentage monte, même sans un dollar de plus emprunté. La croissance agit donc sur la dette. Qui cause qui ? L’article ne le teste pas.</p>
       {/if}
-    {:else if partie === 'messerli'}
+    {:else if partie === 'grodstein'}
       {#if e === 0}
         <span class="c13l-eti">L’article</span>
-        <p class="c13l-ref" lang="en">Messerli, F. H. (2012). Chocolate consumption, cognitive function, and Nobel laureates. <em>New England Journal of Medicine</em>, <em>367</em>, 1562–1564.</p>
-        <p class="c13l-gris">Une des revues de médecine les plus prestigieuses au monde.</p>
+        <p class="c13l-ref" lang="en">Grodstein, F., Manson, J. E., Colditz, G. A., Willett, W. C., Speizer, F. E., &amp; Stampfer, M. J. (2000). A prospective, observational study of postmenopausal hormone therapy and primary prevention of cardiovascular disease. <em>Annals of Internal Medicine</em>, <em>133</em>(12), 933–941.</p>
+        <p class="c13l-gris">Une grande revue de médecine. L’étude des infirmières de Harvard, 20 ans de suivi.</p>
       {:else if e === 1}
-        <span class="c13l-eti">La question</span>
-        <p class="c13l-grand">Plus un pays mange de chocolat, plus sa population est-elle intelligente ?</p>
+        <span class="c13l-eti">Le devis</span>
+        <p class="c13l-grand">Une étude observationnelle</p>
+        <p class="c13l-gris">Personne ne tire au sort qui prend des hormones. Les femmes décident elles-mêmes.</p>
       {:else if e === 2}
-        <span class="c13l-eti">La mesure</span>
-        <p class="c13l-grand">Les prix Nobel par habitant, comme mesure de l’intelligence d’un pays</p>
-      {:else if e === 3}
         <span class="c13l-eti">Les données</span>
-        <p class="c13l-grand">Le chocolat mangé par habitant, selon les associations de fabricants de chocolat</p>
-      {:else if e === 4}
+        <p class="c13l-grand">70 533 infirmières, suivies de 1976 à 1996</p>
+      {:else if e === 3}
         <span class="c13l-eti">Le résultat</span>
-        <p class="c13l-grand">Une corrélation de 0,79, dans 23 pays</p>
-      {:else if e === 5}
-        <span class="c13l-eti">Le résultat, en clair</span>
-        <p class="c13l-grand">0,4 kg de chocolat par habitant, par année : un prix Nobel de plus</p>
-      {:else if e === 6}
+        <p class="c13l-grand">Chez celles qui prennent des hormones : 39 % moins de problèmes coronariens</p>
+        <p class="c13l-gris">Un risque relatif de 0,61.</p>
+      {:else if e === 4}
         <span class="c13l-eti">La conclusion</span>
-        <p class="c13l-grand">« Le plus probable » : le chocolat fournit le terreau où poussent les prix Nobel</p>
+        <p class="c13l-grand">Les hormones semblent protéger le cœur</p>
+      {:else if e === 5}
+        <span class="c13l-eti">Les contrôles</span>
+        <p class="c13l-grand">L’âge, le poids, le tabac, la tension, le diabète, le cholestérol…</p>
+        <p class="c13l-gris">Exactement ce que vous faites dans votre travail final.</p>
       {:else}
-        <span class="c13l-eti">Déclaration de l’auteur</span>
-        <p class="c13l-grand">Il mange du chocolat tous les jours, surtout du Lindt noir</p>
+        <span class="c13l-eti">La suite</span>
+        <p class="c13l-grand">Ils annoncent eux-mêmes l’essai aléatoire en cours</p>
+        <p class="c13l-gris">Le Women’s Health Initiative. Ses résultats sortent deux ans plus tard.</p>
+      {/if}
+    {:else if partie === 'whi'}
+      {#if e === 0}
+        <span class="c13l-eti">Deux ans plus tard</span>
+        <p class="c13l-ref" lang="en">Writing Group for the Women’s Health Initiative Investigators (2002). Risks and benefits of estrogen plus progestin in healthy postmenopausal women. <em>JAMA</em>, <em>288</em>(3), 321–333.</p>
+      {:else if e === 1}
+        <span class="c13l-eti">Le point de départ</span>
+        <p class="c13l-grand">Des décennies d’études observationnelles</p>
+      {:else if e === 2}
+        <span class="c13l-eti">Le devis</span>
+        <p class="c13l-grand">Un essai aléatoire : 16 608 femmes</p>
+        <p class="c13l-gris">Le hasard décide qui reçoit les hormones, et qui reçoit un placebo.</p>
+      {:else if e === 3}
+        <span class="c13l-eti">Le résultat</span>
+        <p class="c13l-grand c13l-r">29 % plus de problèmes coronariens chez celles qui prennent les hormones</p>
+        <p class="c13l-gris">Un risque relatif de 1,29.</p>
+      {:else}
+        <span class="c13l-eti">La suite</span>
+        <p class="c13l-grand">L’essai est arrêté avant la fin : les risques dépassent les bénéfices</p>
       {/if}
     {:else if partie === 'geddes-a'}
       {#if e === 0}
