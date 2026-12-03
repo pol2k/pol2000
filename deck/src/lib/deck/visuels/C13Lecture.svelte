@@ -51,8 +51,7 @@
         { passages: [{ phrase: 'A (Non-Thin) Populist Ideology', ton: 'encre' }, { phrase: 'The results of these studies show that populist attitudes lead to, unsurprisingly, a significant and positive impact on voting for populist parties.' }], focus: 1 },
         { passages: [{ phrase: 'While the lack of research into the impact of populist attitudes on vote choice in Canadian federal elections makes it difficult to propose formal hypotheses, it is nevertheless credible to expect that populist attitudes would have a positive relationship with voting for parties that have a history of populist rhetoric: specifically, the CPC and the NDP. Furthermore, since populist attitudes have also been found to negatively correlate with voting for non-populist parties (Akkerman et al., 2014)' }] },
         { passages: [{ phrase: 'survey data from the 2015 Canadian Election Study (CES) were utilized' }] },
-        { passages: [{ phrase: 'The analyses adjust for standard demographic variables: gender, age, mother' }] },
-        { passages: [{ phrase: 'The analyses adjust for standard demographic variables: gender, age, mother', ton: 'encre' }] }
+        { passages: [{ phrase: 'The analyses adjust for standard demographic variables: gender, age, mother' }] }
       ],
       q: -1, r: -1
     },
@@ -253,38 +252,29 @@
       {#if e === 0}
         <span class="c13l-eti">Un vrai article, section par section</span>
         <p class="c13l-ref" lang="en">Medeiros, M. (2021). Demand without supply: Populist attitudes without salient supply-side factors of populism. <em>Revue canadienne de science politique</em>, <em>54</em>(4), 918–938.</p>
-        <p class="c13l-gris">Avec le CES 2015. On suit son plan, puis on fait notre version avec le CES 2025.</p>
       {:else if e === 1}
         <span class="c13l-eti">1 · Introduction</span>
         <p class="c13l-grand">Le contexte, et pourquoi la question compte</p>
-        <p class="c13l-gris">Lui : la vague populiste mondiale, et un Canada qu’on dit à l’abri. Nous : l’élection de 2025, Carney contre Poilievre.</p>
       {:else if e === 2}
         <span class="c13l-eti">2 · La question de recherche</span>
-        <p class="c13l-grand">Une phrase, un X, un Y</p>
-        <p class="c13l-gris">Nous : les gens qui pensent que les politiciens ne se soucient pas des gens aiment-ils davantage le Parti conservateur ?</p>
+        <p class="c13l-grand">Un X et un Y</p>
       {:else if e === 3}
         <span class="c13l-eti">3 · La revue de littérature</span>
         <p class="c13l-grand">Ce qu’on sait déjà, et ce qu’on ne sait pas</p>
-        <p class="c13l-gris">Lui : les études européennes sur le vote populiste, et ce qui manque : le populisme là où aucun parti ne l’alimente. Vous : au moins 8 sources scientifiques.</p>
       {:else if e === 4}
         <span class="c13l-eti">4 · L’hypothèse</span>
         <p class="c13l-grand">Tirée de la littérature, avec son hypothèse nulle</p>
       {:else if e === 5}
         <span class="c13l-eti">5 · Données et méthodes</span>
         <p class="c13l-grand">La source, Y, X, la méthode</p>
-        <p class="c13l-gris">Lui : le CES 2015, le vote, une échelle de 3 questions. Nous : le CES 2025, le sentiment envers le Parti conservateur (0 à 100), une seule question, deux régressions linéaires.</p>
-      {:else if e === 6}
+      {:else}
         <span class="c13l-eti">5 · Les contrôles</span>
         <p class="c13l-grand">Ce qui pourrait agir à la fois sur X et sur Y : le GOA</p>
-      {:else}
-        <span class="c13l-eti">Et maintenant</span>
-        <p class="c13l-grand c13l-r">Notre GOA, puis on code</p>
       {/if}
     {:else if partie === 'gabarit-b'}
       {#if e === 0}
         <span class="c13l-eti">6 · Résultats : d’abord décrire</span>
         <p class="c13l-grand">Sa figure 1 : la distribution des attitudes populistes</p>
-        <p class="c13l-gris">Nous : l’histogramme de Y et le diagramme de X.</p>
       {:else if e === 1}
         <span class="c13l-eti">6 · Résultats : le résultat principal, en mots</span>
         <p class="c13l-grand">Le populisme nuisait nettement au vote libéral</p>
