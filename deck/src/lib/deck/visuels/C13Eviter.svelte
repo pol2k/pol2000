@@ -16,19 +16,19 @@
       ['Tirer au sort', '']
     ],
     selection: [
-      ['Prendre tous les cas', 'Pas seulement les cas où le résultat s’est produit. Pour Pape : toutes les occupations, avec et sans attentats.'],
-      ['Ou un échantillon aléatoire', 'Trop de cas pour tous les étudier ? Les tirer au hasard. Personne ne choisit qui entre dans l’étude.'],
-      ['Ne jamais choisir ses cas selon Y', 'Étudier seulement des attentats, seulement des pays qui ont réussi, seulement les répondants intéressés : c’est choisir selon Y.']
+      ['Prendre tous les cas, avec et sans Y', ''],
+      ['Sinon, un échantillon aléatoire', ''],
+      ['Ne jamais choisir ses cas selon Y', '']
     ],
     mesure: [
-      ['Plusieurs questions plutôt qu’une', 'Une échelle, comme à la séance 9. C’est ce qu’ont fait Ansolabehere, Rodden et Snyder.'],
-      ['Des questions déjà éprouvées', 'Reprendre les questions d’études reconnues, comme le CES, plutôt qu’en inventer une.'],
-      ['Savoir ce que fait l’erreur', 'Une erreur dans X tire le coefficient vers zéro. Une erreur dans Y le rend seulement moins précis.']
+      ['Plusieurs questions plutôt qu’une', ''],
+      ['Reprendre des questions déjà éprouvées', ''],
+      ['Une erreur dans X tire le coefficient vers zéro', '']
     ],
     simultaneite: [
-      ['Mesurer X avant Y', 'X doit s’être produit, et avoir été mesuré, avant Y. Dans le CES : X à la vague 1, pendant la campagne. Y à la vague 2, après l’élection.'],
-      ['Tirer X au sort', 'Le chercheur décide X à pile ou face. Gerber, Karlan et Bergan (2009) donnent des abonnements au Washington Post ou au Washington Times à des ménages tirés au hasard : lire le journal ne dépend plus de l’intérêt.'],
-      ['Le dire', 'Si Y peut agir sur X, l’écrire dans les limites de votre travail. Pour la dette d’un pays, aucun tirage n’est possible.']
+      ['Mesurer X avant Y', ''],
+      ['Tirer X au sort', ''],
+      ['Le dire dans les limites', '']
     ]
   };
   const t = V[biais];

@@ -21,13 +21,11 @@
   <div class="c13z2-t" class:vu={e >= 0}>
     <span class="c13z2-eti">Un échantillon aléatoire</span>
     <strong>Le hasard choisit qui est dans l’étude</strong>
-    <p>On tire au hasard les personnes à interroger. L’échantillon ressemble à la population.</p>
     <p class="c13z2-contre">Contre le biais de sélection</p>
   </div>
   <div class="c13z2-t c13z2-r" class:vu={e >= 1}>
     <span class="c13z2-eti">Tirer X au sort : une expérience</span>
     <strong>Le hasard choisit qui reçoit X</strong>
-    <p>Le chercheur décide X à pile ou face : une lettre, un abonnement au journal, un médicament.</p>
     <p class="c13z2-contre">Contre la variable omise et la simultanéité</p>
   </div>
 </div>
