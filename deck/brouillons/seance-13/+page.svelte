@@ -49,7 +49,7 @@
   import C13Article from '$lib/deck/visuels/C13Article.svelte';
   import { DEVOIRS, EVALUATIONS } from '$lib/data/cours.js';
 
-  const TOTAL = 49;
+  const TOTAL = 50;
   const dc = DEVOIRS.find((d) => d.seance === 13);
   const ex3 = EVALUATIONS.find((v) => v.id === 'examen3');
   const tf = EVALUATIONS.find((v) => v.id === 'final');
@@ -94,6 +94,10 @@
     </Slide>
 
     <Slide bandeau="Les biais · étude 1 de 4" droite={D}>
+      <C13Lecture partie="lipset" />
+    </Slide>
+
+    <Slide bandeau="Les biais · étude 1 de 4 · 49 ans plus tard" droite={D}>
       <C13Lecture partie="ajry" />
     </Slide>
 

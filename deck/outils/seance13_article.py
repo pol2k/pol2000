@@ -52,6 +52,11 @@ DOCS = {
                 titre='Ansolabehere, Rodden et Snyder (2008), APSR 102(2), p. 215, 216, 222'),
     # Acemoglu, Johnson, Robinson and Yared (2008), AER 98(3), 808-842:
     # p. 808-811. https://business.columbia.edu/sites/default/files-efs/pubfiles/2677/AER.2008.v98.n3.p808.pdf
+    # Lipset (1959), APSR 53(1), 69-105 (library PDF; edge watermark
+    # cropped): p. 69, 74 (table I), 75 (the thesis and the method), 76
+    # (table II).
+    'lipset': dict(liste=[1, 6, 7, 8], box=(36, 26, 440, 622), r=240, prefix='s13-lip-p', js='seance13_lipset.js',
+                   titre='Lipset (1959), American Political Science Review 53(1), p. 69, 74-76'),
     'ajry': dict(liste=[1, 2, 3, 4], box=(20, 20, 470, 692), r=220, prefix='s13-ajr-p', js='seance13_ajry.js',
                  titre='Acemoglu, Johnson, Robinson et Yared (2008), AER 98(3), p. 808-811'),
     'rr': dict(liste=[2, 3, 8, 9], box=(56, 50, 556, 760), r=200, prefix='s13-rr-p', js='seance13_rr.js',

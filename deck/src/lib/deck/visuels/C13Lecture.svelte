@@ -5,8 +5,9 @@
    * question, les données, le résultat et la conclusion surlignés là où ils
    * sont imprimés, puis « Qu'est-ce qui cloche ? », puis la réponse.
    *
-   *   'ajry'      Acemoglu, Johnson, Robinson et Yared (2008, AER) : la
-   *               réfutation de la thèse de Lipset (variable omise);
+   *   'lipset'    Lipset (1959, APSR) : la richesse favorise la démocratie;
+   *   'ajry'      Acemoglu, Johnson, Robinson et Yared (2008, AER) : le
+   *               biais par variable omise, souligné 49 ans plus tard;
    *   'pape'      Pape (2003, APSR) : les attentats suicides (sélection);
    *   'ars'       Ansolabehere, Rodden et Snyder (2008, APSR) : la
    *               réfutation de Converse (mesure);
@@ -25,6 +26,7 @@
   import { PAGES as PP, MOTS as MP } from '$lib/data/seance13_pape.js';
   import { PAGES as PA, MOTS as MA } from '$lib/data/seance13_ars.js';
   import { PAGES as PJ, MOTS as MJ } from '$lib/data/seance13_ajry.js';
+  import { PAGES as PL, MOTS as ML } from '$lib/data/seance13_lipset.js';
   import { PAGES as PG, MOTS as MG } from '$lib/data/seance13_geddes.js';
   import { PAGES as PC, MOTS as MC } from '$lib/data/seance13_converse.js';
   import { PAGES as PR, MOTS as MR } from '$lib/data/seance13_rr.js';
@@ -33,14 +35,27 @@
 
   // q : le temps « Qu'est-ce qui cloche ? »; r : le temps de la réponse.
   const D = {
+    lipset: {
+      pages: PL, mots: ML, numeros: ['p. 69', 'p. 74', 'p. 75', 'p. 76'], nom: 'Lipset (1959)',
+      src: (n) => `Lipset (1959), American Political Science Review, 53(1), ${n}`,
+      etats: [
+        { vue: 'page', passages: [{ phrase: 'SOME SOCIAL REQUISITES OF DEMOCRACY', ton: 'encre' }] },
+        { passages: [{ phrase: 'TABLE I. CLASSIFICATION OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN' }] },
+        { passages: [{ phrase: 'the more well-to-do a nation, the greater the chances that it will sustain democracy.' }] },
+        { passages: [{ phrase: 'averages (means) have been computed for the countries which have been classified as more or less democratic' }] },
+        { passages: [{ phrase: 'In the more democratic European countries, there are 17 persons per motor vehicle compared to 143 for the less' }] },
+        { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN' }] },
+        { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN', ton: 'encre' }] },
+        { passages: [{ phrase: 'A COMPARISON OF EUROPEAN, ENGLISH-SPEAKING AND LATIN AMERICAN', ton: 'encre' }] }
+      ],
+      q: 6, r: 7
+    },
     ajry: {
       pages: PJ, mots: MJ, numeros: ['p. 808', 'p. 809', 'p. 810', 'p. 811'], nom: 'Acemoglu et al. (2008)',
       src: (n) => `Acemoglu, Johnson, Robinson et Yared (2008), American Economic Review, 98(3), ${n}`,
       etats: [
         { vue: 'page', passages: [{ phrase: 'Income and Democracy', ton: 'encre' }] },
-        { passages: [{ phrase: 'Lipset (1959) suggested that democracy was both created and consolidated by a broad process of' }] },
-        { passages: [{ phrase: 'Today, all OECD countries are democratic, while many of the nondemocracies are in the poor parts of the world' }] },
-        { passages: [], focus: { page: 1, y: 22 } },
+        { passages: [{ phrase: 'Existing studies establish a strong cross-country correlation between income and democracy but do not control for factors that simultaneously affect both variables.' }] },
         { passages: [], focus: { page: 1, y: 22 } },
         { passages: [{ phrase: 'Second, and more important, there is the potential for omitted variable bias.' }, { phrase: 'Some other factor may determine both the nature of the political regime and the potential for economic growth.', ton: 'encre' }] },
         { passages: [{ phrase: 'historical factors influencing both political and economic development.' }] },
@@ -48,7 +63,7 @@
         { passages: [{ phrase: 'once fixed effects are introduced, the positive relationship between income per capita and various measures of democracy disappears.' }] },
         { passages: [], focus: { page: 3, y: 24 } }
       ],
-      q: 4, r: 5
+      q: -1, r: -1
     },
     pape: {
       pages: PP, mots: MP, numeros: ['p. 343', 'p. 344', 'p. 348'], nom: 'Pape (2003)',
@@ -147,10 +162,10 @@
       <span class="c13l-eti">À vous</span>
       <p class="c13l-q">Qu’est-ce qui cloche ?</p>
     {:else if e === d.r}
-      {#if partie === 'ajry'}
-        <span class="c13l-eti c13l-r">Le biais, souligné par Acemoglu et ses collègues (2008)</span>
-        <p class="c13l-grand c13l-r">Une variable omise : « omitted variable bias »</p>
-        <p class="c13l-gris">Un autre facteur pourrait déterminer à la fois le régime politique et la croissance. Les études précédentes ne le contrôlaient pas.</p>
+      {#if partie === 'lipset'}
+        <span class="c13l-eti c13l-r">Le biais, souligné par Acemoglu, Johnson, Robinson et Yared (2008)</span>
+        <p class="c13l-grand c13l-r">Une variable omise</p>
+        <p class="c13l-gris">Il compare des pays entre eux, sans tenir compte de ce qui agit à la fois sur leur richesse et sur leur régime politique : leur histoire.</p>
       {:else if partie === 'pape'}
         <span class="c13l-eti c13l-r">Le biais, souligné par Ashworth, Clinton, Meirowitz et Ramsay (2008)</span>
         <p class="c13l-grand c13l-r">Un biais de sélection : seulement des cas où le résultat s’est produit</p>
@@ -168,31 +183,52 @@
         <p class="c13l-grand c13l-r">Un biais de simultanéité</p>
         <p class="c13l-gris">La dette est mesurée en pourcentage du PIB : si l’économie ralentit, ce pourcentage monte, même sans emprunter davantage. La croissance agit donc sur la dette. Une fois ce problème traité, ils ne trouvent pas d’effet causal de la dette sur la croissance (Journal of Macroeconomics).</p>
       {/if}
-    {:else if partie === 'ajry'}
+    {:else if partie === 'lipset'}
       {#if e === 0}
         <span class="c13l-eti">L’article</span>
-        <p class="c13l-ref" lang="en">Acemoglu, D., Johnson, S., Robinson, J. A., &amp; Yared, P. (2008). Income and democracy. <em>American Economic Review</em>, <em>98</em>(3), 808–842.</p>
-        <p class="c13l-gris">Ils reprennent une des thèses les plus célèbres de la science politique.</p>
+        <p class="c13l-ref" lang="en">Lipset, S. M. (1959). Some social requisites of democracy: Economic development and political legitimacy. <em>American Political Science Review</em>, <em>53</em>(1), 69–105.</p>
+        <p class="c13l-gris">Un des articles les plus cités de l’histoire de la revue.</p>
       {:else if e === 1}
-        <span class="c13l-eti">La thèse : Lipset (1959, APSR)</span>
-        <p class="c13l-grand">En s’enrichissant, les pays deviennent démocratiques</p>
-        <p class="c13l-gris">La théorie de la modernisation : industrialisation, urbanisation, richesse, éducation.</p>
+        <span class="c13l-eti">Son tableau 1 : les cas</span>
+        <p class="c13l-grand">Des pays d’Europe, du monde anglophone et d’Amérique latine</p>
+        <p class="c13l-gris">Classés en démocraties stables, démocraties instables et dictatures.</p>
       {:else if e === 2}
-        <span class="c13l-eti">L’observation</span>
-        <p class="c13l-grand">Les pays riches sont démocratiques, les pays pauvres le sont moins</p>
+        <span class="c13l-eti">La thèse</span>
+        <p class="c13l-grand">Plus un pays est riche, plus il a de chances de rester démocratique</p>
       {:else if e === 3}
+        <span class="c13l-eti">La méthode</span>
+        <p class="c13l-grand">Comparer la richesse moyenne des pays plus démocratiques et des pays moins démocratiques</p>
+      {:else if e === 4}
+        <span class="c13l-eti">Le résultat, par exemple</span>
+        <p class="c13l-grand">17 personnes par voiture dans les démocraties européennes, 143 dans les autres</p>
+      {:else}
+        <span class="c13l-eti">Son tableau 2</span>
+        <p class="c13l-grand">La richesse, l’industrialisation, l’éducation : toujours plus élevées dans les pays plus démocratiques</p>
+        <p class="c13l-gris">Conclusion : le développement économique favorise la démocratie.</p>
+      {/if}
+    {:else if partie === 'ajry'}
+      {#if e === 0}
+        <span class="c13l-eti">49 ans plus tard</span>
+        <p class="c13l-ref" lang="en">Acemoglu, D., Johnson, S., Robinson, J. A., &amp; Yared, P. (2008). Income and democracy. <em>American Economic Review</em>, <em>98</em>(3), 808–842.</p>
+      {:else if e === 1}
+        <span class="c13l-eti">Leur critique</span>
+        <p class="c13l-grand">Les études comparent les pays sans contrôler ce qui agit à la fois sur la richesse et sur la démocratie</p>
+      {:else if e === 2}
         <span class="c13l-eti">Leur figure 1</span>
-        <p class="c13l-grand">Années 1990 : plus un pays est riche, plus il est démocratique</p>
-        <p class="c13l-gris">Conclusion habituelle : la richesse cause la démocratie.</p>
-      {:else if e === 6}
+        <p class="c13l-grand">La corrélation de Lipset est bien là : années 1990, les pays riches sont plus démocratiques</p>
+      {:else if e === 3}
+        <span class="c13l-eti">Le mot exact</span>
+        <p class="c13l-grand c13l-r">« Omitted variable bias »</p>
+        <p class="c13l-gris">Un autre facteur pourrait déterminer à la fois le régime politique et la croissance.</p>
+      {:else if e === 4}
         <span class="c13l-eti">Quelle variable ?</span>
         <p class="c13l-grand">L’histoire de chaque pays</p>
         <p class="c13l-gris">Des facteurs historiques, propres à chaque pays, qui agissent sur son économie et sur sa politique.</p>
-      {:else if e === 7}
+      {:else if e === 5}
         <span class="c13l-eti">Leur solution</span>
         <p class="c13l-grand">Comparer chaque pays avec lui-même</p>
         <p class="c13l-gris">Pas les États-Unis avec la Colombie. La Colombie devient-elle plus démocratique quand elle s’enrichit ?</p>
-      {:else if e === 8}
+      {:else if e === 6}
         <span class="c13l-eti">Le résultat</span>
         <p class="c13l-grand c13l-r">La relation disparaît</p>
       {:else}
