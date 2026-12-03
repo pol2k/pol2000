@@ -211,11 +211,11 @@
       {#if partie === 'lipset'}
         <span class="c13l-eti c13l-r">Le biais, souligné par Acemoglu, Johnson, Robinson et Yared (2008)</span>
         <p class="c13l-grand c13l-r">Une variable omise</p>
-        <p class="c13l-gris">Il compare des pays entre eux, sans tenir compte de ce qui agit à la fois sur leur richesse et sur leur régime politique : leur histoire.</p>
+        <p class="c13l-gris">Il compare des pays entre eux sans tenir compte de leur histoire, qui agit à la fois sur leur richesse et sur leur régime politique.</p>
       {:else if partie === 'pape'}
         <span class="c13l-eti c13l-r">Le biais, souligné par Ashworth, Clinton, Meirowitz et Ramsay (2008)</span>
         <p class="c13l-grand c13l-r">Un biais de sélection : seulement des cas où le résultat s’est produit</p>
-        <p class="c13l-gris">Leur commentaire, dans la même revue : pour savoir si l’occupation cause les attentats suicides, il faut aussi les occupations sans attentats. Pape leur a répondu qu’il étudiait tous les cas d’attentats.</p>
+        <p class="c13l-gris">Dans la même revue, ils expliquent que pour savoir si l’occupation cause les attentats, il faut aussi étudier les occupations sans attentats. Pape a répondu qu’il étudiait tous les cas d’attentats.</p>
       {:else if partie === 'geddes-a'}
         <span class="c13l-eti c13l-r">Le biais, souligné par Geddes (1990)</span>
         <p class="c13l-grand c13l-r">Un biais de sélection : des cas choisis selon le résultat</p>
@@ -223,11 +223,11 @@
       {:else if partie === 'converse'}
         <span class="c13l-eti c13l-r">Le biais, souligné par Ansolabehere, Rodden et Snyder (2008)</span>
         <p class="c13l-grand c13l-r">Un biais de mesure : une seule question par enjeu</p>
-        <p class="c13l-gris">Converse jugeait ses questions fiables. Leur article, 44 ans plus tard : avec plusieurs questions par enjeu, les opinions sont stables.</p>
+        <p class="c13l-gris">Converse mesurait chaque opinion avec une seule question. Quand on combine plusieurs questions sur le même enjeu, les opinions sont stables.</p>
       {:else}
         <span class="c13l-eti c13l-r">Le biais, souligné par Panizza et Presbitero (2014) et d’autres</span>
         <p class="c13l-grand c13l-r">Un biais de simultanéité</p>
-        <p class="c13l-gris">La dette est mesurée en pourcentage du PIB : si l’économie ralentit, ce pourcentage monte, même sans emprunter davantage. La croissance agit donc sur la dette. Une fois ce problème traité, ils ne trouvent pas d’effet causal de la dette sur la croissance (Journal of Macroeconomics).</p>
+        <p class="c13l-gris">La dette est mesurée en pourcentage du PIB. Quand l’économie ralentit, ce pourcentage monte même si l’État n’emprunte pas davantage. La croissance agit donc aussi sur la dette. Une fois ce problème traité, ils ne trouvent pas d’effet de la dette sur la croissance.</p>
       {/if}
     {:else if partie === 'gabarit-a'}
       {#if e === 0}
@@ -315,7 +315,7 @@
       {:else if e === 1}
         <span class="c13l-eti">Leur critique</span>
         <p class="c13l-grand">Les études ne contrôlent pas les facteurs qui agissent à la fois sur la richesse et sur la démocratie</p>
-        <p class="c13l-gris">Ce qui agit à la fois sur X et sur Y : une variable omise.</p>
+        <p class="c13l-gris">Un facteur qui agit à la fois sur X et sur Y est une variable omise.</p>
       {:else if e === 2}
         <span class="c13l-eti">Le résultat</span>
         <p class="c13l-grand c13l-r">Une fois ces facteurs contrôlés, le lien entre richesse et démocratie disparaît</p>
