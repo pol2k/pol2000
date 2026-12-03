@@ -1,18 +1,22 @@
 <script>
   /**
    * Choisir ses cas selon Y ou selon X (demande du professeur, 3 décembre),
-   * après l'étude de Pape. « Attentat terroriste » et non « attentat
-   * suicide » : choix délibéré du professeur, ne pas le changer.
+   * après l'étude de Pape. Les vrais cas : les 58 occupations par des
+   * démocraties de Pape (2005), Dying to Win, annexe II, dont 9 avec une
+   * campagne d'attentats-suicides. Le libellé de Y est le terme de Pape,
+   * choisi par le professeur (« attentat terroriste » serait faux : plusieurs
+   * des 49 autres occupations ont connu d'autres attentats).
    *
    *   0  la carte du monde et le GOA X → Y
    *   1  « Si je choisis les cas selon Y » : une flèche vers Y
-   *   2  « j'obtiens ces cas » : les 8 cas avec un attentat
+   *   2  « j'obtiens ces cas » : les 9 campagnes
    *   3  le lien paraît très fort (la flèche X → Y s'épaissit)
    *   4  « Si je choisis les cas selon X » : une flèche vers X
-   *   5  « j'obtiens beaucoup plus de cas » : les 40 occupations
+   *   5  « j'obtiens beaucoup plus de cas » : les 58 occupations
    *   6  le lien est beaucoup plus faible (la flèche s'amincit)
    *
-   * Cas fictifs, positions déterministes : outils/seance13_carte.mjs.
+   * Positions approximatives, écartées pour ne pas se recouvrir :
+   * outils/seance13_carte.mjs.
    */
   import { brancherTemps } from '../temps.js';
   import { TERRE, CAS, L, H } from '$lib/data/seance13_carte.js';
@@ -33,7 +37,7 @@
   // La carte : 1000 × 470, placée sous le GOA.
   const CX = 300, CY = 215;
   // Le GOA.
-  const XX = 560, YX = 1040, GY = 78, B = 84;
+  const XX = 520, YX = 1080, GY = 78, B = 84;
 
   let e = $state(0);
   let hote = $state(null);
@@ -48,35 +52,37 @@
 </script>
 
 <div class="visuel c13sel" bind:this={hote}>
-  <svg viewBox="0 0 1600 760" role="img" aria-label="Choisir ses cas selon Y ou selon X. Cas fictifs.">
+  <svg viewBox="0 0 1600 760" role="img" aria-label="Choisir ses cas selon Y ou selon X : les 58 occupations par des démocraties de Pape (2005).">
     <!-- La carte -->
     <g transform="translate({CX} {CY})">
       <path d={TERRE} class="terre" />
       {#each SANS as c, i (i)}
-        <circle cx={c[0]} cy={c[1]} r="9" class="cas sans" class:vu={e >= 5} style="transition-delay: {e >= 5 ? i * 35 : 0}ms" />
+        <circle cx={c[0]} cy={c[1]} r="8" class="cas sans" class:vu={e >= 5} style="transition-delay: {e >= 5 ? i * 25 : 0}ms"><title>{c[3]}</title></circle>
       {/each}
       {#each AVEC as c, i (i)}
-        <circle cx={c[0]} cy={c[1]} r="12" class="cas avec" class:vu={e >= 2} style="transition-delay: {e === 2 ? i * 90 : 0}ms" />
+        <circle cx={c[0]} cy={c[1]} r="10" class="cas avec" class:vu={e >= 2} style="transition-delay: {e === 2 ? i * 90 : 0}ms"><title>{c[3]}</title></circle>
       {/each}
     </g>
 
     <!-- Le compte, à droite de la carte -->
     <g class="compte" class:vu={e >= 2}>
       <text x="1335" y="420" class="c-n">{n} cas</text>
-      <text x="1335" y="462" class="c-t">{e >= 5 ? 'des occupations,' : 'des attentats,'}</text>
-      <text x="1335" y="496" class="c-t">{e >= 5 ? `${AVEC.length} avec un attentat` : 'tous avec une occupation'}</text>
+      <text x="1335" y="462" class="c-t">{e >= 5 ? 'des occupations,' : 'des campagnes,'}</text>
+      <text x="1335" y="496" class="c-t">{e >= 5 ? `${AVEC.length} avec une campagne` : 'toutes contre'}</text>
+      {#if e < 5}<text x="1335" y="530" class="c-t">une occupation</text>{/if}
     </g>
 
     <!-- La légende et la mention -->
     <g class="leg" class:vu={e >= 2}>
       <circle cx="318" cy="712" r="10" class="cas avec vu" />
-      <text x="338" y="720">attentat terroriste</text>
+      <text x="338" y="720">campagne d’attentats-suicides</text>
       <g class:cache={e < 5} class="leg-sans">
-        <circle cx="660" cy="712" r="8" class="cas sans vu" />
-        <text x="680" y="720">occupation sans attentat</text>
+        <circle cx="788" cy="712" r="8" class="cas sans vu" />
+        <text x="808" y="720">occupation sans campagne</text>
       </g>
     </g>
-    <text x="1335" y="720" class="fictif">Cas fictifs</text>
+    <text x="1335" y="706" class="fictif">Pape (2005), annexe II</text>
+    <text x="1335" y="734" class="fictif">1980 à 2003</text>
 
     <!-- Le GOA -->
     <line x1={XX + B / 2 + 6} y1={GY} x2={YX - B / 2 - 30} y2={GY} class="lien" class:fort={e >= 3 && e < 6} style="stroke-width: {epais}" />
@@ -89,7 +95,7 @@
 
     <rect x={YX - B / 2} y={GY - B / 2} width={B} height={B} class="noeud" class:choisi={e === 1 || e === 2} />
     <text x={YX} y={GY + 16} class="lettre">Y</text>
-    <text x={YX} y={GY + B / 2 + 40} class="nom">Attentat terroriste</text>
+    <text x={YX} y={GY + B / 2 + 40} class="nom">Campagne d’attentats-suicides</text>
 
     <!-- Les flèches « je choisis selon… » -->
     <g class="pointe" class:vu={e === 1 || e === 2}>
