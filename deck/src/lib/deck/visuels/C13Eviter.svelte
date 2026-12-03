@@ -11,9 +11,9 @@
 
   const V = {
     omise: [
-      ['Contrôler la variable', 'Si elle est mesurée, l’ajouter à la régression. Si elle ne change pas dans le temps, comparer chaque cas avec lui-même, comme Acemoglu et ses collègues.'],
-      ['Dessiner son GOA d’abord', 'Pour trouver ce qui agit à la fois sur X et sur Y, avant de choisir ses contrôles (séance 11).'],
-      ['Tirer X au sort', 'Le chercheur décide qui reçoit X, à pile ou face : une expérience. Impossible pour la richesse d’un pays, possible pour une lettre ou un journal.']
+      ['Dessiner le GOA de la relation', ''],
+      ['Contrôler pour les variables qui affectent X et Y', ''],
+      ['Tirer au sort', '']
     ],
     selection: [
       ['Prendre tous les cas', 'Pas seulement les cas où le résultat s’est produit. Pour Pape : toutes les occupations, avec et sans attentats.'],
@@ -47,7 +47,7 @@
     <div class="c13e2-tuile" class:c13e2-vu={e >= i}>
       <span class="c13e2-n">{i + 1}</span>
       <strong>{titre}</strong>
-      <p>{txt}</p>
+      {#if txt}<p>{txt}</p>{/if}
     </div>
   {/each}
 </div>
