@@ -42,6 +42,7 @@
   import C13Atelier from '$lib/deck/visuels/C13Atelier.svelte';
   import C13Lecture from '$lib/deck/visuels/C13Lecture.svelte';
   import C13Selection from '$lib/deck/visuels/C13Selection.svelte';
+  import C13Publication from '$lib/deck/visuels/C13Publication.svelte';
   import C13Eviter from '$lib/deck/visuels/C13Eviter.svelte';
   import C13Sens from '$lib/deck/visuels/C13Sens.svelte';
   import C13Vagues from '$lib/deck/visuels/C13Vagues.svelte';
@@ -161,7 +162,7 @@
     </Slide>
 
     <Slide bandeau="Sélection · le biais de publication" droite={D}>
-      <C13Article partie="pub" />
+      <C13Publication />
     </Slide>
 
     <Slide bandeau="Sélection · l’éviter" droite={D}>
