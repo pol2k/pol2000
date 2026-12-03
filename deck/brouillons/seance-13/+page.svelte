@@ -37,7 +37,6 @@
   import M11Carrefour from '$lib/deck/visuels/M11Carrefour.svelte';
   import C13Mondes from '$lib/deck/visuels/C13Mondes.svelte';
   import C13Biais from '$lib/deck/visuels/C13Biais.svelte';
-  import C13Hrt from '$lib/deck/visuels/C13Hrt.svelte';
   import C13Hasards from '$lib/deck/visuels/C13Hasards.svelte';
   import C13Lecture from '$lib/deck/visuels/C13Lecture.svelte';
   import C13Eviter from '$lib/deck/visuels/C13Eviter.svelte';
@@ -50,7 +49,7 @@
   import C13Article from '$lib/deck/visuels/C13Article.svelte';
   import { DEVOIRS, EVALUATIONS } from '$lib/data/cours.js';
 
-  const TOTAL = 51;
+  const TOTAL = 49;
   const dc = DEVOIRS.find((d) => d.seance === 13);
   const ex3 = EVALUATIONS.find((v) => v.id === 'examen3');
   const tf = EVALUATIONS.find((v) => v.id === 'final');
@@ -95,16 +94,7 @@
     </Slide>
 
     <Slide bandeau="Les biais · étude 1 de 4" droite={D}>
-      <C13Lecture partie="grodstein" />
-    </Slide>
-
-    <Slide bandeau="Les biais · étude 1 de 4 · deux ans plus tard" droite={D}>
-      <C13Lecture partie="whi" />
-    </Slide>
-
-    <Slide bandeau="Variable omise" droite={D}>
-      <h2 class="e">Les hormones et le cœur</h2>
-      <C13Hrt />
+      <C13Lecture partie="ajry" />
     </Slide>
 
     <Slide bandeau="Variable omise" droite={D}>
@@ -128,7 +118,7 @@
     </Slide>
 
     <Slide bandeau="Les biais · étude 2 de 4" droite={D}>
-      <C13Lecture partie="geddes-a" />
+      <C13Lecture partie="pape" />
     </Slide>
 
     <Slide bandeau="Sélection" droite={D}>
@@ -141,16 +131,16 @@
     </Slide>
 
     <Slide bandeau="Sélection · l’éviter" droite={D}>
-      <C13Lecture partie="geddes-b" />
-    </Slide>
-
-    <Slide bandeau="Sélection · l’éviter" droite={D}>
       <h2 class="e">Comment éviter le biais de sélection ?</h2>
       <C13Eviter biais="selection" />
     </Slide>
 
     <Slide bandeau="Les biais · étude 3 de 4" droite={D}>
       <C13Lecture partie="converse" />
+    </Slide>
+
+    <Slide bandeau="Les biais · étude 3 de 4 · la réfutation" droite={D}>
+      <C13Lecture partie="ars" />
     </Slide>
 
     <Slide bandeau="Mesure" droite={D}>

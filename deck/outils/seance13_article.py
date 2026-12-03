@@ -33,11 +33,6 @@ DOCS = {
                    titre='Gerber, Green et Larimer (2008), APSR 102(1), annexe A, p. 46'),
     'ab': dict(pages=(3, 11), box=(60, 16, 552, 776), r=200, prefix='s13-ab-p', js='seance13_ab.js',
                titre='Arel-Bundock et al. (2022), I4R Discussion Paper 6, p. 3-11'),
-    # The four studies of the biases section (pages need not be contiguous).
-    # Messerli: the NEJM web page as printed to PDF (3 pages, A4); header and
-    # footer of the browser are cropped out. https://paulseabright.com/wp-content/uploads/2012/09/NEJM-%E2%80%94.pdf
-    'messerli': dict(liste=[1, 2], box=(14, 30, 581, 786), r=200, prefix='s13-mes-p', js='seance13_messerli.js',
-                     titre='Messerli (2012), NEJM 367, 1562-1564, page web imprimée'),
     # Geddes: UC Berkeley working paper (eScholarship qt9r45g86c), a scan
     # with OCR: the first page, the thesis (PDF 7-8), her test (PDF 14-15).
     'geddes': dict(liste=[3, 7, 8, 14, 15], box=(40, 30, 580, 780), r=170, prefix='s13-ged-p', js='seance13_geddes.js',
@@ -46,18 +41,19 @@ DOCS = {
     # printed page + 1): the first page, then p. 44, 45, 49, 51.
     'converse': dict(liste=[2, 45, 46, 50, 52], box=(0, 0, 345, 575), r=260, prefix='s13-con-p', js='seance13_converse.js',
                      titre='Converse (1964), réimpression dans Critical Review 18(1-3), 2006'),
-    # Reinhart and Rogoff: NBER working paper 15639 (January 2010), the
-    # version of the AER Papers and Proceedings note: abstract (p. 1),
-    # introduction (p. 2), the four debt categories (p. 7), figure 2 (p. 8).
-    # Grodstein et al. (2000), Annals of Internal Medicine 133, 933-941, the
-    # Nurses' Health Study: p. 933 (abstract), 935 (controls), 940 (their
-    # discussion of confounding). https://jhanley.biostat.mcgill.ca/c609/material/hrt1prevNurses.pdf
-    'grodstein': dict(liste=[1, 3, 8], box=(40, 50, 575, 772), r=200, prefix='s13-gro-p', js='seance13_grodstein.js',
-                      titre='Grodstein et al. (2000), Annals of Internal Medicine 133, 933-941'),
-    # The randomized trial: Writing Group for the WHI Investigators (2002),
-    # JAMA 288, 321-333, first page. https://jhanley.biostat.mcgill.ca/c609/material/hrtJama2002.pdf
-    'whi': dict(liste=[1], box=(40, 30, 572, 778), r=200, prefix='s13-whi-p', js='seance13_whi.js',
-                titre='Writing Group for the WHI Investigators (2002), JAMA 288, 321-333, p. 321'),
+    # Pape (2003), APSR 97(3), 343-361 (library PDF; the Cambridge edge
+    # watermark is cropped out): p. 343 (abstract), 344 (findings), 348
+    # (table 1).
+    'pape': dict(liste=[1, 2, 6], box=(40, 20, 572, 790), r=200, prefix='s13-pap-p', js='seance13_pape.js',
+                 titre='Pape (2003), American Political Science Review 97(3), p. 343, 344, 348'),
+    # Ansolabehere, Rodden and Snyder (2008), APSR 102(2), 215-232 (library
+    # PDF): p. 215 (abstract), 216 (Converse), 222 (figure 1).
+    'ars': dict(liste=[1, 2, 8], box=(40, 20, 560, 790), r=200, prefix='s13-ars-p', js='seance13_ars.js',
+                titre='Ansolabehere, Rodden et Snyder (2008), APSR 102(2), p. 215, 216, 222'),
+    # Acemoglu, Johnson, Robinson and Yared (2008), AER 98(3), 808-842:
+    # p. 808-811. https://business.columbia.edu/sites/default/files-efs/pubfiles/2677/AER.2008.v98.n3.p808.pdf
+    'ajry': dict(liste=[1, 2, 3, 4], box=(20, 20, 470, 692), r=220, prefix='s13-ajr-p', js='seance13_ajry.js',
+                 titre='Acemoglu, Johnson, Robinson et Yared (2008), AER 98(3), p. 808-811'),
     'rr': dict(liste=[2, 3, 8, 9], box=(56, 50, 556, 760), r=200, prefix='s13-rr-p', js='seance13_rr.js',
                titre='Reinhart et Rogoff (2010), NBER Working Paper 15639'),
 }

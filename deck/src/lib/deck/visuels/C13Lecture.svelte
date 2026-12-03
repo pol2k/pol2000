@@ -5,9 +5,11 @@
    * question, les données, le résultat et la conclusion surlignés là où ils
    * sont imprimés, puis « Qu'est-ce qui cloche ? », puis la réponse.
    *
-   *   'grodstein' Grodstein et al. (2000), Annals of Internal Medicine : les
-   *               hormones semblent protéger le cœur (étude observationnelle);
-   *   'whi'       l'essai aléatoire qui l'a contredite (JAMA, 2002), p. 321;
+   *   'ajry'      Acemoglu, Johnson, Robinson et Yared (2008, AER) : la
+   *               réfutation de la thèse de Lipset (variable omise);
+   *   'pape'      Pape (2003, APSR) : les attentats suicides (sélection);
+   *   'ars'       Ansolabehere, Rodden et Snyder (2008, APSR) : la
+   *               réfutation de Converse (mesure);
    *   'geddes-a'  la thèse « réprimer les syndicats fait croître », telle que
    *               Geddes (1990) la présente (version de travail, UC Berkeley);
    *   'geddes-b'  son test : tous les pays en développement, r² = 0,07;
@@ -20,44 +22,61 @@
    * outils/seance13_article.py.
    */
   import M8Article from './M8Article.svelte';
-  import { PAGES as PGR, MOTS as MGR } from '$lib/data/seance13_grodstein.js';
-  import { PAGES as PW, MOTS as MW } from '$lib/data/seance13_whi.js';
+  import { PAGES as PP, MOTS as MP } from '$lib/data/seance13_pape.js';
+  import { PAGES as PA, MOTS as MA } from '$lib/data/seance13_ars.js';
+  import { PAGES as PJ, MOTS as MJ } from '$lib/data/seance13_ajry.js';
   import { PAGES as PG, MOTS as MG } from '$lib/data/seance13_geddes.js';
   import { PAGES as PC, MOTS as MC } from '$lib/data/seance13_converse.js';
   import { PAGES as PR, MOTS as MR } from '$lib/data/seance13_rr.js';
 
-  let { partie = 'grodstein' } = $props();
+  let { partie = 'pape' } = $props();
 
   // q : le temps « Qu'est-ce qui cloche ? »; r : le temps de la réponse.
   const D = {
-    grodstein: {
-      pages: PGR, mots: MGR, numeros: ['p. 933', 'p. 935', 'p. 940'], nom: 'Grodstein et al. (2000)',
-      src: (n) => `Grodstein, Manson, Colditz, Willett, Speizer et Stampfer (2000), Annals of Internal Medicine, 133, ${n}`,
+    ajry: {
+      pages: PJ, mots: MJ, numeros: ['p. 808', 'p. 809', 'p. 810', 'p. 811'], nom: 'Acemoglu et al. (2008)',
+      src: (n) => `Acemoglu, Johnson, Robinson et Yared (2008), American Economic Review, 98(3), ${n}`,
       etats: [
-        { vue: 'page', passages: [{ phrase: 'A Prospective, Observational Study of Postmenopausal Hormone', ton: 'encre' }] },
-        { passages: [{ phrase: 'Prospective, observational cohort study.' }] },
-        { passages: [{ phrase: 'Patients: 70 533 postmenopausal women' }] },
-        { passages: [{ phrase: 'relative risk, 0.61 [95% CI, 0.52 to 0.71]' }] },
-        { passages: [{ phrase: 'Postmenopausal hormone use appears to decrease risk for major coronary events' }] },
-        { passages: [{ phrase: 'The following confounding variables' }] },
-        { passages: [{ phrase: 'The following confounding variables', ton: 'encre' }] },
-        { passages: [
-          { phrase: 'participants in the Nurses’ Health Study choose whether to take hormone therapy.', ton: 'encre' },
-          { phrase: 'confounding by lifestyle or health practice probably does not explain our observations.' }
-        ], focus: 1 },
-        { passages: [{ phrase: 'Ongoing randomized clinical trials such as the' }] }
+        { vue: 'page', passages: [{ phrase: 'Income and Democracy', ton: 'encre' }] },
+        { passages: [{ phrase: 'Lipset (1959) suggested that democracy was both created and consolidated by a broad process of' }] },
+        { passages: [{ phrase: 'Today, all OECD countries are democratic, while many of the nondemocracies are in the poor parts of the world' }] },
+        { passages: [], focus: { page: 1, y: 22 } },
+        { passages: [], focus: { page: 1, y: 22 } },
+        { passages: [{ phrase: 'Second, and more important, there is the potential for omitted variable bias.' }, { phrase: 'Some other factor may determine both the nature of the political regime and the potential for economic growth.', ton: 'encre' }] },
+        { passages: [{ phrase: 'historical factors influencing both political and economic development.' }] },
+        { passages: [{ phrase: 'to ask whether Colombia is more likely to become (relatively) democratic as it becomes (relatively) richer.' }] },
+        { passages: [{ phrase: 'once fixed effects are introduced, the positive relationship between income per capita and various measures of democracy disappears.' }] },
+        { passages: [], focus: { page: 3, y: 24 } }
+      ],
+      q: 4, r: 5
+    },
+    pape: {
+      pages: PP, mots: MP, numeros: ['p. 343', 'p. 344', 'p. 348'], nom: 'Pape (2003)',
+      src: (n) => `Pape (2003), American Political Science Review, 97(3), ${n}`,
+      etats: [
+        { vue: 'page', passages: [{ phrase: 'The Strategic Logic of Suicide Terrorism', ton: 'encre' }] },
+        { passages: [{ phrase: 'this study collects the universe of suicide terrorist attacks worldwide from 1980 to 2001, 188 in all.' }] },
+        { passages: [{ phrase: 'suicide terrorism follows a strategic logic, one specifically designed to coerce modern liberal democracies to make significant territorial concessions.' }] },
+        { passages: [{ phrase: 'the withdrawal of the target state’s military forces from what the terrorists see as national homeland.' }] },
+        { passages: [{ phrase: 'every suicide terrorist campaign since 1980 has been targeted against a state that had a democratic form of government.' }] },
+        { passages: [{ phrase: 'TABLE 1.' }] },
+        { passages: [{ phrase: 'TABLE 1.', ton: 'encre' }] },
+        { passages: [{ phrase: 'TABLE 1.' }] }
       ],
       q: 6, r: 7
     },
-    whi: {
-      pages: PW, mots: MW, numeros: ['p. 321'], nom: 'WHI (2002)', rail: false,
-      src: () => `Writing Group for the Women’s Health Initiative Investigators (2002), JAMA, 288, p. 321`,
+    ars: {
+      pages: PA, mots: MA, numeros: ['p. 215', 'p. 216', 'p. 222'], nom: 'Ansolabehere, Rodden et Snyder (2008)',
+      src: (n) => `Ansolabehere, Rodden et Snyder (2008), American Political Science Review, 102(2), ${n}`,
       etats: [
-        { vue: 'page', passages: [{ phrase: 'Risks and Benefits of Estrogen Plus Progestin', ton: 'encre' }] },
-        { passages: [{ phrase: 'Despite decades of accumulated observational evidence' }] },
-        { passages: [{ phrase: 'a randomized controlled primary prevention trial (planned duration, 8.5 years) in which 16 608' }] },
-        { passages: [{ phrase: 'CHD, 1.29' }] },
-        { passages: [{ phrase: 'The trial was stopped early based on health risks that exceeded health benefits' }] }
+        { vue: 'page', passages: [{ phrase: 'The Strength of Issues', ton: 'encre' }] },
+        { passages: [{ phrase: 'the vast majority of voters have incoherent and unstable preferences about political issues' }] },
+        { passages: [{ phrase: 'manifestations of measurement error associated with individual survey items.' }] },
+        { passages: [{ phrase: 'averaging a large number of survey items on the same broadly' }] },
+        { passages: [{ phrase: 'This stability increases steadily as the number of survey items increases and can approach that of party' }] },
+        { passages: [{ phrase: 'issue preferences have much greater explanatory power in models of presidential vote choice' }] },
+        { passages: [{ phrase: 'The correlations observed by Converse are easily reconciled with a model in which there is a high degree of measurement error and a high degree of stability in preferences' }] },
+        { passages: [], focus: { page: 2, y: 20 } }
       ],
       q: -1, r: -1
     },
@@ -129,9 +148,12 @@
       <p class="c13l-q">Qu’est-ce qui cloche ?</p>
     {:else if e === d.r}
       <span class="c13l-eti c13l-r">La réponse</span>
-      {#if partie === 'grodstein'}
-        <p class="c13l-grand c13l-r">Une variable omise</p>
-        <p class="c13l-gris">Les femmes choisissent elles-mêmes de prendre des hormones. Celles qui le font sont différentes. Les auteurs l’envisagent, puis l’écartent.</p>
+      {#if partie === 'ajry'}
+        <p class="c13l-grand c13l-r">Une variable omise : « omitted variable bias »</p>
+        <p class="c13l-gris">Un autre facteur pourrait déterminer à la fois le régime politique et la croissance.</p>
+      {:else if partie === 'pape'}
+        <p class="c13l-grand c13l-r">Un biais de sélection : seulement des cas où le résultat s’est produit</p>
+        <p class="c13l-gris">Pour savoir si l’occupation cause les attentats suicides, il faut aussi les occupations sans attentats. Ashworth, Clinton, Meirowitz et Ramsay (2008, APSR). Pape a répondu, dans la même revue, qu’il étudiait tous les cas d’attentats.</p>
       {:else if partie === 'geddes-a'}
         <p class="c13l-grand c13l-r">Un biais de sélection : des cas choisis selon le résultat</p>
         <p class="c13l-gris">Seulement des pays qui ont réussi. Et les pays qui répriment autant leurs syndicats, mais qui n’ont pas réussi ?</p>
@@ -142,52 +164,87 @@
         <p class="c13l-grand c13l-r">Un biais de simultanéité</p>
         <p class="c13l-gris">La dette est mesurée en pourcentage du PIB. Si l’économie ralentit, le PIB recule et ce pourcentage monte, même sans un dollar de plus emprunté. La croissance agit donc sur la dette. Qui cause qui ? L’article ne le teste pas.</p>
       {/if}
-    {:else if partie === 'grodstein'}
+    {:else if partie === 'ajry'}
       {#if e === 0}
         <span class="c13l-eti">L’article</span>
-        <p class="c13l-ref" lang="en">Grodstein, F., Manson, J. E., Colditz, G. A., Willett, W. C., Speizer, F. E., &amp; Stampfer, M. J. (2000). A prospective, observational study of postmenopausal hormone therapy and primary prevention of cardiovascular disease. <em>Annals of Internal Medicine</em>, <em>133</em>(12), 933–941.</p>
-        <p class="c13l-gris">Une grande revue de médecine. L’étude des infirmières de Harvard, 20 ans de suivi.</p>
+        <p class="c13l-ref" lang="en">Acemoglu, D., Johnson, S., Robinson, J. A., &amp; Yared, P. (2008). Income and democracy. <em>American Economic Review</em>, <em>98</em>(3), 808–842.</p>
+        <p class="c13l-gris">Ils reprennent une des thèses les plus célèbres de la science politique.</p>
       {:else if e === 1}
-        <span class="c13l-eti">Le devis</span>
-        <p class="c13l-grand">Une étude observationnelle</p>
-        <p class="c13l-gris">Personne ne tire au sort qui prend des hormones. Les femmes décident elles-mêmes.</p>
+        <span class="c13l-eti">La thèse : Lipset (1959, APSR)</span>
+        <p class="c13l-grand">En s’enrichissant, les pays deviennent démocratiques</p>
+        <p class="c13l-gris">La théorie de la modernisation : industrialisation, urbanisation, richesse, éducation.</p>
       {:else if e === 2}
-        <span class="c13l-eti">Les données</span>
-        <p class="c13l-grand">70 533 infirmières, suivies de 1976 à 1996</p>
+        <span class="c13l-eti">L’observation</span>
+        <p class="c13l-grand">Les pays riches sont démocratiques, les pays pauvres le sont moins</p>
       {:else if e === 3}
+        <span class="c13l-eti">Leur figure 1</span>
+        <p class="c13l-grand">Années 1990 : plus un pays est riche, plus il est démocratique</p>
+        <p class="c13l-gris">Conclusion habituelle : la richesse cause la démocratie.</p>
+      {:else if e === 6}
+        <span class="c13l-eti">Quelle variable ?</span>
+        <p class="c13l-grand">L’histoire de chaque pays</p>
+        <p class="c13l-gris">Des facteurs historiques, propres à chaque pays, qui agissent sur son économie et sur sa politique.</p>
+      {:else if e === 7}
+        <span class="c13l-eti">Leur solution</span>
+        <p class="c13l-grand">Comparer chaque pays avec lui-même</p>
+        <p class="c13l-gris">Pas les États-Unis avec la Colombie. La Colombie devient-elle plus démocratique quand elle s’enrichit ?</p>
+      {:else if e === 8}
         <span class="c13l-eti">Le résultat</span>
-        <p class="c13l-grand">Chez celles qui prennent des hormones : 39 % moins de problèmes coronariens</p>
-        <p class="c13l-gris">Un risque relatif de 0,61.</p>
-      {:else if e === 4}
-        <span class="c13l-eti">La conclusion</span>
-        <p class="c13l-grand">Les hormones semblent protéger le cœur</p>
-      {:else if e === 5}
-        <span class="c13l-eti">Les contrôles</span>
-        <p class="c13l-grand">L’âge, le poids, le tabac, la tension, le diabète, le cholestérol…</p>
-        <p class="c13l-gris">Exactement ce que vous faites dans votre travail final.</p>
+        <p class="c13l-grand c13l-r">La relation disparaît</p>
       {:else}
-        <span class="c13l-eti">La suite</span>
-        <p class="c13l-grand">Ils annoncent eux-mêmes l’essai aléatoire en cours</p>
-        <p class="c13l-gris">Le Women’s Health Initiative. Ses résultats sortent deux ans plus tard.</p>
+        <span class="c13l-eti">Leur figure 2</span>
+        <p class="c13l-grand">De 1970 à 1995 : les pays qui s’enrichissent ne deviennent pas plus démocratiques</p>
+        <p class="c13l-gris">Chaque point : la variation de la richesse et de la démocratie d’un pays.</p>
       {/if}
-    {:else if partie === 'whi'}
+    {:else if partie === 'pape'}
       {#if e === 0}
-        <span class="c13l-eti">Deux ans plus tard</span>
-        <p class="c13l-ref" lang="en">Writing Group for the Women’s Health Initiative Investigators (2002). Risks and benefits of estrogen plus progestin in healthy postmenopausal women. <em>JAMA</em>, <em>288</em>(3), 321–333.</p>
+        <span class="c13l-eti">L’article</span>
+        <p class="c13l-ref" lang="en">Pape, R. A. (2003). The strategic logic of suicide terrorism. <em>American Political Science Review</em>, <em>97</em>(3), 343–361.</p>
       {:else if e === 1}
-        <span class="c13l-eti">Le point de départ</span>
-        <p class="c13l-grand">Des décennies d’études observationnelles</p>
+        <span class="c13l-eti">Les données</span>
+        <p class="c13l-grand">Tous les attentats suicides du monde, de 1980 à 2001 : 188</p>
       {:else if e === 2}
-        <span class="c13l-eti">Le devis</span>
-        <p class="c13l-grand">Un essai aléatoire : 16 608 femmes</p>
-        <p class="c13l-gris">Le hasard décide qui reçoit les hormones, et qui reçoit un placebo.</p>
+        <span class="c13l-eti">La thèse</span>
+        <p class="c13l-grand">Les attentats suicides servent à faire céder des démocraties</p>
       {:else if e === 3}
-        <span class="c13l-eti">Le résultat</span>
-        <p class="c13l-grand c13l-r">29 % plus de problèmes coronariens chez celles qui prennent les hormones</p>
-        <p class="c13l-gris">Un risque relatif de 1,29.</p>
+        <span class="c13l-eti">Ce qu’il observe</span>
+        <p class="c13l-grand">Les campagnes visent le retrait de forces militaires d’un territoire</p>
+      {:else if e === 4}
+        <span class="c13l-eti">Ce qu’il observe</span>
+        <p class="c13l-grand">Toutes visent un État démocratique</p>
+        <p class="c13l-gris">Sa conclusion : l’occupation par une démocratie provoque les attentats suicides.</p>
       {:else}
-        <span class="c13l-eti">La suite</span>
-        <p class="c13l-grand">L’essai est arrêté avant la fin : les risques dépassent les bénéfices</p>
+        <span class="c13l-eti">Son tableau 1</span>
+        <p class="c13l-grand">La liste de toutes les campagnes d’attentats suicides</p>
+      {/if}
+    {:else if partie === 'ars'}
+      {#if e === 0}
+        <span class="c13l-eti">La réfutation</span>
+        <p class="c13l-ref" lang="en">Ansolabehere, S., Rodden, J., &amp; Snyder, J. M. (2008). The strength of issues: Using multiple measures to gauge preference stability, ideological constraint, and issue voting. <em>American Political Science Review</em>, <em>102</em>(2), 215–232.</p>
+      {:else if e === 1}
+        <span class="c13l-eti">Ce qu’on croyait depuis Converse</span>
+        <p class="c13l-grand">Les électeurs ont des opinions incohérentes et instables</p>
+      {:else if e === 2}
+        <span class="c13l-eti">Leur thèse</span>
+        <p class="c13l-grand c13l-r">C’est l’erreur de mesure de chaque question</p>
+      {:else if e === 3}
+        <span class="c13l-eti">Leur méthode</span>
+        <p class="c13l-grand">La moyenne de plusieurs questions sur un même thème</p>
+        <p class="c13l-gris">Une échelle, comme à la séance 9.</p>
+      {:else if e === 4}
+        <span class="c13l-eti">Le résultat</span>
+        <p class="c13l-grand">Plus il y a de questions, plus les opinions sont stables</p>
+        <p class="c13l-gris">Presque autant que l’identification partisane.</p>
+      {:else if e === 5}
+        <span class="c13l-eti">Et le vote</span>
+        <p class="c13l-grand">Les opinions expliquent beaucoup mieux le vote</p>
+      {:else if e === 6}
+        <span class="c13l-eti">Ce qu’ils disent de Converse</span>
+        <p class="c13l-grand">Ses chiffres s’expliquent : beaucoup d’erreur de mesure, des opinions stables</p>
+      {:else}
+        <span class="c13l-eti">Leur figure 1</span>
+        <p class="c13l-grand">La stabilité monte avec le nombre de questions</p>
+        <p class="c13l-gris">Corrélation entre 1990 et 1992, selon le nombre de questions dans l’échelle.</p>
       {/if}
     {:else if partie === 'geddes-a'}
       {#if e === 0}

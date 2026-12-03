@@ -11,17 +11,17 @@
 
   const V = {
     omise: [
-      ['Contrôler la variable', 'Si elle est mesurée, l’ajouter à la régression. Mais on ne contrôle que ce qu’on a mesuré : les infirmières l’ont appris.'],
+      ['Contrôler la variable', 'Si elle est mesurée, l’ajouter à la régression. Si elle ne change pas dans le temps, comparer chaque cas avec lui-même, comme Acemoglu et ses collègues.'],
       ['Dessiner son GOA d’abord', 'Pour trouver ce qui agit à la fois sur X et sur Y, avant de choisir ses contrôles (séance 11).'],
-      ['Tirer X au sort', 'Le chercheur décide qui reçoit X, à pile ou face : une expérience. C’est ce qu’a fait l’essai sur les hormones.']
+      ['Tirer X au sort', 'Le chercheur décide qui reçoit X, à pile ou face : une expérience. Impossible pour la richesse d’un pays, possible pour une lettre ou un journal.']
     ],
     selection: [
-      ['Prendre tous les cas', 'Geddes (1990) refait le test avec presque tous les pays en développement (Banque mondiale, 1960-1982). La relation disparaît : r² = 0,07.'],
+      ['Prendre tous les cas', 'Pas seulement les cas où le résultat s’est produit. Pour Pape : toutes les occupations, avec et sans attentats.'],
       ['Ou un échantillon aléatoire', 'Trop de cas pour tous les étudier ? Les tirer au hasard. Personne ne choisit qui entre dans l’étude.'],
-      ['Ne jamais choisir ses cas selon Y', 'Ni selon ce qui va avec Y. Choisir l’Asie de l’Est, où la croissance est forte, revient au même.']
+      ['Ne jamais choisir ses cas selon Y', 'Étudier seulement des attentats, seulement des pays qui ont réussi, seulement les répondants intéressés : c’est choisir selon Y.']
     ],
     mesure: [
-      ['Plusieurs questions plutôt qu’une', 'Une échelle, comme à la séance 9. Avec plusieurs questions, les opinions de Converse redeviennent stables.'],
+      ['Plusieurs questions plutôt qu’une', 'Une échelle, comme à la séance 9. C’est ce qu’ont fait Ansolabehere, Rodden et Snyder.'],
       ['Des questions déjà éprouvées', 'Reprendre les questions d’études reconnues, comme la CES, plutôt qu’en inventer une.'],
       ['Savoir ce que fait l’erreur', 'Une erreur dans X tire le coefficient vers zéro. Une erreur dans Y le rend seulement moins précis.']
     ],
