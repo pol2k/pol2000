@@ -13,8 +13,8 @@ export const MAX_CODES_PER_HOUR = 3;  // codes sent per NI per rolling hour
 export const CODE_TTL_MS = 15 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
 
-export const DEFAULT_OPENS = '2026-12-07T09:00:00-05:00';
-export const DEFAULT_CLOSES = '2026-12-08T18:00:00-05:00';
+export const DEFAULT_OPENS = '2026-12-05T22:00:00-05:00';
+export const DEFAULT_CLOSES = '2026-12-07T23:59:00-05:00';
 
 export const CONTACT = 'mail@mfoisy.com';
 const NNBSP = ' ';

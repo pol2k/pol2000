@@ -9,7 +9,7 @@
   const NB = ' '; // espace fine insécable avant ? : ! ;
   const API = '/api/vote';
   // Valeurs par défaut, remplacées par celles du serveur (VOTE_OPENS, VOTE_CLOSES).
-  const DEFAUT = { opens: '2026-12-07T14:00:00.000Z', closes: '2026-12-08T23:00:00.000Z' };
+  const DEFAUT = { opens: '2026-12-06T03:00:00.000Z', closes: '2026-12-08T04:59:00.000Z' };
 
   const PONDERATIONS = [
     { nom: 'Examen 1', avant: 15, apres: 20 },
