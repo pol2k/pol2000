@@ -14,4 +14,4 @@ binding = "DB"
 database_name = "pol2000-vote"
 # PLACEHOLDER. Replace with the id printed by `wrangler d1 create pol2000-vote`
 # before running any `wrangler d1 execute --remote` command. Local runs work as is.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "02599c94-e4d0-41f1-89d7-a9f00ae86883"
