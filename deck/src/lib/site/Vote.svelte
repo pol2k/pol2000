@@ -17,8 +17,8 @@
     { nom: 'Examen 3', avant: 15, apres: null },
     { nom: 'Travail de mi-session', court: 'TP 1', avant: 20, apres: 20 },
     { nom: 'Travail final', court: 'TP 2', avant: 25, apres: 30 },
-    { nom: 'Datacamp (1re partie)', avant: 5, apres: 5 },
-    { nom: 'Datacamp (1re + 2e partie)', avant: 5, apres: 5 }
+    { nom: 'Datacamp 1re partie', avant: 5, apres: 5 },
+    { nom: 'Datacamp 2e partie', avant: 5, apres: 5 }
   ];
 
   let statut = $state(null);       // réponse de /api/vote/status
@@ -170,6 +170,14 @@
 
     <section class="urne" aria-labelledby="t-vote" aria-live="polite">
       <h2 id="t-vote" class="surtitre">Voter</h2>
+
+      {#if phase === 'open'}
+        <ol class="etapes" aria-label="Les trois étapes pour voter">
+          <li class:actif={etape === 'ni'} class:fait={etape !== 'ni'}><span class="num">1</span> Votre NI (numéro de dossier, 9&nbsp;chiffres)</li>
+          <li class:actif={etape === 'code'} class:fait={etape === 'vote' || etape === 'merci'}><span class="num">2</span> Le code à 6&nbsp;chiffres reçu à votre adresse @ulaval.ca</li>
+          <li class:actif={etape === 'vote'} class:fait={etape === 'merci'}><span class="num">3</span> Votre vote&#8239;: Oui ou Non</li>
+        </ol>
+      {/if}
 
       <p class="fenetre">
         {#if phase === 'before'}
@@ -324,4 +332,10 @@
   dd { font-size: 2rem; font-weight: 600; }
   .secret { border-top: var(--trait-fin); padding-top: 0.8rem; margin-top: 0.4rem; }
   .direct { border-top: var(--trait-fin); padding-top: 0.6rem; }
+  .etapes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; border-top: var(--trait-fin); border-bottom: var(--trait-fin); padding: 0.7rem 0; }
+  .etapes li { display: flex; align-items: center; gap: 0.6em; font-size: 0.86rem; color: var(--gris); }
+  .etapes li .num { background: var(--filet); color: var(--encre); flex: none; }
+  .etapes li.actif { color: var(--encre); font-weight: 600; }
+  .etapes li.actif .num { background: var(--accent); color: #fff; }
+  .etapes li.fait .num { background: var(--encre); color: var(--fond); }
 </style>
