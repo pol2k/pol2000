@@ -226,10 +226,12 @@ async function main() {
   await demarrer('2026-01-01T00:00:00-05:00', '2027-01-01T00:00:00-05:00');
   console.log('\n[window open]');
 
-  await test('status while open: participation only, no split', async () => {
+  await test('status while open: live count, nothing about who', async () => {
     const r = await get('status');
     assert.equal(r.status, 200);
-    assert.deepEqual(Object.keys(r.body).sort(), ['closes', 'ok', 'opens', 'phase', 'roster', 'voted']);
+    assert.deepEqual(Object.keys(r.body).sort(), ['closes', 'non', 'not_voted', 'ok', 'opens', 'oui', 'phase', 'roster', 'unanimous_of_roster', 'unanimous_of_votes_cast', 'voted']);
+    assert.equal(r.body.oui, 0);
+    assert.equal(r.body.non, 0);
     assert.equal(r.body.phase, 'open');
     assert.equal(r.body.roster, 5);
     assert.equal(r.body.voted, 0);
@@ -448,10 +450,10 @@ async function main() {
     assert.equal(r.status, 403);
     assert.equal(r.body.erreur, "Le vote n'est pas encore ouvert.");
   });
-  await test('status before opening: participation only', async () => {
+  await test('status before opening: phase before, live count present', async () => {
     const r = await get('status');
     assert.equal(r.body.phase, 'before');
-    assert.equal(r.body.oui, undefined);
+    assert.equal(typeof r.body.oui, 'number');
   });
   await arreter();
 }

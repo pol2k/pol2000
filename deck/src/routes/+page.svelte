@@ -15,8 +15,10 @@
   import Datacamp from '$lib/site/Datacamp.svelte';
   import Equipe from '$lib/site/Equipe.svelte';
   import Pied from '$lib/site/Pied.svelte';
+  import Vote from '$lib/site/Vote.svelte';
 
   const LIENS_NAV = [
+    { href: '#vote', texte: 'Vote' },
     { href: '#seances', texte: 'Séances' },
     { href: '#evaluations', texte: 'Évaluations' },
     { href: '#datacamp', texte: 'Datacamp' },
@@ -41,6 +43,10 @@
 <Bandeau liens={LIENS_NAV} />
 
 <main>
+  <section class="vote-tete" aria-label="Vote sur l'examen 3">
+    <Vote />
+  </section>
+
   <header class="masthead">
     <div class="texte">
       <p class="sur monte">Université Laval · Département de science politique · {COURS.session}</p>
@@ -87,6 +93,8 @@
 
 <style>
   main { max-width: var(--largeur); margin: 0 auto; padding: 0 var(--marge); }
+
+  .vote-tete { scroll-margin-top: 4rem; padding-bottom: clamp(24px, 4vh, 48px); border-bottom: var(--trait); }
 
   /* ---------- Masthead ---------- */
   .masthead { padding: clamp(48px, 10vh, 112px) 0 clamp(32px, 6vh, 64px); }

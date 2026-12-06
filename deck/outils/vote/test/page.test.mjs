@@ -126,7 +126,12 @@ try {
   const accueil = await navigateur.newPage();
   await accueil.goto(`${URL0}/`);
   assert.match(await accueil.title(), /POL-2000/);
-  assert.equal(await accueil.locator('a[href*="vote"]').count(), 0, 'the home page links to the vote');
+  // The vote is the first thing on the home page (his decision, 2026-12-05), with the live count.
+  await accueil.locator('#vote').waitFor();
+  const premier = await accueil.evaluate(() => document.querySelector('main > *')?.querySelector('#vote') !== null);
+  assert.equal(premier, true, 'the vote is not the first block of the home page');
+  await accueil.getByText(/sur 5\s+a voté/).waitFor();
+  await accueil.screenshot({ path: join(CAPTURES, '6-accueil.png') });
 
   assert.deepEqual(erreursConsole, []);
   console.log(`page test ok · captures: ${CAPTURES}`);
