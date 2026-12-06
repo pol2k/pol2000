@@ -179,6 +179,12 @@
         </ol>
       {/if}
 
+      <div class="question">
+        <p class="q">Acceptez-vous d'annuler l'examen&nbsp;3 et d'adopter la nouvelle pondération{NB}?</p>
+        <p><strong class="oui">Oui</strong> J'accepte la proposition&#8239;: l'examen 3 est annulé et ses 15&nbsp;% vont à l'examen 1 (20&nbsp;%), à l'examen 2 (20&nbsp;%) et au travail final (30&nbsp;%).</p>
+        <p><strong class="non">Non</strong> Je refuse la proposition&#8239;: le plan de cours ne change pas (l'examen 3 reste prévu, pondération actuelle).</p>
+      </div>
+
       <p class="fenetre">
         {#if phase === 'before'}
           Le vote ouvre le <strong>{quand(opens)}</strong> et ferme le <strong>{quand(closes)}</strong>.
@@ -200,8 +206,8 @@
         <div class="resultats direct">
           <p class="etiq encre">Résultat en direct</p>
           <dl>
-            <div><dt>Oui</dt><dd>{statut.oui ?? 0}</dd></div>
-            <div><dt>Non</dt><dd>{statut.non ?? 0}</dd></div>
+            <div><dt>Oui · annuler</dt><dd>{statut.oui ?? 0}</dd></div>
+            <div><dt>Non · garder</dt><dd>{statut.non ?? 0}</dd></div>
             <div><dt>N'ont pas voté</dt><dd>{statut.not_voted ?? 0}</dd></div>
           </dl>
         </div>
@@ -215,8 +221,8 @@
         <div class="resultats">
           <p class="etiq encre">Résultat</p>
           <dl>
-            <div><dt>Oui</dt><dd>{statut.oui}</dd></div>
-            <div><dt>Non</dt><dd>{statut.non}</dd></div>
+            <div><dt>Oui · annuler</dt><dd>{statut.oui}</dd></div>
+            <div><dt>Non · garder</dt><dd>{statut.non}</dd></div>
             <div><dt>N'ont pas voté</dt><dd>{statut.not_voted}</dd></div>
           </dl>
           <p>Unanimité parmi les votes exprimés{NB}: <strong>{statut.unanimous_of_votes_cast ? 'oui' : 'non'}</strong></p>
@@ -255,8 +261,8 @@
           <fieldset>
             <legend>Acceptez-vous d'annuler l'examen 3 et d'adopter la nouvelle pondération{NB}?</legend>
             <div class="choix">
-              <label class:actif={choix === 'oui'}><input type="radio" name="choix" value="oui" bind:group={choix} /> Oui</label>
-              <label class:actif={choix === 'non'}><input type="radio" name="choix" value="non" bind:group={choix} /> Non</label>
+              <label class:actif={choix === 'oui'}><span class="ligne"><input type="radio" name="choix" value="oui" bind:group={choix} /> Oui</span><span class="sens">Annuler l'examen&nbsp;3, nouvelle pondération</span></label>
+              <label class:actif={choix === 'non'}><span class="ligne"><input type="radio" name="choix" value="non" bind:group={choix} /> Non</span><span class="sens">Garder le plan de cours actuel</span></label>
             </div>
           </fieldset>
           <button class="bouton plein" disabled={occupe || !choix}>Enregistrer mon vote <span class="fl">→</span></button>
@@ -338,4 +344,10 @@
   .etapes li.actif { color: var(--encre); font-weight: 600; }
   .etapes li.actif .num { background: var(--accent); color: #fff; }
   .etapes li.fait .num { background: var(--encre); color: var(--fond); }
+  .question { border: var(--trait); border-color: var(--encre); padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.84rem; line-height: 1.5; }
+  .question .q { font-weight: 600; font-size: 0.98rem; line-height: 1.4; }
+  .question strong { display: inline-block; min-width: 2.6rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .choix label { flex-direction: column; text-align: center; }
+  .choix .ligne { display: flex; align-items: center; gap: 0.6em; }
+  .choix .sens { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.02em; text-transform: none; line-height: 1.35; }
 </style>
