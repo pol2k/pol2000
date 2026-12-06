@@ -94,7 +94,7 @@
 <style>
   main { max-width: var(--largeur); margin: 0 auto; padding: 0 var(--marge); }
 
-  .vote-tete { scroll-margin-top: 4rem; padding-bottom: clamp(24px, 4vh, 48px); border-bottom: var(--trait); }
+  .vote-tete { scroll-margin-top: 3.4rem; border-bottom: var(--trait); }
 
   /* ---------- Masthead ---------- */
   .masthead { padding: clamp(48px, 10vh, 112px) 0 clamp(32px, 6vh, 64px); }
