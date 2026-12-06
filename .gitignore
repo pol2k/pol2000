@@ -15,3 +15,13 @@ mockup.html
 deck/node_modules/
 deck/build/
 deck/.svelte-kit/
+
+# Vote (functions/api/vote): local state, local secrets and student data never
+# go in this repository, which Cloudflare Pages publishes as-is.
+.wrangler/
+.dev.vars
+.dev.vars.*
+deck/outils/vote/test/out/
+roster*.csv
+!deck/outils/vote/test/roster-fictif.csv
+voters*.sql

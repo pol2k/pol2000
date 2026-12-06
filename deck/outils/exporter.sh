@@ -8,6 +8,7 @@
 #   build/_app/                → _app/                 the shared bundle, replaced atomically
 #   build/img/                 → img/                  images used by site and decks
 #   build/pdf/                 → pdf/                  one PDF per deck (outils/pdf.sh)
+#   build/vote/index.html      → vote/index.html       the student vote (API in functions/api/vote/)
 #
 # The build uses relative paths (svelte.config.js), so a deck still works
 # from any folder and from file:// on a laptop with no network.
@@ -24,6 +25,7 @@ rm -rf "$DEST/_app"; cp -r "$SRC/build/_app" "$DEST/_app"
 rm -rf "$DEST/img";  cp -r "$SRC/build/img" "$DEST/img"
 cp "$SRC/build/index.html" "$DEST/index.html"
 mkdir -p "$DEST/syllabus"; cp "$SRC/build/syllabus/index.html" "$DEST/syllabus/index.html"
+mkdir -p "$DEST/vote"; cp "$SRC/build/vote/index.html" "$DEST/vote/index.html"
 
 # Les PDF des diapositives (outils/pdf.sh → static/pdf → build/pdf).
 if [ -d "$SRC/build/pdf" ]; then rm -rf "$DEST/pdf"; cp -r "$SRC/build/pdf" "$DEST/pdf"; fi
@@ -37,5 +39,5 @@ for d in "$SRC"/build/slides/*/; do
   N=$(grep -o 'aria-label="Aller à la diapo ' "$DEST/slides/$n/index.html" | wc -l)
   echo "exporté: slides/$n/ · $N diapositives"
 done
-echo "exporté: index.html · syllabus/index.html · slides/index.html"
+echo "exporté: index.html · syllabus/index.html · vote/index.html · slides/index.html"
 echo "_app: $(du -sh "$DEST/_app" | cut -f1) · $(find "$DEST/_app" -type f | wc -l) fichiers"

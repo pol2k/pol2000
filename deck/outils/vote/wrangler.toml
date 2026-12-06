@@ -1,0 +1,17 @@
+# Config for `wrangler d1 ...` commands on the vote database, e.g.
+#   npx wrangler d1 execute pol2000-vote -c deck/outils/vote/wrangler.toml --remote --file ...
+#
+# Deliberately NOT at the repository root and without `pages_build_output_dir`:
+# a root Wrangler file with that key becomes the Pages project's source of
+# truth on the next Git build (bindings, vars, compatibility date) and locks
+# those fields in the dashboard. Here it cannot affect the site. Production
+# bindings for the Pages Functions are set in the dashboard (README, "Vote").
+name = "pol2000-vote-d1"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pol2000-vote"
+# PLACEHOLDER. Replace with the id printed by `wrangler d1 create pol2000-vote`
+# before running any `wrangler d1 execute --remote` command. Local runs work as is.
+database_id = "00000000-0000-0000-0000-000000000000"
