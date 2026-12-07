@@ -1,1 +1,0 @@
-import{A as e,C as t,X as n,gt as r,j as i}from"../chunks/DDDAaPT_.js";import"../chunks/xihTtKlq.js";/* empty css                */var a=r({prerender:()=>!0,trailingSlash:()=>o}),o=`always`;function s(r,a){var o=i(),s=n(o);t(s,()=>a.children),e(r,o)}export{s as component,a as universal};

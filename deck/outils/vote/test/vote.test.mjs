@@ -257,7 +257,7 @@ async function main() {
     assert.equal(s1.reponse.courriel, 'j***@example.com');
     const v = await post('verify', { ni: S[0], code: s1.code });
     assert.equal(v.status, 200, JSON.stringify(v.body));
-    const c = await post('cast', { ni: S[0], code: s1.code, choice: 'oui' });
+    const c = await post('cast', { ni: S[0], code: s1.code, choice: 'oui', reason: 'ignoré avec un Oui' });
     assert.equal(c.status, 200, JSON.stringify(c.body));
     assert.equal((await get('status')).body.voted, 1);
   });
@@ -314,11 +314,11 @@ async function main() {
   // so the race loser is played directly: the exact cast SQL, run as a second
   // request that read a valid code just before the winner committed.
   const transaction = (p) => {
-    const lit = (v) => (typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
+    const lit = (v) => (v === null || v === undefined ? 'NULL' : typeof v === 'number' ? String(v) : `'${String(v).replace(/'/g, "''")}'`);
     const bind = (q, vals) => q.replace(/\?(\d)/g, (_, i) => lit(vals[Number(i) - 1]));
     return [
       bind(CAST_SQL.marquer, [p.jeton, p.ni_hash, p.code_hash, p.now, MAX_TRIES]),
-      bind(CAST_SQL.inserer, [p.id, p.choice, p.ni_hash, p.jeton]),
+      bind(CAST_SQL.inserer, [p.id, p.choice, p.ni_hash, p.jeton, p.reason ?? null]),
       bind(CAST_SQL.nettoyer, [p.ni_hash, p.jeton])
     ].join(';\n');
   };
@@ -358,9 +358,13 @@ async function main() {
     assert.equal(r.status, 429);
     assert.match(r.body.erreur, /Réessayez dans \d+ minute/);
   });
-  await test('cast « non » for a third student', async () => {
+  await test('cast « non » with a reason for a third student (too long refused first, code kept)', async () => {
     const s = await code(S[4]);
-    assert.equal((await post('cast', { ni: S[4], code: s.code, choice: 'non' })).status, 200);
+    const long = await post('cast', { ni: S[4], code: s.code, choice: 'non', reason: 'x'.repeat(1001) });
+    assert.equal(long.status, 400, JSON.stringify(long.body));
+    assert.match(long.body.erreur, /1000 caractères/);
+    assert.equal((await post('cast', { ni: S[4], code: s.code, choice: 'non', reason: "  Je veux faire l'examen.\r\n  " })).status, 200);
+    assert.deepEqual(sql(`SELECT reason FROM ballots WHERE reason IS NOT NULL`).map((x) => x.reason), ["Je veux faire l'examen."]);
   });
   await test('invalid choice refused', async () => {
     assert.equal((await post('cast', { ni: S[2], code: '000000', choice: 'peut-être' })).status, 400);
@@ -383,11 +387,12 @@ async function main() {
     assert.equal(r.body.unanimous_of_votes_cast, false);
     assert.equal(r.body.unanimous_of_roster, false);
     assert.equal(r.body.consistent, true);
+    assert.deepEqual(r.body.reasons, ["Je veux faire l'examen."]);
   });
 
-  await test('ballots table holds nothing but the choice (plus a random id)', () => {
+  await test('ballots table holds nothing but the choice and the optional reason (plus a random id)', () => {
     const cols = sql('PRAGMA table_info(ballots)').map((c) => c.name).sort();
-    assert.deepEqual(cols, ['choice', 'id']);
+    assert.deepEqual(cols, ['choice', 'id', 'reason']);
     const ddl = sql(`SELECT sql FROM sqlite_master WHERE name = 'ballots'`)[0].sql;
     assert.match(ddl, /WITHOUT ROWID/);
     const b = sql('SELECT * FROM ballots');

@@ -1,1 +1,0 @@
-import{A as e,C as t,M as n,W as r,Y as i,ft as a,h as o,i as s}from"./DDDAaPT_.js";import"./xihTtKlq.js";var c=n(`<div class="deux"><!></div>`);function l(n,l){let u=s(l,`ratio`,3,`1fr 1fr`);var d=c(),f=i(d);t(f,()=>l.children),a(d),r(()=>o(d,`grid-template-columns: ${u()??``}`)),e(n,d)}export{l as t};

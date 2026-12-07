@@ -11,6 +11,25 @@
 export const MAX_TRIES = 5;           // wrong codes allowed per code
 export const MAX_CODES_PER_HOUR = 3;  // codes sent per NI per rolling hour
 export const CODE_TTL_MS = 15 * 60 * 1000;
+export const REASON_MAX = 1000;       // characters in the optional « why non »
+
+// The optional reason: only with « non », trimmed, empty → null.
+// Returns undefined when it is too long (the caller refuses the request).
+export function lireRaison(body, choice) {
+  if (choice !== 'non' || typeof body.reason !== 'string') return null;
+  const r = body.reason.replace(/\r\n?/g, '\n').trim();
+  if (!r) return null;
+  if ([...r].length > REASON_MAX) return undefined;
+  return r;
+}
+
+// Reasons for the instructor, in table order (by random id, not by time).
+export async function raisons(env) {
+  const r = await env.DB.prepare(
+    `SELECT reason FROM ballots WHERE choice = 'non' AND reason IS NOT NULL`
+  ).all();
+  return (r.results || []).map((x) => x.reason);
+}
 const HOUR_MS = 60 * 60 * 1000;
 
 export const DEFAULT_OPENS = '2026-12-05T22:00:00-05:00';
@@ -175,7 +194,7 @@ export async function essayerCode(env, niHash, code) {
 // The three statements of the cast batch (one D1 transaction), kept here so
 // the test can run the exact same SQL. Parameters:
 //   marquer  : ?1 token, ?2 ni_hash, ?3 code_hash read by this request, ?4 now, ?5 MAX_TRIES
-//   inserer  : ?1 random ballot id, ?2 choice, ?3 ni_hash, ?4 token
+//   inserer  : ?1 random ballot id, ?2 choice, ?3 ni_hash, ?4 token, ?5 reason (or NULL)
 //   nettoyer : ?1 ni_hash, ?2 token
 // A request that lost a race finds has_voted = 1 (or a NULL code_hash), marks
 // nothing, and its INSERT finds no row carrying its token: no ballot.
@@ -183,8 +202,8 @@ export const CAST_SQL = {
   marquer: `UPDATE voters SET has_voted = 1, cast_token = ?1, code_hash = NULL, code_expires = NULL,
               code_tries = 0, rl_window_start = NULL, rl_count = 0
             WHERE ni_hash = ?2 AND has_voted = 0 AND code_hash = ?3 AND code_expires > ?4 AND code_tries <= ?5`,
-  inserer: `INSERT INTO ballots (id, choice)
-              SELECT ?1, ?2 WHERE EXISTS (SELECT 1 FROM voters WHERE ni_hash = ?3 AND cast_token = ?4)`,
+  inserer: `INSERT INTO ballots (id, choice, reason)
+              SELECT ?1, ?2, ?5 WHERE EXISTS (SELECT 1 FROM voters WHERE ni_hash = ?3 AND cast_token = ?4)`,
   nettoyer: `UPDATE voters SET cast_token = NULL WHERE ni_hash = ?1 AND cast_token = ?2`
 };
 

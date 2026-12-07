@@ -27,6 +27,8 @@
   let ni = $state('');
   let code = $state('');
   let choix = $state('');
+  let raison = $state('');
+  const RAISON_MAX = 1000;
   let masque = $state('');
   let message = $state('');
   let occupe = $state(false);
@@ -102,7 +104,9 @@
   async function voter(e) {
     e.preventDefault();
     if (!choix) { message = 'Choisissez Oui ou Non.'; return; }
-    if (await appeler('cast', { ni, code, choice: choix })) {
+    const corps = { ni, code, choice: choix };
+    if (choix === 'non' && raison.trim()) corps.reason = raison.trim();
+    if (await appeler('cast', corps)) {
       etape = 'merci';
       code = '';
       charger();
@@ -118,6 +122,7 @@
     etape = 'ni';
     code = '';
     choix = '';
+    raison = '';
     message = '';
   }
 
@@ -248,6 +253,14 @@
                 <label class:actif={choix === 'non'}><span class="ligne"><input type="radio" name="choix" value="non" bind:group={choix} /> Non</span><span class="sens">Garder le plan de cours actuel</span></label>
               </div>
             </fieldset>
+            {#if choix === 'non'}
+              <label class="raison">
+                <span>Pourquoi{NB}? <em>Facultatif</em></span>
+                <textarea bind:value={raison} maxlength={RAISON_MAX} rows="4"
+                  placeholder="Expliquez votre Non si vous le souhaitez."></textarea>
+                <span class="petit gris">Anonyme comme votre vote{NB}: seul l'enseignant le lira, sans savoir qui l'a écrit. N'y mettez pas votre nom.</span>
+              </label>
+            {/if}
             <div class="rangee">
               <button class="bouton plein" disabled={occupe || !choix}>Enregistrer mon vote <span class="fl">→</span></button>
               <p class="petit gris">Un seul vote par personne, non modifiable.</p>
@@ -382,6 +395,9 @@
   }
   .choix label.actif { background: var(--encre); color: var(--fond); }
   .choix input { accent-color: var(--accent); }
+  .raison { display: grid; gap: 0.35rem; margin: 0.9rem 0 0; font-size: 0.8rem; }
+  .raison em { font-style: normal; color: var(--gris); font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .raison textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.55rem 0.65rem; border: 1px solid var(--encre); background: var(--fond); color: var(--encre); resize: vertical; }
   .choix .ligne { display: flex; align-items: center; gap: 0.6em; }
   .choix .sens { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.02em; text-transform: none; line-height: 1.35; }
   .merci { font-size: 1.3rem; font-weight: 600; border-left: 0.34rem solid var(--accent); padding: 0.4rem 0 0.4rem 0.9rem; }

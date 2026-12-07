@@ -7,8 +7,8 @@
 //   3. clear the token.
 // Two parallel casts with the same code: the second UPDATE matches no row,
 // so its INSERT inserts nothing. The ballot row holds only a random id and
-// the choice. Nothing is logged here.
-import { json, erreur, lireJson, lireNi, lireCode, refuserHorsFenetre, hashNi, essayerCode, MSG_NI_FORMAT, MSG_DEJA_VOTE, MAX_TRIES, CAST_SQL } from './_lib.js';
+// the choice (plus, for a « non », the optional reason). Nothing is logged here.
+import { json, erreur, lireJson, lireNi, lireCode, refuserHorsFenetre, hashNi, essayerCode, MSG_NI_FORMAT, MSG_DEJA_VOTE, MAX_TRIES, CAST_SQL, lireRaison, REASON_MAX } from './_lib.js';
 
 export async function onRequestPost({ request, env }) {
   const ferme = refuserHorsFenetre(env);
@@ -22,6 +22,8 @@ export async function onRequestPost({ request, env }) {
   if (!code) return erreur(400, 'Le code compte 6 chiffres.');
   const choice = body.choice;
   if (choice !== 'oui' && choice !== 'non') return erreur(400, 'Choisissez Oui ou Non.');
+  const raison = lireRaison(body, choice);
+  if (raison === undefined) return erreur(400, `L'explication est limitée à ${REASON_MAX} caractères.`);
 
   const niHash = await hashNi(env, ni);
   const r = await essayerCode(env, niHash, code);
@@ -31,7 +33,7 @@ export async function onRequestPost({ request, env }) {
   const now = Date.now();
   const [marque] = await env.DB.batch([
     env.DB.prepare(CAST_SQL.marquer).bind(jeton, niHash, r.codeHash, now, MAX_TRIES),
-    env.DB.prepare(CAST_SQL.inserer).bind(crypto.randomUUID(), choice, niHash, jeton),
+    env.DB.prepare(CAST_SQL.inserer).bind(crypto.randomUUID(), choice, niHash, jeton, raison),
     env.DB.prepare(CAST_SQL.nettoyer).bind(niHash, jeton)
   ]);
 

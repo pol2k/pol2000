@@ -15,9 +15,12 @@ CREATE TABLE IF NOT EXISTS voters (
   cast_token       TEXT                        -- set and cleared inside the cast transaction
 );
 
--- One row per ballot: a random id and the choice. Nothing else.
+-- One row per ballot: a random id, the choice and, for a « non », the optional
+-- reason the student typed. No voter reference, no time.
 -- WITHOUT ROWID: rows are stored by the random id, not in insertion order.
+-- An existing database gets the reason column from migrate-001-reason.sql.
 CREATE TABLE IF NOT EXISTS ballots (
   id      TEXT PRIMARY KEY,
-  choice  TEXT NOT NULL CHECK (choice IN ('oui', 'non'))
+  choice  TEXT NOT NULL CHECK (choice IN ('oui', 'non')),
+  reason  TEXT
 ) WITHOUT ROWID;

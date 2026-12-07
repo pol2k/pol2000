@@ -1,6 +1,6 @@
 // GET /api/vote/results  with  Authorization: Bearer <ADMIN_TOKEN>
-// → full counts at any time, for the instructor.
-import { json, erreur, fenetre, compter, egal } from './_lib.js';
+// → full counts at any time, plus the « why non » texts, for the instructor only.
+import { json, erreur, fenetre, compter, egal, raisons } from './_lib.js';
 
 async function digest(s) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -20,5 +20,5 @@ export async function onRequestGet({ request, env }) {
   }
   const f = fenetre(env);
   const c = await compter(env);
-  return json({ ok: true, phase: f.phase ?? 'misconfigured', opens: f.opens, closes: f.closes, ...c });
+  return json({ ok: true, phase: f.phase ?? 'misconfigured', opens: f.opens, closes: f.closes, ...c, reasons: await raisons(env) });
 }

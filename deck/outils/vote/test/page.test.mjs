@@ -84,7 +84,13 @@ try {
   await page.fill('#code', bon);
   await page.click('text=Valider le code');
   await page.getByText(/Acceptez-vous d'annuler l'examen 3/).waitFor();
+  // « Non » opens the optional reason box; « Oui » hides it again.
+  await page.click('label:has-text("Non")');
+  await page.locator('.raison textarea').waitFor();
+  await page.fill('.raison textarea', "Je préfère faire l'examen.");
+  await page.screenshot({ path: join(CAPTURES, '3-non-raison.png'), fullPage: true });
   await page.click('label:has-text("Oui")');
+  await page.locator('.raison textarea').waitFor({ state: 'detached' });
   await page.screenshot({ path: join(CAPTURES, '3-vote.png'), fullPage: true });
   await page.click('text=Enregistrer mon vote');
   await page.getByText('Merci, votre vote est enregistré.').waitFor();
