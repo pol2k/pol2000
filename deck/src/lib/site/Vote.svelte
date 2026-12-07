@@ -12,13 +12,13 @@
   const DEFAUT = { opens: '2026-12-06T03:00:00.000Z', closes: '2026-12-08T04:59:00.000Z' };
 
   const PONDERATIONS = [
-    { nom: 'Examen 1', avant: 15, apres: 15 },
-    { nom: 'Examen 2', avant: 15, apres: 15 },
+    { nom: 'Examen 1', avant: 15, apres: 18 },
+    { nom: 'Examen 2', avant: 15, apres: 18 },
     { nom: 'Examen 3', avant: 15, apres: null },
-    { nom: 'Travail de mi-session', court: 'TP 1', avant: 20, apres: 20 },
-    { nom: 'Travail final', court: 'TP 2', avant: 25, apres: 40 },
-    { nom: 'Datacamp 1re partie', avant: 5, apres: 5 },
-    { nom: 'Datacamp 2e partie', avant: 5, apres: 5 }
+    { nom: 'Travail de mi-session', court: 'TP 1', avant: 20, apres: 23 },
+    { nom: 'Travail final', court: 'TP 2', avant: 25, apres: 27 },
+    { nom: 'Datacamp 1re partie', avant: 5, apres: 7 },
+    { nom: 'Datacamp 2e partie', avant: 5, apres: 7 }
   ];
 
   let statut = $state(null);       // réponse de /api/vote/status
@@ -145,8 +145,8 @@
     <div class="tete-l">
       <h2 class="titre monte">Annuler l'examen&nbsp;3&#8239;?</h2>
       <p class="lead monte">
-        Grève des auxiliaires&#8239;: l'examen 3 du jeudi 10 décembre ne pourra pas avoir lieu.
-        <strong>Nouvelle proposition (7 décembre)&#8239;: le vote repart à zéro, même si vous aviez déjà voté.</strong>
+        Grève des auxiliaires&#8239;: le département veut que l'examen 3 du jeudi 10 décembre ait lieu, surveillé par des professeurs. Seul un changement au plan de cours peut l'annuler.
+        <strong>Nouvelle proposition (7 décembre, fin d'après-midi)&#8239;: le vote repart à zéro, même si vous aviez déjà voté.</strong>
         <strong class="unanimite">La proposition est adoptée seulement si elle fait l'unanimité.</strong>
       </p>
     </div>
@@ -159,11 +159,11 @@
       <div class="sens-vote">
         <div class="carte oui">
           <p class="mot">Oui</p>
-          <p><strong>J'accepte la proposition.</strong> L'examen 3 est annulé&#8239;; ses 15&nbsp;% vont au travail final (TP&nbsp;2), qui passe à 40&nbsp;% et se remet au plus tard le <strong>dimanche 20 décembre à 23&nbsp;h&nbsp;59</strong>.</p>
+          <p><strong>J'accepte la proposition.</strong> L'examen 3 est annulé&#8239;; ses 15&nbsp;% sont répartis entre tous les autres travaux de la session (voir le tableau).</p>
         </div>
         <div class="carte non">
           <p class="mot">Non</p>
-          <p><strong>Je refuse la proposition.</strong> Le plan de cours ne change pas&#8239;: l'examen 3 reste prévu, pondération actuelle.</p>
+          <p><strong>Je refuse la proposition.</strong> Le plan de cours ne change pas&#8239;: l'examen 3 a lieu jeudi 10 décembre, pondération actuelle.</p>
         </div>
       </div>
 
@@ -182,9 +182,7 @@
         </tbody>
       </table>
       <p class="note">
-        Si Oui, le travail final (TP&nbsp;2) se remet au plus tard le <strong>dimanche 20 décembre 2026 à 23&nbsp;h&nbsp;59</strong>
-        (au lieu du vendredi 18 décembre). Datacamp&#8239;: inchangé, vendredi 18 décembre à 23&nbsp;h&nbsp;59.
-        La boîte de remise sera ouverte, déposez dans les délais convenus.
+        Travail final (TP&nbsp;2)&#8239;: la boîte de remise sera ouverte, déposez dans les délais convenus.
         Si la grève se termine, les auxiliaires pourront corriger vos travaux normalement.
       </p>
     </section>
@@ -249,10 +247,10 @@
         {:else if etape === 'vote'}
           <form onsubmit={voter}>
             <fieldset>
-              <legend>Acceptez-vous d'annuler l'examen 3 et d'adopter la nouvelle pondération et la nouvelle date de remise du travail final{NB}?</legend>
+              <legend>Acceptez-vous d'annuler l'examen 3 et d'adopter la nouvelle pondération{NB}?</legend>
               <div class="choix">
-                <label class:actif={choix === 'oui'}><span class="ligne"><input type="radio" name="choix" value="oui" bind:group={choix} /> Oui</span><span class="sens">Annuler l'examen&nbsp;3, nouvelle pondération, TP&nbsp;2 le 20 décembre</span></label>
-                <label class:actif={choix === 'non'}><span class="ligne"><input type="radio" name="choix" value="non" bind:group={choix} /> Non</span><span class="sens">Garder le plan de cours actuel (TP&nbsp;2 le 18 décembre)</span></label>
+                <label class:actif={choix === 'oui'}><span class="ligne"><input type="radio" name="choix" value="oui" bind:group={choix} /> Oui</span><span class="sens">Annuler l'examen&nbsp;3, nouvelle pondération</span></label>
+                <label class:actif={choix === 'non'}><span class="ligne"><input type="radio" name="choix" value="non" bind:group={choix} /> Non</span><span class="sens">Garder le plan de cours actuel (examen 3 jeudi)</span></label>
               </div>
             </fieldset>
             {#if choix === 'non'}
