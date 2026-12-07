@@ -12,11 +12,11 @@
   const DEFAUT = { opens: '2026-12-06T03:00:00.000Z', closes: '2026-12-08T04:59:00.000Z' };
 
   const PONDERATIONS = [
-    { nom: 'Examen 1', avant: 15, apres: 20 },
-    { nom: 'Examen 2', avant: 15, apres: 20 },
+    { nom: 'Examen 1', avant: 15, apres: 15 },
+    { nom: 'Examen 2', avant: 15, apres: 15 },
     { nom: 'Examen 3', avant: 15, apres: null },
     { nom: 'Travail de mi-session', court: 'TP 1', avant: 20, apres: 20 },
-    { nom: 'Travail final', court: 'TP 2', avant: 25, apres: 30 },
+    { nom: 'Travail final', court: 'TP 2', avant: 25, apres: 40 },
     { nom: 'Datacamp 1re partie', avant: 5, apres: 5 },
     { nom: 'Datacamp 2e partie', avant: 5, apres: 5 }
   ];
@@ -141,6 +141,7 @@
       <h2 class="titre monte">Annuler l'examen&nbsp;3&#8239;?</h2>
       <p class="lead monte">
         Grève des auxiliaires&#8239;: l'examen 3 du jeudi 10 décembre ne pourra pas avoir lieu.
+        <strong>Nouvelle proposition (7 décembre)&#8239;: le vote repart à zéro, même si vous aviez déjà voté.</strong>
         <strong class="unanimite">La proposition est adoptée seulement si elle fait l'unanimité.</strong>
       </p>
     </div>
@@ -153,7 +154,7 @@
       <div class="sens-vote">
         <div class="carte oui">
           <p class="mot">Oui</p>
-          <p><strong>J'accepte la proposition.</strong> L'examen 3 est annulé&#8239;; ses 15&nbsp;% vont à l'examen 1, à l'examen 2 et au travail final.</p>
+          <p><strong>J'accepte la proposition.</strong> L'examen 3 est annulé&#8239;; ses 15&nbsp;% vont au travail final (TP&nbsp;2), qui passe à 40&nbsp;%.</p>
         </div>
         <div class="carte non">
           <p class="mot">Non</p>
